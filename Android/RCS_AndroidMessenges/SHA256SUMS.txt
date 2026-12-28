@@ -1,0 +1,9 @@
+ed4f19eb9fb60fea72545006be9cd6b47171cb8822894f7da3276a57ea7e3a33 *Android 10 - Hickman/bugle_db
+e6a7d83e5666906f6201aec501bb586dd7363ec049884aa0517e9ed5eaf1a9be *Android 10 - Hickman/bugle_db-shm
+4c26894af2e33601895c6ed9f9f08a25936f4802b02872ea807eac87160bd26e *Android 10 - Hickman/bugle_db-wal
+237ace96d1f14d156b80abc0589c13f84b2bbf6021af82b402336b6cf12b2180 *Android 11 - Hickman/bugle_db
+0af69dad45674c97ec779f6632fc94f76f550dc22f654040000fb7657a0da419 *Android 11 - Hickman/bugle_db-shm
+7bc0997403f60d2eda53dc2fcecad7ba239eb6732df64a180c5ba01bfedaaf9b *Android 11 - Hickman/bugle_db-wal
+6a280574a565c97e05a35a704a08ff6afd855a7fb82a0ac89443829bb27d85e1 *Android 12 - Hickman/bugle_db
+5e6954ee0ac837f6a2c15370304c95a2477e9eb0d8fa679750e80e139e32d308 *Android 12 - Hickman/bugle_db-shm
+f121a4ccc02da54f4f909ac9c9691f88fc25295d3c1851d43fe0a7ac63d6b6dd *Android 12 - Hickman/bugle_db-wal

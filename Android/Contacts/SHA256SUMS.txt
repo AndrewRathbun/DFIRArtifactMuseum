@@ -1,0 +1,3 @@
+2a1fee3d9412e2f746592fcc0f7abcdd0ece26bc02c95240fd210464f4625050 *Android 10 - Hickman/contacts2.db
+2debe12cf301b8c4bfc08491d91391bbc5102c1eceddf0f9607973aea3782bdf *Android 11 - Hickman/contacts2.db
+ea280c85ca863bd18df48b6553461ad65e9298949ca35905b0c1ddf43d638a92 *Android 12 - Hickman/contacts2.db

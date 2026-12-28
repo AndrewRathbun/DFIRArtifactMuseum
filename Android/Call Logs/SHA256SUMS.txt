@@ -1,0 +1,10 @@
+5979a3fa0b4e70aff6dc20675e84a14fa584e52ad4d224d9da14d8aa0ef809d3 *Android 10 - Hickman/calllog.db
+69d2c0f4329c9c8ed401aebe5cec6cd3652fcd008f2488618781a282f7eb3113 *Android 10 - Hickman/dialer.db
+9cc5a760b25137b3552e3ed6ef364b96c9d9ff81991fa7eb8da646ff55e8ffb7 *Android 11 - Hickman/calllog.db
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *Android 11 - Hickman/calllog.db-journal
+b927db3b96b087203f27c276cc6dd8ab20fe93d856b37e404a4056bfd3fa5605 *Android 11 - Hickman/dialer.db
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *Android 11 - Hickman/dialer.db-journal
+f2b82349086f13b1114d571f25b2d74c0cefb753e1dc8f988f6a41bd98f31c5d *Android 12 - Hickman/calllog.db
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *Android 12 - Hickman/calllog.db-journal
+07b134c5060f6865e5187e798feb4d0c2fc1bf8b1b10db85a3c806e43a52d896 *Android 12 - Hickman/dialer.db
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *Android 12 - Hickman/dialer.db-journal

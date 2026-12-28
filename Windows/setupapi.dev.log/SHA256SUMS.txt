@@ -1,0 +1,2 @@
+05bef2e67b344db73998b66e12fcf1c8e86e368d7db40be0bc8c899b8f7555a7 *Win10/RathbunVM/setupapi.dev.log
+062b776f8e2b69cc31871f792ea429438f3b46f78fb342d3265be3123a0a4887 *Win11/RathbunVM/setupapi.dev.log

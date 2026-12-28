@@ -1,0 +1,2 @@
+ba21854ddf84fc338c24423b4a921e9e27c3897cb9fb567f1020521112bf3c80 *Win7/EricZimmerman/RecentFileCache 2.bcf
+cd6a3cd76c2b6ba8a0f2038230b375ed53ceefaf993658f82dfbf1a06b9db226 *Win7/EricZimmerman/RecentFileCache.bcf
