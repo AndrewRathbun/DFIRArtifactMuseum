@@ -22,6 +22,8 @@ This subfolder contains samples of the Windows System Resource Usage Monitor (SR
 
 `Dirty` folders have the database as it was collected, before its log files were applied. `Clean` folders have it after repair, so some tools can only open those. Use the `Dirty` samples to test how a tool handles a database from a live computer. The exception is `Win10/RathbunVM/Dirty`, where the database header is already marked as clean.
 
+**Changed line endings:** Git probably changed the line endings in the three `SRUDB.INTEG.RAW` repair logs when they were added, so they probably differ from the originals in size and hash. The hashes in `SHA256SUMS.txt` are for the current copies. The databases are not affected.
+
 SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 ## Documentation

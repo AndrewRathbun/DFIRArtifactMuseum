@@ -20,6 +20,8 @@ This subfolder contains samples of the Windows `setupapi.dev.log` file. It is a 
 | Windows 10 | `Win10/RathbunVM` |
 | Windows 11 | `Win11/RathbunVM` |
 
+**Changed line endings:** Git probably changed the line endings in both log files when they were added, so they probably differ from the originals in size and hash. The hashes in `SHA256SUMS.txt` are for the current copies.
+
 SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 ## Documentation

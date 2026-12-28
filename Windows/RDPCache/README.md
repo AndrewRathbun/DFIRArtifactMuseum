@@ -23,6 +23,8 @@ This subfolder contains samples of the Windows RDP Cache. The Remote Desktop cli
 
 All samples are from Windows 11. Each folder has a zip file collected with KAPE, and the KAPE console log.
 
+**Changed line endings:** Git probably changed the line endings in the four KAPE console logs when they were added, so they probably differ from the originals in size and hash. The hashes in `SHA256SUMS.txt` are for the current copies.
+
 SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 ## Documentation
