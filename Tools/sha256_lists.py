@@ -20,6 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 LIST = "SHA256SUMS.txt"
+NOT_ARTIFACTS = {"Tools"}
 LINE = re.compile(r"([0-9a-f]{64}) [ *](.+)")
 
 
@@ -40,7 +41,7 @@ def try_sha256(path):
 
 def artifact_folders(root):
     for top in sorted(root.iterdir()):
-        if top.is_dir() and not top.name.startswith("."):
+        if top.is_dir() and not top.name.startswith(".") and top.name not in NOT_ARTIFACTS:
             yield from sorted(p for p in top.iterdir() if p.is_dir())
 
 

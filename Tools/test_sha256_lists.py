@@ -21,6 +21,7 @@ class Lists(unittest.TestCase):
         self.put("Windows/LNK/README.md", b"doc")
         self.put("iOS/Photos/x/db", b"three")
         self.put(".github/x/y", b"no")
+        self.put("Tools/__pycache__/x.pyc", b"no")
         self.put("macOS/README.md", b"doc")
         self.put("Windows/!Images/README.md", b"doc")
 
