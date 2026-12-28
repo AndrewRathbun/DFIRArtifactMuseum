@@ -1,0 +1,6 @@
+# Keep every sample exactly as committed, so that its SHA-256 stays the same.
+# Without this, Git for Windows changes the line endings of text samples.
+* -text
+
+# Documentation keeps Git's normal behaviour.
+*.md !text

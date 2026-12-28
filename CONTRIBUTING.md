@@ -15,4 +15,16 @@ If you are contributing a new Artifact, please use the [ArtifactTemplate.md](htt
 
 If you are contributing to an Operating System, please consider updating the associated README, if it makes sense.
 
+## Adding Hashes
+
+Each artifact folder, such as `Windows/LNK`, has a `SHA256SUMS.txt` file that lists the SHA-256 of every sample in it. After adding samples, update the list from the root of the repository with Python 3.8 or later:
+
+`python Tools/sha256_lists.py update Windows/LNK`
+
+To check every list:
+
+`python Tools/sha256_lists.py check`
+
+The hashes show that a sample has not changed since its list was made. They do not show that it matches what was originally collected, so please add the original hash to your README if you have it.
+
 Thank you for any contribution you make! 

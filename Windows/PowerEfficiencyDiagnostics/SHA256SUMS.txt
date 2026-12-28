@@ -1,0 +1,5 @@
+906cd64340d99d9354e177798d56c6648ee5bc66f515ef1225003ded79d79160 *Win10/RathbunVM/energy-report-2022-02-06.xml
+f893b5a821802dc346a4a6a381c6325297d1460edeeb5d4eb329332746ad1253 *Win10/RathbunVM/energy-report.html
+bfc7e11511f594716b8e603e962a434ffe15babd5cbc2ccdc235b97169db8c36 *Win11/RathbunVM/energy-report-2022-02-06.xml
+c658d54b95aa69740bcd4acb1c20c40494f655128e2f7440df95b72e5597b890 *Win11/RathbunVM/energy-report-2022-02-08.xml
+a0019eb04157ca9232cac42e31c4b1ce4a52a9313219d71fee35c75f0e881ef3 *Win11/RathbunVM/energy-report.html

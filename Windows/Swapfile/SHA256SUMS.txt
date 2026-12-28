@@ -1,0 +1,3 @@
+2a1c5f0df1f3bcc5e8bfdd3a8babd60057701a139c16a974dc6d1bac29859ba1 *Win10/APTSimulatorVM/swapfile.7z
+b882f0d9935958fed1a4f6b84b02d0e23bd1f2a9597d8256236f47f30791a1fd *Win10/RathbunVM/swapfile.sys
+6c9a59960ef2cc6b9c96de4e36320cb84420c533d7e8897d677280a645cfe491 *Win11/RathbunVM/swapfile.sys
