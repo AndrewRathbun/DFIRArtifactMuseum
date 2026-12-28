@@ -1,0 +1,2 @@
+8587d33242ade0659d66b5e78efd73df097caf0f35436b1a267e86f114f6e96d *Ubuntu21.10/Magnet2022CTF/xrdp-sesman.log
+6ddf082b14a471decdd0cc81b289f9bcc8c529b2c6ed109c7aa635b3f678f963 *Ubuntu21.10/Magnet2022CTF/xrdp.log
