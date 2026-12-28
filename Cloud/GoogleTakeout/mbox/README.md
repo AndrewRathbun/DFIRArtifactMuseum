@@ -1,8 +1,8 @@
-## MBBox Files
+## MBox Files
 
 ### Windows MBox Viewer
 
-A free tool to view MBOX files is [Windows MBBox Viewer](https://sourceforge.net/projects/mbox-viewer/). 
+A free tool to view MBOX files is [Windows MBox Viewer](https://sourceforge.net/projects/mbox-viewer/). 
 
 ![image](https://github.com/user-attachments/assets/60cd8a2d-5bef-46ee-b971-69c5425270fb)
 
@@ -11,6 +11,8 @@ A free tool to view MBOX files is [Windows MBBox Viewer](https://sourceforge.net
 #### Converting MBox Files to Other Formats
 
 [Aid4Mail](https://www.aid4mail.com/download-free-trial) provides a free trial download with a few limitations (not an issue to test data and research, but problematic when dealing with actual evidence). 
+
+**The PST samples in this museum were converted with the trial version**, so their emails have the changes listed below. Use the mbox files or the zip files in `RawExport` if you need the original content.
 
 #### Aid4Mail Screenshot
 

@@ -1,4 +1,4 @@
-# Android 12 - Call Logs Paths
+# Android 12 - Contacts Paths
 
 | **Artifact** | **Path**                                                          |
 |--------------|-------------------------------------------------------------------|
