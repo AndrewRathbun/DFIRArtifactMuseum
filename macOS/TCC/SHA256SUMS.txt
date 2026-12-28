@@ -1,0 +1,2 @@
+dc042b833403e2e560a36ea861d60c1622aadfe028efded51f0452afc999ce49 *macOS11.2.1/Magnet2021CTF/System/TCC.db
+a9b888fc65b31eac24eaded714cda41f9c31cec1b56b06147b77761ab6bf8c42 *macOS11.2.1/Magnet2021CTF/User/TCC.db

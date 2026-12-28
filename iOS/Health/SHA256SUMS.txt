@@ -10,3 +10,9 @@ ee8029c47e45f15fdef0cd5bdadda3af46b735a10fd1b3d809aa2456bb959e0f *iOS 14.1 - Hic
 5c3d07dd6bd07ba572a90cacad0e34837ce7967ce05d68b11cbf0ac56dd5f6a7 *iOS 14.1 - Hickman/healthdb_secure.sqlite
 a1b2db8b06f453366310bb611b99e9b4741334893e2450900dc304c605b275e0 *iOS 14.1 - Hickman/healthdb_secure.sqlite-shm
 619148a694ae57cb7d4331c4e1fb9d39d754e8b7dd28f5b372605cc4b94fe179 *iOS 14.1 - Hickman/healthdb_secure.sqlite-wal
+91b1ddd779dba9655feda1051726c64041ba1cfc8aa8e491ceea84c81e64ada6 *iOS 15.0.2 - Magnet 2022 CTF/healthdb.sqlite
+fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb *iOS 15.0.2 - Magnet 2022 CTF/healthdb.sqlite-shm
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *iOS 15.0.2 - Magnet 2022 CTF/healthdb.sqlite-wal
+1b4748da7d1bfa1301969416b19ecb4406ae856370552c43a563a9aedf60a680 *iOS 15.0.2 - Magnet 2022 CTF/healthdb_secure.sqlite
+55d38e7ea6eac6c92539bc195bb45e61cb585b8a57ec1ac7487862187e575acb *iOS 15.0.2 - Magnet 2022 CTF/healthdb_secure.sqlite-shm
+02e53b87cdcda124b838296033ed980f8b13e324be562dcbb854dde860d10679 *iOS 15.0.2 - Magnet 2022 CTF/healthdb_secure.sqlite-wal
