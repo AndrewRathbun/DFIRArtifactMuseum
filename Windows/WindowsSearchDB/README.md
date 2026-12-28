@@ -29,6 +29,8 @@ This subfolder contains samples of the Windows Search database. Windows uses it 
 
 `Win10/APTSimulatorVM` has a `Dirty` copy, as it was collected, and a `Clean` copy after repair.
 
+**Changed line endings:** Git probably changed the line endings in the repair log `Win10/APTSimulatorVM/Clean/Windows.INTEG.RAW` when it was added, so it probably differs from the original in size and hash. The hash in `SHA256SUMS.txt` is for the current copy. The databases are not affected.
+
 SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 ## Documentation

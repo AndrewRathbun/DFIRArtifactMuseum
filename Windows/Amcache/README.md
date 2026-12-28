@@ -22,6 +22,8 @@
 
 `Win11/RathbunVM` also has three Program Compatibility Assistant (PCA) files: `PcaAppLaunchDic.txt`, `PcaGeneralDb0.txt` and `PcaGeneralDb1.txt`. These come from `C:\Windows\appcompat\pca`, which was new in Windows 11 22H2, and are a separate artifact that shows program execution.
 
+**Changed line endings:** Git probably changed the line endings in `PcaAppLaunchDic.txt` when it was added, so it probably differs from the original in size and hash. The hash in `SHA256SUMS.txt` is for the current copy.
+
 SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 ## Documentation

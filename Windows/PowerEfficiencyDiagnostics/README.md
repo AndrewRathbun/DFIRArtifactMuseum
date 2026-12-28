@@ -24,6 +24,8 @@ Windows has a scheduled task for this, named `AnalyzeSystem`. There is a copy of
 
 Each folder has `energy-report.html` and one or more dated XML reports.
 
+**Changed line endings:** Git probably changed the line endings in the three XML reports when they were added, so they probably differ from the originals in size and hash. The hashes in `SHA256SUMS.txt` are for the current copies.
+
 SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 ## Documentation
