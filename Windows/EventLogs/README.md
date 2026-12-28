@@ -42,5 +42,6 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 * Andrew Rathbun, for the RathbunVM and APTSimulatorVM samples
 * [Belkasoft](https://belkasoft.com/ctf_march/), for the BelkasoftCTF_InsiderThreat samples
 * [James Smith](https://twitter.com/DFIRmadness), for the StolenSzechuan samples from [The Case of the Stolen Szechuan Sauce](https://dfirmadness.com/the-stolen-szechuan-sauce/)
+* Phill Moore ([randomaccess3](https://github.com/randomaccess3)), for the TheTechHiveScenario samples
 * [Digital Corpora](https://digitalcorpora.org/corpora/disk-images/), for the source of the Windows XP samples
 * Jesse Kornblum and [Digital Forensics Tool Testing](https://dftt.sourceforge.net/test13/), for the source of the Server 2003 samples
