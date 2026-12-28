@@ -1,4 +1,4 @@
-# Android 11 - Call Logs Paths
+# Android 11 - Contacts Paths
 
 | **Artifact** | **Path**                                                          |
 |--------------|-------------------------------------------------------------------|
