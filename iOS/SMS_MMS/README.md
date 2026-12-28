@@ -20,9 +20,7 @@ This database stores messages from the Messages app, including iMessage.
 | iOS version | Folder | Messages without `-wal` | Messages with `-wal` |
 |---|---|---|---|
 | 13.4.1 | `iOS 13.4.1 - Hickman` | 44 | 48 |
-| Probably 14.3 | `iOS 14.1 - Hickman` | 104 | 106 |
-
-The folder named iOS 14.1 is probably from iOS 14.3. See the [iOS README](../README.md) for details.
+| 14.3 | `iOS 14.3 - Hickman` | 104 | 106 |
 
 SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 

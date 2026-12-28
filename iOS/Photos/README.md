@@ -20,10 +20,10 @@ This database stores information about the pictures and videos in the Photos app
 | iOS version | Folder | Main table | Items | In Recently Deleted |
 |---|---|---|---|---|
 | 13.4.1 | `iOS 13.4.1 - Hickman` | `ZGENERICASSET` | 59 | 5 |
-| Probably 14.3 | `iOS 14.1 - Hickman` | `ZASSET` | 131 | 3 |
+| 14.3 | `iOS 14.3 - Hickman` | `ZASSET` | 131 | 3 |
 | 15.0.2 | `iOS 15.0.2 - Magnet 2022 CTF` | `ZASSET` | 13 | 0 |
 
-The numbers include the `-wal` files. The folder named iOS 14.1 is probably from iOS 14.3. See the [iOS README](../README.md) for details.
+The numbers include the `-wal` files.
 
 SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 

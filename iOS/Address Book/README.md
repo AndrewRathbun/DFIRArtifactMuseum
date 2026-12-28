@@ -19,9 +19,7 @@ This database stores the contacts on an iPhone.
 | iOS version | Folder | Contacts in `ABPerson` |
 |---|---|---|
 | 13.4.1 | `iOS 13.4.1 - Hickman` | 2 |
-| Probably 14.3 | `iOS 14.1 - Hickman` | 4 |
-
-The folder named iOS 14.1 is probably from iOS 14.3. See the [iOS README](../README.md) for details.
+| 14.3 | `iOS 14.3 - Hickman` | 4 |
 
 SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
