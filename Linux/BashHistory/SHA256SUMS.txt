@@ -1,0 +1,1 @@
+5271cc289d151e436a21231c27d33fbc2ba1b3511e71931feb300e360e6c555e *Ubuntu21.10/Magnet2022CTF/.bash_history

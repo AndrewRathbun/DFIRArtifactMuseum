@@ -1,0 +1,5 @@
+a2a956180a93a86b95af31d310fa4ab2dbd9f2d6a44a87790a32b1eeff445f9f *Ubuntu21.10/Magnet2022CTF/auth.log
+dd1336850ace34ab01be063479268c3df8b47988811697fe2abcefce10bf869a *Ubuntu21.10/Magnet2022CTF/auth.log.1
+746d9de53c25a363fbc0014e5af896ca998134ea8c7f490843711dad1e427cf8 *Ubuntu21.10/Magnet2022CTF/auth.log.2.gz
+897974ed0d05f2ba5852e0b730a8c0e54a782bc90bca2dc509f326dffff67dd6 *Ubuntu21.10/Magnet2022CTF/auth.log.3.gz
+820400a365f89d49b44d6345df5bbfa3d554faa6d94c053fa61a99d8c6366d37 *Ubuntu21.10/Magnet2022CTF/auth.log.4.gz

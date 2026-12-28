@@ -1,0 +1,4 @@
+93e5dd87f43c75636248a039449f873f2b8997a746386a7d7ca36e6e63804480 *Ubuntu21.10/Magnet2022CTF/history.log
+f2cbeaf7b89be6723682e788bd84bc3a015f8b29cfcfe11046d720d0e1d1e6c2 *Ubuntu21.10/Magnet2022CTF/history.log.1.gz
+5927242254d39d5c0791e54e6a423944a955e2e47a6a075ccb0a9b1fcaa103ea *Ubuntu21.10/Magnet2022CTF/term.log
+5e4bd5024d2de0db7ff22ee6ee37035bac32edb06a58f5bacd44e9a7ce000238 *Ubuntu21.10/Magnet2022CTF/term.log.1.gz

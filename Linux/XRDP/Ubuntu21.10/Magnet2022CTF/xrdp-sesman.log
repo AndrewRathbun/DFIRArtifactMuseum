@@ -1,0 +1,31 @@
+[20220211-20:04:18] [INFO ] starting xrdp-sesman with pid 34577
+[20220211-20:04:18] [INFO ] listening to port 3350 on 127.0.0.1
+[20220211-20:26:26] [INFO ] A connection received from ::1 port 52686
+[20220211-20:30:10] [INFO ] A connection received from ::1 port 52688
+[20220211-20:37:47] [INFO ] A connection received from ::1 port 52690
+[20220211-20:39:47] [INFO ] A connection received from ::1 port 52692
+[20220211-20:40:04] [INFO ] A connection received from ::1 port 52694
+[20220211-20:40:11] [INFO ] A connection received from ::1 port 52696
+[20220211-20:42:09] [INFO ] A connection received from ::1 port 52698
+[20220211-21:00:57] [INFO ] A connection received from ::1 port 52700
+[20220211-21:02:10] [INFO ] A connection received from ::1 port 52702
+[20220211-21:06:24] [INFO ] A connection received from ::1 port 52704
+[20220211-21:07:14] [INFO ] A connection received from ::1 port 52706
+[20220211-21:17:57] [INFO ] A connection received from ::1 port 52708
+[20220211-23:17:56] [INFO ] shutting down sesman 1
+[20220212-17:14:05] [INFO ] starting xrdp-sesman with pid 891
+[20220212-17:14:05] [INFO ] listening to port 3350 on 127.0.0.1
+[20220212-23:21:24] [INFO ] shutting down sesman 1
+[20220214-16:30:14] [INFO ] starting xrdp-sesman with pid 908
+[20220214-16:30:14] [INFO ] listening to port 3350 on 127.0.0.1
+[20220214-16:30:28] [INFO ] shutting down sesman 1
+[20220214-16:31:08] [INFO ] starting xrdp-sesman with pid 818
+[20220214-16:31:08] [INFO ] listening to port 3350 on 127.0.0.1
+[20220214-16:31:39] [INFO ] shutting down sesman 1
+[20220214-16:33:10] [INFO ] starting xrdp-sesman with pid 850
+[20220214-16:33:10] [INFO ] listening to port 3350 on 127.0.0.1
+[20220214-16:33:17] [INFO ] shutting down sesman 1
+[20220215-22:46:59] [INFO ] starting xrdp-sesman with pid 908
+[20220215-22:46:59] [INFO ] listening to port 3350 on 127.0.0.1
+[20220215-22:47:33] [INFO ] starting xrdp-sesman with pid 809
+[20220215-22:47:33] [INFO ] listening to port 3350 on 127.0.0.1

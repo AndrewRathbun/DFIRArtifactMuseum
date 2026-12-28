@@ -1,0 +1,371 @@
+[20220211-20:04:18] [INFO ] address [0.0.0.0] port [3389] mode 1
+[20220211-20:04:18] [INFO ] listening to port 3389 on 0.0.0.0
+[20220211-20:04:18] [INFO ] xrdp_listen_pp done
+[20220211-20:04:20] [INFO ] starting xrdp with pid 34587
+[20220211-20:04:20] [INFO ] address [0.0.0.0] port [3389] mode 1
+[20220211-20:04:20] [INFO ] listening to port 3389 on 0.0.0.0
+[20220211-20:04:20] [INFO ] xrdp_listen_pp done
+[20220211-20:26:22] [INFO ] Socket 12: AF_INET6 connection received from ::ffff:127.0.0.1 port 34630
+[20220211-20:26:22] [INFO ] Using default X.509 certificate: /etc/xrdp/cert.pem
+[20220211-20:26:22] [INFO ] Using default X.509 key file: /etc/xrdp/key.pem
+[20220211-20:26:22] [ERROR] Cannot read private key file /etc/xrdp/key.pem: Permission denied
+[20220211-20:26:22] [INFO ] connected client computer name: rshell-lenovo
+[20220211-20:26:22] [INFO ]   client supports 40 bit encryption
+[20220211-20:26:22] [INFO ]   client supports 128 bit encryption
+[20220211-20:26:22] [INFO ]   client supports 56 bit encryption
+[20220211-20:26:22] [INFO ]   client supports fips encryption
+[20220211-20:26:22] [INFO ]   client and server support high crypt, using high crypt
+[20220211-20:26:22] [INFO ] adding channel item name rdpdr chan_id 1004 flags 0xc0800000
+[20220211-20:26:22] [INFO ] adding channel item name rdpsnd chan_id 1005 flags 0xc0000000
+[20220211-20:26:22] [INFO ] adding channel item name cliprdr chan_id 1006 flags 0xc0a00000
+[20220211-20:26:22] [INFO ] adding channel item name drdynvc chan_id 1007 flags 0xc0800000
+[20220211-20:26:22] [ERROR] error unknown xrdp_sec_process_mcs_data tag 0xc006 size 8
+[20220211-20:26:22] [ERROR] error unknown xrdp_sec_process_mcs_data tag 0xc00a size 8
+[20220211-20:26:23] [INFO ] xrdp_load_keyboard_layout: keyboard_type [4] keyboard_subtype [0]
+[20220211-20:26:23] [INFO ] xrdp_load_keyboard_layout: model [] variant [] layout [us] options []
+[20220211-20:26:23] [INFO ] Non-TLS connection established from ::ffff:127.0.0.1 port 34630: encrypted with standard RDP security
+[20220211-20:26:23] [INFO ] xrdp_caps_process_pointer: client supports new(color) cursor
+[20220211-20:26:23] [INFO ] xrdp_caps_process_codecs: RemoteFX, codec id 3, properties len 49
+[20220211-20:26:23] [INFO ] Loading keymap file /etc/xrdp/km-00000409.ini
+[20220211-20:26:23] [WARN ] local keymap file for 0x00000409 found and doesn't match built in keymap, using local keymap file
+[20220211-20:26:23] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-20:26:23] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-20:26:23] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-20:26:23] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-20:26:23] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-20:26:23] [INFO ] drdynvc_process_capability_response: DVC version 2 selected
+[20220211-20:26:26] [INFO ] xrdp_wm_log_msg: sesman connect ok
+[20220211-20:26:28] [INFO ] xrdp_wm_log_msg: login failed for display 0
+[20220211-20:26:31] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-20:26:31] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-20:26:31] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-20:26:31] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-20:26:31] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-20:30:06] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-20:30:11] [INFO ] xrdp_wm_log_msg: sesman connect ok
+[20220211-20:30:13] [INFO ] xrdp_wm_log_msg: login failed for display 0
+[20220211-20:30:17] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-20:30:17] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-20:30:17] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-20:30:17] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-20:30:17] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-20:30:22] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-20:30:50] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-20:37:04] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-20:37:09] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-20:37:14] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-20:37:42] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-20:37:47] [INFO ] xrdp_wm_log_msg: sesman connect ok
+[20220211-20:37:50] [INFO ] xrdp_wm_log_msg: login failed for display 0
+[20220211-20:37:55] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-20:37:55] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-20:37:55] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-20:37:55] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-20:37:55] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-20:38:07] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-20:38:11] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-20:38:20] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-20:39:28] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-20:39:40] [INFO ] Socket 12: AF_INET6 connection received from ::ffff:127.0.0.1 port 34648
+[20220211-20:39:40] [INFO ] Using default X.509 certificate: /etc/xrdp/cert.pem
+[20220211-20:39:40] [INFO ] Using default X.509 key file: /etc/xrdp/key.pem
+[20220211-20:39:40] [ERROR] Cannot read private key file /etc/xrdp/key.pem: Permission denied
+[20220211-20:39:40] [INFO ] connected client computer name: rshell-lenovo
+[20220211-20:39:40] [INFO ]   client supports 40 bit encryption
+[20220211-20:39:40] [INFO ]   client supports 128 bit encryption
+[20220211-20:39:40] [INFO ]   client supports 56 bit encryption
+[20220211-20:39:40] [INFO ]   client supports fips encryption
+[20220211-20:39:40] [INFO ]   client and server support high crypt, using high crypt
+[20220211-20:39:40] [INFO ] adding channel item name rdpdr chan_id 1004 flags 0xc0800000
+[20220211-20:39:40] [INFO ] adding channel item name rdpsnd chan_id 1005 flags 0xc0000000
+[20220211-20:39:40] [INFO ] adding channel item name cliprdr chan_id 1006 flags 0xc0a00000
+[20220211-20:39:40] [INFO ] adding channel item name drdynvc chan_id 1007 flags 0xc0800000
+[20220211-20:39:40] [ERROR] error unknown xrdp_sec_process_mcs_data tag 0xc006 size 8
+[20220211-20:39:40] [ERROR] error unknown xrdp_sec_process_mcs_data tag 0xc00a size 8
+[20220211-20:39:41] [INFO ] xrdp_load_keyboard_layout: keyboard_type [4] keyboard_subtype [0]
+[20220211-20:39:41] [INFO ] xrdp_load_keyboard_layout: model [] variant [] layout [us] options []
+[20220211-20:39:41] [INFO ] Non-TLS connection established from ::ffff:127.0.0.1 port 34648: encrypted with standard RDP security
+[20220211-20:39:41] [INFO ] xrdp_caps_process_pointer: client supports new(color) cursor
+[20220211-20:39:41] [INFO ] xrdp_caps_process_codecs: RemoteFX, codec id 3, properties len 49
+[20220211-20:39:41] [INFO ] Loading keymap file /etc/xrdp/km-00000409.ini
+[20220211-20:39:41] [WARN ] local keymap file for 0x00000409 found and doesn't match built in keymap, using local keymap file
+[20220211-20:39:41] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-20:39:41] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-20:39:41] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-20:39:41] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-20:39:41] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-20:39:41] [INFO ] drdynvc_process_capability_response: DVC version 2 selected
+[20220211-20:39:47] [INFO ] xrdp_wm_log_msg: sesman connect ok
+[20220211-20:39:49] [INFO ] xrdp_wm_log_msg: login failed for display 0
+[20220211-20:39:51] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-20:39:51] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-20:39:51] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-20:39:51] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-20:39:51] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-20:40:04] [INFO ] xrdp_wm_log_msg: sesman connect ok
+[20220211-20:40:06] [INFO ] xrdp_wm_log_msg: login failed for display 0
+[20220211-20:40:09] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-20:40:09] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-20:40:09] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-20:40:09] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-20:40:09] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-20:40:12] [INFO ] xrdp_wm_log_msg: sesman connect ok
+[20220211-20:40:14] [INFO ] xrdp_wm_log_msg: login failed for display 0
+[20220211-20:40:20] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-20:40:20] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-20:40:20] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-20:40:20] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-20:40:20] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-20:41:12] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-20:41:14] [ERROR]   out xrdp_mcs_disconnect error - 2
+[20220211-20:42:08] [INFO ] Socket 12: AF_INET6 connection received from ::ffff:127.0.0.1 port 34650
+[20220211-20:42:08] [INFO ] Using default X.509 certificate: /etc/xrdp/cert.pem
+[20220211-20:42:08] [INFO ] Using default X.509 key file: /etc/xrdp/key.pem
+[20220211-20:42:08] [ERROR] Cannot read private key file /etc/xrdp/key.pem: Permission denied
+[20220211-20:42:08] [INFO ] connected client computer name: rshell-lenovo
+[20220211-20:42:08] [INFO ]   client supports 40 bit encryption
+[20220211-20:42:08] [INFO ]   client supports 128 bit encryption
+[20220211-20:42:08] [INFO ]   client supports 56 bit encryption
+[20220211-20:42:08] [INFO ]   client supports fips encryption
+[20220211-20:42:08] [INFO ]   client and server support high crypt, using high crypt
+[20220211-20:42:08] [INFO ] adding channel item name rdpdr chan_id 1004 flags 0xc0800000
+[20220211-20:42:08] [INFO ] adding channel item name rdpsnd chan_id 1005 flags 0xc0000000
+[20220211-20:42:08] [INFO ] adding channel item name cliprdr chan_id 1006 flags 0xc0a00000
+[20220211-20:42:08] [INFO ] adding channel item name drdynvc chan_id 1007 flags 0xc0800000
+[20220211-20:42:08] [ERROR] error unknown xrdp_sec_process_mcs_data tag 0xc006 size 8
+[20220211-20:42:08] [ERROR] error unknown xrdp_sec_process_mcs_data tag 0xc00a size 8
+[20220211-20:42:09] [INFO ] xrdp_load_keyboard_layout: keyboard_type [4] keyboard_subtype [0]
+[20220211-20:42:09] [INFO ] xrdp_load_keyboard_layout: model [] variant [] layout [us] options []
+[20220211-20:42:09] [INFO ] Non-TLS connection established from ::ffff:127.0.0.1 port 34650: encrypted with standard RDP security
+[20220211-20:42:09] [INFO ] xrdp_caps_process_pointer: client supports new(color) cursor
+[20220211-20:42:09] [INFO ] xrdp_caps_process_codecs: RemoteFX, codec id 3, properties len 49
+[20220211-20:42:09] [INFO ] Loading keymap file /etc/xrdp/km-00000409.ini
+[20220211-20:42:09] [WARN ] local keymap file for 0x00000409 found and doesn't match built in keymap, using local keymap file
+[20220211-20:42:09] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-20:42:09] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-20:42:09] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-20:42:09] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-20:42:09] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-20:42:09] [INFO ] xrdp_wm_log_msg: sesman connect ok
+[20220211-20:42:09] [INFO ] drdynvc_process_capability_response: DVC version 2 selected
+[20220211-20:42:11] [INFO ] xrdp_wm_log_msg: login failed for display 0
+[20220211-20:44:36] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-20:45:08] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-20:45:35] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:00:27] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:00:28] [ERROR]   out xrdp_mcs_disconnect error - 2
+[20220211-21:00:49] [INFO ] Socket 12: AF_INET6 connection received from ::ffff:192.168.191.253 port 49584
+[20220211-21:00:49] [INFO ] Using default X.509 certificate: /etc/xrdp/cert.pem
+[20220211-21:00:49] [INFO ] Using default X.509 key file: /etc/xrdp/key.pem
+[20220211-21:00:49] [ERROR] Cannot read private key file /etc/xrdp/key.pem: Permission denied
+[20220211-21:00:49] [INFO ] connected client computer name: rshell-lenovo
+[20220211-21:00:49] [INFO ]   client supports 40 bit encryption
+[20220211-21:00:49] [INFO ]   client supports 128 bit encryption
+[20220211-21:00:49] [INFO ]   client supports 56 bit encryption
+[20220211-21:00:49] [INFO ]   client supports fips encryption
+[20220211-21:00:49] [INFO ]   client and server support high crypt, using high crypt
+[20220211-21:00:49] [INFO ] adding channel item name rdpdr chan_id 1004 flags 0xc0800000
+[20220211-21:00:49] [INFO ] adding channel item name rdpsnd chan_id 1005 flags 0xc0000000
+[20220211-21:00:49] [INFO ] adding channel item name cliprdr chan_id 1006 flags 0xc0a00000
+[20220211-21:00:49] [INFO ] adding channel item name drdynvc chan_id 1007 flags 0xc0800000
+[20220211-21:00:49] [ERROR] error unknown xrdp_sec_process_mcs_data tag 0xc006 size 8
+[20220211-21:00:49] [ERROR] error unknown xrdp_sec_process_mcs_data tag 0xc00a size 8
+[20220211-21:00:50] [INFO ] xrdp_load_keyboard_layout: keyboard_type [4] keyboard_subtype [0]
+[20220211-21:00:50] [INFO ] xrdp_load_keyboard_layout: model [] variant [] layout [us] options []
+[20220211-21:00:50] [INFO ] Non-TLS connection established from ::ffff:192.168.191.253 port 49584: encrypted with standard RDP security
+[20220211-21:00:50] [INFO ] xrdp_caps_process_pointer: client supports new(color) cursor
+[20220211-21:00:50] [INFO ] xrdp_caps_process_codecs: RemoteFX, codec id 3, properties len 49
+[20220211-21:00:50] [INFO ] Loading keymap file /etc/xrdp/km-00000409.ini
+[20220211-21:00:50] [WARN ] local keymap file for 0x00000409 found and doesn't match built in keymap, using local keymap file
+[20220211-21:00:50] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-21:00:50] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-21:00:50] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-21:00:50] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-21:00:50] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-21:00:50] [INFO ] drdynvc_process_capability_response: DVC version 2 selected
+[20220211-21:00:57] [INFO ] xrdp_wm_log_msg: sesman connect ok
+[20220211-21:01:00] [INFO ] xrdp_wm_log_msg: login failed for display 0
+[20220211-21:01:03] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-21:01:03] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-21:01:03] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-21:01:03] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-21:01:03] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-21:01:04] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:01:45] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:02:09] [INFO ] Socket 12: AF_INET6 connection received from ::ffff:192.168.191.253 port 49586
+[20220211-21:02:09] [INFO ] Using default X.509 certificate: /etc/xrdp/cert.pem
+[20220211-21:02:09] [INFO ] Using default X.509 key file: /etc/xrdp/key.pem
+[20220211-21:02:09] [ERROR] Cannot read private key file /etc/xrdp/key.pem: Permission denied
+[20220211-21:02:09] [INFO ] connected client computer name: rshell-lenovo
+[20220211-21:02:09] [INFO ]   client supports 40 bit encryption
+[20220211-21:02:09] [INFO ]   client supports 128 bit encryption
+[20220211-21:02:09] [INFO ]   client supports 56 bit encryption
+[20220211-21:02:09] [INFO ]   client supports fips encryption
+[20220211-21:02:09] [INFO ]   client and server support high crypt, using high crypt
+[20220211-21:02:09] [INFO ] adding channel item name rdpdr chan_id 1004 flags 0xc0800000
+[20220211-21:02:09] [INFO ] adding channel item name rdpsnd chan_id 1005 flags 0xc0000000
+[20220211-21:02:09] [INFO ] adding channel item name cliprdr chan_id 1006 flags 0xc0a00000
+[20220211-21:02:09] [INFO ] adding channel item name drdynvc chan_id 1007 flags 0xc0800000
+[20220211-21:02:09] [ERROR] error unknown xrdp_sec_process_mcs_data tag 0xc006 size 8
+[20220211-21:02:09] [ERROR] error unknown xrdp_sec_process_mcs_data tag 0xc00a size 8
+[20220211-21:02:09] [INFO ] xrdp_load_keyboard_layout: keyboard_type [4] keyboard_subtype [0]
+[20220211-21:02:10] [INFO ] xrdp_load_keyboard_layout: model [] variant [] layout [us] options []
+[20220211-21:02:10] [INFO ] Non-TLS connection established from ::ffff:192.168.191.253 port 49586: encrypted with standard RDP security
+[20220211-21:02:10] [INFO ] xrdp_caps_process_pointer: client supports new(color) cursor
+[20220211-21:02:10] [INFO ] xrdp_caps_process_codecs: RemoteFX, codec id 3, properties len 49
+[20220211-21:02:10] [INFO ] Loading keymap file /etc/xrdp/km-00000409.ini
+[20220211-21:02:10] [WARN ] local keymap file for 0x00000409 found and doesn't match built in keymap, using local keymap file
+[20220211-21:02:10] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-21:02:10] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-21:02:10] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-21:02:10] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-21:02:10] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-21:02:10] [INFO ] xrdp_wm_log_msg: sesman connect ok
+[20220211-21:02:10] [INFO ] drdynvc_process_capability_response: DVC version 2 selected
+[20220211-21:02:12] [INFO ] xrdp_wm_log_msg: login failed for display 0
+[20220211-21:02:13] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:02:13] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:02:51] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:02:51] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:03:28] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:03:28] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:04:26] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:04:26] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:06:10] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:06:10] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:06:15] [INFO ] Socket 12: AF_INET6 connection received from ::ffff:192.168.191.253 port 49588
+[20220211-21:06:15] [INFO ] Using default X.509 certificate: /etc/xrdp/cert.pem
+[20220211-21:06:15] [INFO ] Using default X.509 key file: /etc/xrdp/key.pem
+[20220211-21:06:15] [ERROR] Cannot read private key file /etc/xrdp/key.pem: Permission denied
+[20220211-21:06:15] [INFO ] connected client computer name: rshell-lenovo
+[20220211-21:06:15] [INFO ]   client supports 40 bit encryption
+[20220211-21:06:15] [INFO ]   client supports 128 bit encryption
+[20220211-21:06:15] [INFO ]   client supports 56 bit encryption
+[20220211-21:06:15] [INFO ]   client supports fips encryption
+[20220211-21:06:15] [INFO ]   client and server support high crypt, using high crypt
+[20220211-21:06:15] [INFO ] adding channel item name rdpdr chan_id 1004 flags 0xc0800000
+[20220211-21:06:15] [INFO ] adding channel item name rdpsnd chan_id 1005 flags 0xc0000000
+[20220211-21:06:15] [INFO ] adding channel item name cliprdr chan_id 1006 flags 0xc0a00000
+[20220211-21:06:15] [INFO ] adding channel item name drdynvc chan_id 1007 flags 0xc0800000
+[20220211-21:06:15] [ERROR] error unknown xrdp_sec_process_mcs_data tag 0xc006 size 8
+[20220211-21:06:15] [ERROR] error unknown xrdp_sec_process_mcs_data tag 0xc00a size 8
+[20220211-21:06:15] [INFO ] xrdp_load_keyboard_layout: keyboard_type [4] keyboard_subtype [0]
+[20220211-21:06:15] [INFO ] xrdp_load_keyboard_layout: model [] variant [] layout [us] options []
+[20220211-21:06:15] [INFO ] Non-TLS connection established from ::ffff:192.168.191.253 port 49588: encrypted with standard RDP security
+[20220211-21:06:16] [INFO ] xrdp_caps_process_pointer: client supports new(color) cursor
+[20220211-21:06:16] [INFO ] xrdp_caps_process_codecs: RemoteFX, codec id 3, properties len 49
+[20220211-21:06:16] [INFO ] Loading keymap file /etc/xrdp/km-00000409.ini
+[20220211-21:06:16] [WARN ] local keymap file for 0x00000409 found and doesn't match built in keymap, using local keymap file
+[20220211-21:06:16] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-21:06:16] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-21:06:16] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-21:06:16] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-21:06:16] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-21:06:16] [INFO ] drdynvc_process_capability_response: DVC version 2 selected
+[20220211-21:06:24] [INFO ] xrdp_wm_log_msg: sesman connect ok
+[20220211-21:06:26] [INFO ] xrdp_wm_log_msg: login failed for display 0
+[20220211-21:06:29] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-21:06:29] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-21:06:29] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-21:06:29] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-21:06:29] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-21:06:51] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:06:51] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:06:51] [ERROR] xrdp_channel_process returned unhandled error
+[20220211-21:06:58] [ERROR] xrdp_wm_log_msg: error loading libxrdpneutrinordp.so specified in xrdp.ini, please add a valid entry like lib=libxrdp-vnc.so or similar
+[20220211-21:06:58] [ERROR] Failure setting up module
+[20220211-21:06:59] [ERROR] xrdp_wm_log_msg: error loading libxrdpneutrinordp.so specified in xrdp.ini, please add a valid entry like lib=libxrdp-vnc.so or similar
+[20220211-21:06:59] [ERROR] Failure setting up module
+[20220211-21:07:04] [ERROR] xrdp_wm_log_msg: error loading libxrdpneutrinordp.so specified in xrdp.ini, please add a valid entry like lib=libxrdp-vnc.so or similar
+[20220211-21:07:04] [ERROR] Failure setting up module
+[20220211-21:07:04] [ERROR] xrdp_wm_log_msg: error loading libxrdpneutrinordp.so specified in xrdp.ini, please add a valid entry like lib=libxrdp-vnc.so or similar
+[20220211-21:07:04] [ERROR] Failure setting up module
+[20220211-21:07:04] [ERROR] xrdp_wm_log_msg: error loading libxrdpneutrinordp.so specified in xrdp.ini, please add a valid entry like lib=libxrdp-vnc.so or similar
+[20220211-21:07:04] [ERROR] Failure setting up module
+[20220211-21:07:04] [ERROR] xrdp_wm_log_msg: error loading libxrdpneutrinordp.so specified in xrdp.ini, please add a valid entry like lib=libxrdp-vnc.so or similar
+[20220211-21:07:04] [ERROR] Failure setting up module
+[20220211-21:07:15] [INFO ] xrdp_wm_log_msg: sesman connect ok
+[20220211-21:07:17] [INFO ] xrdp_wm_log_msg: login failed for display 0
+[20220211-21:07:28] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-21:07:29] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-21:07:29] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-21:07:29] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-21:07:29] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-21:07:31] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-21:07:31] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-21:07:31] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-21:07:31] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-21:07:31] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-21:07:35] [ERROR]   out xrdp_mcs_disconnect error - 2
+[20220211-21:07:39] [ERROR]   out xrdp_mcs_disconnect error - 2
+[20220211-21:17:49] [INFO ] Socket 12: AF_INET6 connection received from ::ffff:192.168.191.253 port 49590
+[20220211-21:17:49] [INFO ] Using default X.509 certificate: /etc/xrdp/cert.pem
+[20220211-21:17:49] [INFO ] Using default X.509 key file: /etc/xrdp/key.pem
+[20220211-21:17:49] [ERROR] Cannot read private key file /etc/xrdp/key.pem: Permission denied
+[20220211-21:17:49] [INFO ] connected client computer name: rshell-lenovo
+[20220211-21:17:49] [INFO ]   client supports 40 bit encryption
+[20220211-21:17:49] [INFO ]   client supports 128 bit encryption
+[20220211-21:17:49] [INFO ]   client supports 56 bit encryption
+[20220211-21:17:49] [INFO ]   client supports fips encryption
+[20220211-21:17:49] [INFO ]   client and server support high crypt, using high crypt
+[20220211-21:17:49] [INFO ] adding channel item name rdpdr chan_id 1004 flags 0xc0800000
+[20220211-21:17:49] [INFO ] adding channel item name rdpsnd chan_id 1005 flags 0xc0000000
+[20220211-21:17:49] [INFO ] adding channel item name cliprdr chan_id 1006 flags 0xc0a00000
+[20220211-21:17:49] [INFO ] adding channel item name drdynvc chan_id 1007 flags 0xc0800000
+[20220211-21:17:49] [ERROR] error unknown xrdp_sec_process_mcs_data tag 0xc006 size 8
+[20220211-21:17:49] [ERROR] error unknown xrdp_sec_process_mcs_data tag 0xc00a size 8
+[20220211-21:17:50] [INFO ] xrdp_load_keyboard_layout: keyboard_type [4] keyboard_subtype [0]
+[20220211-21:17:50] [INFO ] xrdp_load_keyboard_layout: model [] variant [] layout [us] options []
+[20220211-21:17:50] [INFO ] Non-TLS connection established from ::ffff:192.168.191.253 port 49590: encrypted with standard RDP security
+[20220211-21:17:50] [INFO ] xrdp_caps_process_pointer: client supports new(color) cursor
+[20220211-21:17:50] [INFO ] xrdp_caps_process_codecs: RemoteFX, codec id 3, properties len 49
+[20220211-21:17:50] [INFO ] Loading keymap file /etc/xrdp/km-00000409.ini
+[20220211-21:17:50] [WARN ] local keymap file for 0x00000409 found and doesn't match built in keymap, using local keymap file
+[20220211-21:17:50] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-21:17:50] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-21:17:50] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-21:17:50] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-21:17:50] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-21:17:50] [INFO ] drdynvc_process_capability_response: DVC version 2 selected
+[20220211-21:17:57] [INFO ] xrdp_wm_log_msg: sesman connect ok
+[20220211-21:17:59] [INFO ] xrdp_wm_log_msg: login failed for display 0
+[20220211-21:18:02] [ERROR] libxrdp_query_channel - Channel 0 name rdpdr
+[20220211-21:18:02] [ERROR] libxrdp_query_channel - Channel 1 name rdpsnd
+[20220211-21:18:02] [ERROR] libxrdp_query_channel - Channel 2 name cliprdr
+[20220211-21:18:02] [ERROR] libxrdp_query_channel - Channel 3 name drdynvc
+[20220211-21:18:02] [ERROR] libxrdp_query_channel - Channel out of range 4
+[20220211-21:18:07] [ERROR]   out xrdp_mcs_disconnect error - 2
+[20220212-17:14:05] [INFO ] address [0.0.0.0] port [3389] mode 1
+[20220212-17:14:05] [INFO ] listening to port 3389 on 0.0.0.0
+[20220212-17:14:05] [INFO ] xrdp_listen_pp done
+[20220212-17:14:07] [INFO ] starting xrdp with pid 916
+[20220212-17:14:07] [INFO ] address [0.0.0.0] port [3389] mode 1
+[20220212-17:14:07] [INFO ] listening to port 3389 on 0.0.0.0
+[20220212-17:14:07] [INFO ] xrdp_listen_pp done
+[20220214-16:30:14] [INFO ] address [0.0.0.0] port [3389] mode 1
+[20220214-16:30:14] [INFO ] listening to port 3389 on 0.0.0.0
+[20220214-16:30:14] [INFO ] xrdp_listen_pp done
+[20220214-16:30:16] [INFO ] starting xrdp with pid 935
+[20220214-16:30:16] [INFO ] address [0.0.0.0] port [3389] mode 1
+[20220214-16:30:16] [INFO ] listening to port 3389 on 0.0.0.0
+[20220214-16:30:16] [INFO ] xrdp_listen_pp done
+[20220214-16:31:08] [INFO ] address [0.0.0.0] port [3389] mode 1
+[20220214-16:31:08] [INFO ] listening to port 3389 on 0.0.0.0
+[20220214-16:31:08] [INFO ] xrdp_listen_pp done
+[20220214-16:31:10] [INFO ] starting xrdp with pid 846
+[20220214-16:31:10] [INFO ] address [0.0.0.0] port [3389] mode 1
+[20220214-16:31:10] [INFO ] listening to port 3389 on 0.0.0.0
+[20220214-16:31:10] [INFO ] xrdp_listen_pp done
+[20220214-16:33:10] [INFO ] address [0.0.0.0] port [3389] mode 1
+[20220214-16:33:10] [INFO ] listening to port 3389 on 0.0.0.0
+[20220214-16:33:10] [INFO ] xrdp_listen_pp done
+[20220214-16:33:12] [INFO ] starting xrdp with pid 888
+[20220214-16:33:12] [INFO ] address [0.0.0.0] port [3389] mode 1
+[20220214-16:33:12] [INFO ] listening to port 3389 on 0.0.0.0
+[20220214-16:33:12] [INFO ] xrdp_listen_pp done
+[20220215-22:46:59] [INFO ] address [0.0.0.0] port [3389] mode 1
+[20220215-22:46:59] [INFO ] listening to port 3389 on 0.0.0.0
+[20220215-22:46:59] [INFO ] xrdp_listen_pp done
+[20220215-22:47:33] [INFO ] address [0.0.0.0] port [3389] mode 1
+[20220215-22:47:33] [INFO ] listening to port 3389 on 0.0.0.0
+[20220215-22:47:33] [INFO ] xrdp_listen_pp done
