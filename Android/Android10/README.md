@@ -16,6 +16,7 @@ The folders keep the app names from the phone. For a list of every SQLite databa
 * `telephony.db` can show details of SIM cards that were used in the phone.
 * `sulogs.db` belongs to Magisk, so it shows that Magisk, a tool for rooting phones, was on this phone.
 * An empty database can still be useful for testing. A parser should report no results, not an error.
+* **Keep the `-wal` and `-shm` files with the database.** `sulogs.db` has no tables without them. Work on a copy, because opening a database can merge its `-wal` file into it and delete the `-wal` file.
 
 ## Samples
 
@@ -45,9 +46,13 @@ All of the samples are in `JoshHickman`.
 | `rmq.db` | `com.google.android.gms` | Message queue for Google Play services | No |
 | `IpMemoryStore.db` | `com.google.android.networkstack` | Details of networks the phone has used | Yes |
 | `superpacks.db` | `com.google.android.tts` | Voice downloads for text-to-speech | Yes |
-| `sulogs.db` | `com.topjohnwu.magisk` | Log for Magisk, a tool used to root the phone | No tables |
+| `sulogs.db` | `com.topjohnwu.magisk` | Log for Magisk, a tool used to root the phone | Yes, only in the `-wal` file |
 
-"No tables" means that the file is a valid SQLite database with nothing in it. This database uses write-ahead log mode, so the data may have been in `-wal` files that were not collected. See the [Android README](../README.md) for details.
+**What the `-wal` file adds**
+
+Without its `-wal` file, `sulogs.db` opens with no tables. With it, the `logs` table has 4 root requests from Android's shell app (`com.android.shell`), dated January 29 to February 14, 2020 (UTC). The command each time is `/system/bin/sh`.
+
+The `-wal` and `-shm` files were added in December 2026. They come from `Pixel 3.zip`, the non-Cellebrite extraction in the same image. The `sulogs.db` in that file is identical to the one here.
 
 `mmssms.db`, `phenotype.db` and `rmq.db` exist in more than one place on the phone. The museum did not record which copy each one is, but the folder probably holds the ones from `/data/user_de/0`.
 
