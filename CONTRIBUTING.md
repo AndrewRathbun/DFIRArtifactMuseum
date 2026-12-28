@@ -90,6 +90,14 @@ The hashes show that a sample has not changed since its list was made. They do n
 2. Fill in the description and the checklist.
 3. If it resolves an issue, add a line such as `This closes #123`.
 
+GitHub then checks that:
+
+* Every sample matches its hash, and every new sample is listed
+* Every artifact folder has a README
+* Links between files in the museum work
+
+It also warns us if existing samples are changed, moved or removed. To check the READMEs yourself, run `python Tools/check_readmes.py` from the root of the repository.
+
 ## Reporting a Problem
 
 If you find a mistake, or personal data in a sample, please [open an issue](https://github.com/AndrewRathbun/DFIRArtifactMuseum/issues/new/choose).
