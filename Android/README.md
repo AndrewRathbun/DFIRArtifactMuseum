@@ -8,9 +8,9 @@ The goal of this repo is to archive artifacts from all versions of various OS's 
 
 ## Known Issues
 
-**Some databases have no tables.** These files are valid SQLite databases, but they are empty and identical to each other:
+**Some databases have no tables.** These files are valid SQLite databases, but they are empty. All of them are identical, except for the Android 11 file:
 
 * `Android9/JoshHickman`: `alarms.db`, `btopp.db`, `carrierIdentification.db`, `CarrierInformation.db`, `modem_configs.db` and `slices_index.db`
-* `Android10/JoshHickman`: `sulogs.db`
+* `Android10/JoshHickman` and `Android11/JoshHickman`: `sulogs.db`
 
 They use SQLite's write-ahead log mode, so their data may have been in `-wal` files that were not collected with them. An empty result from a parser is expected for these samples.
