@@ -1,0 +1,117 @@
+Apr  6 00:00:00 stu-21-155-171-184 com.apple.siri-distributed-evaluation[1192]: sandbox initialization failed: <internal init prelude>:456:12: unable to open common.sb: not found
+		(apply error x)
+Apr  6 00:00:00 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.siri-distributed-evaluation[1192]): Service exited with abnormal code: 1
+Apr  6 00:00:43 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0C000000-0600-0000-0000-000000000000[1193]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:00:44 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0B000000-0100-0000-0000-000000000000[1194]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:00:46 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0F000000-0000-0000-0000-000000000000[1195]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:02:37 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0F000000-0100-0000-0000-000000000000[1197]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:02:39 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.AddressBook.abd): Service only ran for 8 seconds. Pushing respawn out by 2 seconds.
+Apr  6 00:03:22 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0B000000-0200-0000-0000-000000000000[1199]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:03:24 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.04000000-0200-0000-0000-000000000000[1207]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:03:41 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0C000000-0700-0000-0000-000000000000[1200]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:05:00 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0B000000-0200-0000-0000-000000000000[1208]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:05:00 stu-21-155-171-184 syslogd[49]: ASL Sender Statistics
+Apr  6 00:06:50 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0C000000-0000-0000-0000-000000000000[1209]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:07:19 stu-21-155-171-184 timed[91]: settimeofday({0x606bde77,0xcb07}) == 0
+Apr  6 00:08:02 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0B000000-0300-0000-0000-000000000000[1210]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:08:02 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.04000000-0300-0000-0000-000000000000[1219]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:08:02 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0F000000-0200-0000-0000-000000000000[1215]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:08:29 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.02000000-0600-0000-0000-000000000000[1212]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:08:29 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0E000000-0500-0000-0000-000000000000[1217]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:08:29 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.05000000-0000-0000-0000-000000000000[1213]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:08:29 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.10000000-0600-0000-0000-000000000000[1214]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:08:29 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0D000000-0100-0000-0000-000000000000[1218]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:08:29 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.09000000-0600-0000-0000-000000000000[1216]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:08:29 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0C000000-0100-0000-0000-000000000000[1211]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:13:16 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.10000000-0700-0000-0000-000000000000[1220]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:15:00 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0B000000-0300-0000-0000-000000000000[1221]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:15:00 stu-21-155-171-184 syslogd[49]: ASL Sender Statistics
+Apr  6 00:15:31 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.10000000-0000-0000-0000-000000000000[1223]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:18:53 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.10000000-0100-0000-0000-000000000000[1225]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:23:08 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.10000000-0200-0000-0000-000000000000[1226]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:25:00 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0B000000-0400-0000-0000-000000000000[1227]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:25:00 stu-21-155-171-184 syslogd[49]: ASL Sender Statistics
+Apr  6 00:25:23 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.10000000-0300-0000-0000-000000000000[1228]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:30:04 stu-21-155-171-184 syslogd[49]: Configuration Notice:
+	ASL Module "com.apple.cdscheduler" claims selected messages.
+	Those messages may not appear in standard system log files or in the ASL database.
+Apr  6 00:30:04 stu-21-155-171-184 syslogd[49]: Configuration Notice:
+	ASL Module "com.apple.install" claims selected messages.
+	Those messages may not appear in standard system log files or in the ASL database.
+Apr  6 00:30:04 stu-21-155-171-184 syslogd[49]: Configuration Notice:
+	ASL Module "com.apple.authd" sharing output destination "/var/log/asl" with ASL Module "com.apple.asl".
+	Output parameters from ASL Module "com.apple.asl" override any specified in ASL Module "com.apple.authd".
+Apr  6 00:30:04 stu-21-155-171-184 syslogd[49]: Configuration Notice:
+	ASL Module "com.apple.authd" sharing output destination "/var/log/system.log" with ASL Module "com.apple.asl".
+	Output parameters from ASL Module "com.apple.asl" override any specified in ASL Module "com.apple.authd".
+Apr  6 00:30:04 stu-21-155-171-184 syslogd[49]: Configuration Notice:
+	ASL Module "com.apple.authd" claims selected messages.
+	Those messages may not appear in standard system log files or in the ASL database.
+Apr  6 00:30:04 stu-21-155-171-184 syslogd[49]: Configuration Notice:
+	ASL Module "com.apple.eventmonitor" claims selected messages.
+	Those messages may not appear in standard system log files or in the ASL database.
+Apr  6 00:30:04 stu-21-155-171-184 syslogd[49]: Configuration Notice:
+	ASL Module "com.apple.mail" claims selected messages.
+	Those messages may not appear in standard system log files or in the ASL database.
+Apr  6 00:30:04 stu-21-155-171-184 syslogd[49]: Configuration Notice:
+	ASL Module "com.apple.performance" claims selected messages.
+	Those messages may not appear in standard system log files or in the ASL database.
+Apr  6 00:30:04 stu-21-155-171-184 syslogd[49]: Configuration Notice:
+	ASL Module "com.apple.iokit.power" claims selected messages.
+	Those messages may not appear in standard system log files or in the ASL database.
+Apr  6 00:30:04 stu-21-155-171-184 syslogd[49]: Configuration Notice:
+	ASL Module "com.apple.contacts.ContactsAutocomplete" claims selected messages.
+	Those messages may not appear in standard system log files or in the ASL database.
+Apr  6 00:30:04 stu-21-155-171-184 syslogd[49]: Configuration Notice:
+	ASL Module "com.apple.mkb" sharing output destination "/private/var/log/keybagd.log" with ASL Module "com.apple.mkb.internal".
+	Output parameters from ASL Module "com.apple.mkb.internal" override any specified in ASL Module "com.apple.mkb".
+Apr  6 00:30:04 stu-21-155-171-184 syslogd[49]: Configuration Notice:
+	ASL Module "com.apple.mkb" claims selected messages.
+	Those messages may not appear in standard system log files or in the ASL database.
+Apr  6 00:30:04 stu-21-155-171-184 syslogd[49]: Configuration Notice:
+	ASL Module "com.apple.AddressBookLegacy" claims selected messages.
+	Those messages may not appear in standard system log files or in the ASL database.
+Apr  6 00:30:04 stu-21-155-171-184 syslogd[49]: Configuration Notice:
+	ASL Module "com.apple.MessageTracer" claims selected messages.
+	Those messages may not appear in standard system log files or in the ASL database.
+Apr  6 00:30:04 stu-21-155-171-184 syslogd[49]: Configuration Notice:
+	ASL Module "com.apple.clouddocs" claims selected messages.
+	Those messages may not appear in standard system log files or in the ASL database.
+Apr  6 00:30:29 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.10000000-0400-0000-0000-000000000000[1229]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:35:00 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0B000000-0500-0000-0000-000000000000[1232]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:35:00 stu-21-155-171-184 syslogd[49]: ASL Sender Statistics
+Apr  6 00:35:57 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.10000000-0500-0000-0000-000000000000[1233]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:38:11 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.10000000-0600-0000-0000-000000000000[1234]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:40:29 stu-21-155-171-184 timed[91]: settimeofday({0x606be63d,0x86afa}) == 0
+Apr  6 00:40:29 stu-21-155-171-184 remindd[1236]: objc[1236]: Class REMCDChangeTrackingState is implemented in both /System/Library/PrivateFrameworks/ReminderKit.framework/Versions/A/ReminderKit and /usr/libexec/remindd. One of the two will be used. Which one is undefined.
+Apr  6 00:40:29 stu-21-155-171-184 com.apple.siri-distributed-evaluation[1237]: sandbox initialization failed: <internal init prelude>:456:12: unable to open common.sb: not found
+		(apply error x)
+Apr  6 00:40:29 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.siri-distributed-evaluation[1237]): Service exited with abnormal code: 1
+Apr  6 00:41:13 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.10000000-0700-0000-0000-000000000000[1239]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:41:15 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0D000000-0200-0000-0000-000000000000[1238]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:45:00 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0B000000-0600-0000-0000-000000000000[1240]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:45:00 stu-21-155-171-184 syslogd[49]: ASL Sender Statistics
+Apr  6 00:47:02 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0D000000-0300-0000-0000-000000000000[1241]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:52:45 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0D000000-0400-0000-0000-000000000000[1242]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:55:00 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0B000000-0700-0000-0000-000000000000[1243]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:55:00 stu-21-155-171-184 syslogd[49]: ASL Sender Statistics
+Apr  6 00:56:18 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0D000000-0500-0000-0000-000000000000[1244]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 00:59:12 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0D000000-0600-0000-0000-000000000000[1245]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 01:03:18 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.AddressBook.abd): Service only ran for 8 seconds. Pushing respawn out by 2 seconds.
+Apr  6 01:03:21 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0D000000-0700-0000-0000-000000000000[1248]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 01:04:03 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0D000000-0000-0000-0000-000000000000[1253]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 01:04:12 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.10000000-0000-0000-0000-000000000000[1252]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 01:04:27 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.09000000-0700-0000-0000-000000000000[1254]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 01:05:00 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0B000000-0000-0000-0000-000000000000[1255]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 01:05:00 stu-21-155-171-184 syslogd[49]: ASL Sender Statistics
+Apr  6 01:09:20 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.09000000-0000-0000-0000-000000000000[1256]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 01:10:13 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.09000000-0100-0000-0000-000000000000[1257]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 01:10:48 stu-21-155-171-184 syncdefaultsd[1259]: objc[1259]: Class SYDClient is implemented in both /System/Library/PrivateFrameworks/SyncedDefaults.framework/Versions/A/SyncedDefaults and /System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd. One of the two will be used. Which one is undefined.
+Apr  6 01:10:48 stu-21-155-171-184 syncdefaultsd[1259]: objc[1259]: Class SYDJournal is implemented in both /System/Library/PrivateFrameworks/SyncedDefaults.framework/Versions/A/SyncedDefaults and /System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd. One of the two will be used. Which one is undefined.
+Apr  6 01:11:21 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.09000000-0200-0000-0000-000000000000[1258]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 01:13:35 stu-21-155-171-184 timed[91]: settimeofday({0x606bedff,0x44174}) == 0
+Apr  6 01:13:36 stu-21-155-171-184 syncdefaultsd[1260]: objc[1260]: Class SYDClient is implemented in both /System/Library/PrivateFrameworks/SyncedDefaults.framework/Versions/A/SyncedDefaults and /System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd. One of the two will be used. Which one is undefined.
+Apr  6 01:13:36 stu-21-155-171-184 syncdefaultsd[1260]: objc[1260]: Class SYDJournal is implemented in both /System/Library/PrivateFrameworks/SyncedDefaults.framework/Versions/A/SyncedDefaults and /System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd. One of the two will be used. Which one is undefined.
+Apr  6 01:14:19 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.09000000-0300-0000-0000-000000000000[1261]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 01:14:19 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.0C000000-0200-0000-0000-000000000000[1262]): Service exited due to SIGKILL | sent by mds[77]
+Apr  6 01:14:21 stu-21-155-171-184 com.apple.xpc.launchd[1] (com.apple.mdworker.shared.10000000-0100-0000-0000-000000000000[1263]): Service exited due to SIGKILL | sent by mds[77]

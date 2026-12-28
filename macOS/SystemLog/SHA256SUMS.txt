@@ -1,0 +1,8 @@
+8e138dac58d313834802b8cf9ca3a20582f248dc4d9a6cd00d4a20cf4737a896 *macOS11.2.1/Magnet2021CTF/system.log
+c788ceaed59e7f19dbd28f040150fa34e30f5340aefad212ea7569b71a92c5df *macOS11.2.1/Magnet2021CTF/system.log.0.gz
+d2a755af807e5ed736ef2e7990b3942c49136d4fa3c8419db19d3e9d3b39189c *macOS11.2.1/Magnet2021CTF/system.log.1.gz
+b59b00a26b88f68c0d64adcf6a75b63ce685210203358d3d74767645aaa16a62 *macOS11.2.1/Magnet2021CTF/system.log.2.gz
+5e40eab8fcc59c88db0af88544a97f6f2bf278c8e2c8beb3aa07e404eaa81450 *macOS11.2.1/Magnet2021CTF/system.log.3.gz
+e7de154bafe64df0a639340f290631977486bd07fc6a7e6b7d291166bf38afda *macOS11.2.1/Magnet2021CTF/system.log.4.gz
+04ca1a6484f2851eb3384435afbb5241467cfcc2d19a63677a7003e911a287f0 *macOS11.2.1/Magnet2021CTF/system.log.5.gz
+e99a0ef2446dcde7a0e4adb0c78bb03a6533f3b2dac83e5d42e5b868cd680585 *macOS11.2.1/Magnet2021CTF/system.log.6.gz

@@ -1,0 +1,19 @@
+systemsetup -setremotelogon on
+sudo systemsetup -setremotelogon on
+sudo systemsetup -setremotelogin on
+exit
+ls
+ls -la
+chmod u+x Agent
+./Agent
+chmod u+x Agent
+ls
+Agent
+run Agent
+./Agent
+ls
+rm agent2 
+ls
+exit
+ip a
+exit

@@ -1,0 +1,2 @@
+c080ad7c94d8a8d399c0f334ecbc498c127908ee1f7c63f44e36b93584f0b77b *macOS11.2.1/Magnet2021CTF/InstallHistory.plist
+80196967015d532cfc267257cb784f841dcb3134b5cf3c3bd2385cfd7cc48417 *macOS11.2.1/Magnet2021CTF/install.log

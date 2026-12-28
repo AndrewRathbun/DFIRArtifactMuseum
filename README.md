@@ -68,6 +68,7 @@ Special thank you to [Kevin Pagano](https://twitter.com/KevinPagano3) for the [a
    * [Registry](https://github.com/EricZimmerman/Registry/tree/master/Registry.Test)
    * [SDB](https://github.com/EricZimmerman/SDB/tree/c8fbacf2a5e30babf6a959c5ff7d4ed13f6fda1f/SBD.Test/Test%20Files)
 * Windows Server 2003 event logs - recovered from the `boomer-win2003` memory image by Jesse Kornblum, [Digital Forensics Tool Testing](https://dftt.sourceforge.net/test13/) (released under the [GPL](http://www.gnu.org/licenses/licenses.html#GPL))
+* Magnet Forensics 2021 and 2022 CTF images - [Digital Corpora](https://downloads.digitalcorpora.org/corpora/scenarios/magnet/) (with permission from Magnet Forensics, as recorded in [issue 8](https://github.com/AndrewRathbun/DFIRArtifactMuseum/issues/8))
 * NPS 2009 Domexusers (Windows XP) event logs - [Digital Corpora](https://digitalcorpora.org/corpora/disk-images/) (original content is [CC0 unless otherwise noted](https://digitalcorpora.org/about-digitalcorpora/terms-of-use/))
 * [James Smith](https://twitter.com/DFIRmadness) - [The Case of the Stolen Szechuan Sauce](https://dfirmadness.com/the-stolen-szechuan-sauce/) (with explicit permission)
 * [Maxim Suhanov](https://twitter.com/errno_fail) - Various samples from [his GitHub repositories](https://github.com/msuhanov?tab=repositories) (with [explicit permission](https://twitter.com/errno_fail/status/1509473411793408005?s=20&t=QPEMSLpH1eLvkqcVBQQHBg))

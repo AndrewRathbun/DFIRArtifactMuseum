@@ -25,6 +25,7 @@ These databases store Apple Health data, such as steps, heart rate, sleep and wo
 |---|---|---|---|
 | 13.4.1 | `iOS 13.4.1 - Hickman` | 48,950 | 6 |
 | Probably 14.3 | `iOS 14.1 - Hickman` | 146,482 | 12 |
+| 15.0.2 | `iOS 15.0.2 - Magnet 2022 CTF` | 688 | 0 |
 
 The numbers include the `-wal` files. The folder named iOS 14.1 is probably from iOS 14.3. See the [iOS README](../README.md) for details.
 
@@ -38,5 +39,7 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 ## Acknowledgments
 
-* Josh Hickman, who made the [public iOS images](https://thebinaryhick.blog/public_images/) these samples come from
-* Kevin Pagano ([stark4n6](https://github.com/stark4n6)), who added the samples
+* Josh Hickman, who made the [public iOS images](https://thebinaryhick.blog/public_images/) the iOS 13 and 14 samples come from
+* Kevin Pagano ([stark4n6](https://github.com/stark4n6)), who added the iOS 13 and 14 samples
+* [Magnet Forensics](https://www.magnetforensics.com/), for the iOS 15.0.2 image and for permission to share samples from it
+* Jordan Kimball, Dylan Navarro, Hayley Froio, Alayna Cash and Jessica Hyde, for creating that image
