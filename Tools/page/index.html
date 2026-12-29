@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DFIR Artifact Museum</title>
+<meta name="viewport" content="width=device-width">
+<meta name="description" content="Search the forensic artifact samples in the DFIR Artifact Museum.">
+<style>
+:root{color-scheme:light dark;--slate:#454b4c;--blush:#fff2f4;--bg:light-dark(#fff,#1b1e1f);--ink:light-dark(#23282a,#eceeee);--soft:light-dark(#5a6365,#a9b1b3);--line:light-dark(#d9dcdd,#3b4143);--field:light-dark(#fff2f4,#272b2c);--rose:light-dark(#a11d48,#ff9db5)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
+header,main,footer{padding-inline:max(16px,calc((100vw - 1160px)/2))}
+header{background:var(--slate);color:#fff;overflow:hidden}
+.top{display:grid;grid-template-columns:1fr 250px;gap:32px;align-items:end}
+.words{padding-block:36px 32px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 8px;font-weight:700}
+header p{margin:0 0 20px;color:var(--blush);max-width:60ch}
+header svg{display:block;width:100%;height:auto;fill:var(--blush)}
+input,select,button{font:inherit;color:inherit;min-height:44px;border-radius:6px}
+#q{width:100%;padding:10px 14px;font-size:18px;border:0;background:#fff;color:#23282a}
+#q::placeholder{color:#667073}
+a{color:var(--rose)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+header :focus-visible{outline-color:#ffb3c6}
+#systems{display:flex;flex-wrap:wrap;gap:8px;padding-block:20px 14px}
+button{cursor:pointer;background:transparent;border:1px solid var(--line);padding:6px 14px}
+button:hover{border-color:var(--ink)}
+#systems button[aria-pressed=true]{background:light-dark(#454b4c,#fff2f4);color:light-dark(#fff,#23282a);border-color:transparent}
+#systems span{opacity:.75;font-size:14px}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+label{font-size:14px;color:var(--soft)}
+select{display:block;width:100%;margin-top:2px;padding:8px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:16px}
+.state{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;min-height:60px;padding-block:12px}
+.state p{margin:0;font-weight:600}
+ul{list-style:none;margin:0;padding:0}
+#list{border-top:1px solid var(--line)}
+#list>li{border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px}
+details{grid-area:1/1/2/3}
+.go{grid-area:1/2;align-self:start;margin-top:14px;padding:6px 0;z-index:1;font-size:15px}
+summary{cursor:pointer;padding:12px 120px 12px 24px;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";position:absolute;left:4px;top:21px;border:solid var(--soft);border-width:0 2px 2px 0;width:7px;height:7px;transform:rotate(-45deg)}
+[open]>summary::before{transform:rotate(45deg)}
+summary:hover b{color:var(--rose)}
+summary b{font-size:17px;font-weight:600}
+.meta{display:block;color:var(--soft);font-size:15px;overflow-wrap:anywhere}
+.hit{color:var(--rose)}
+.body{padding:4px 0 24px 24px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 20px;margin:0 0 16px;font-size:15px}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.none{color:var(--soft);font-style:italic}
+.files{background:var(--field);border-radius:6px;padding:4px 16px}
+.files li{padding:10px 0;border-bottom:1px solid var(--line)}
+.files li:last-child{border:0}
+.files a{overflow-wrap:anywhere}
+.files span{color:var(--soft);font-size:14px;white-space:nowrap;margin-left:10px}
+code{font:13px/1.5 Consolas,ui-monospace,monospace;overflow-wrap:anywhere}
+.files code{display:block;color:var(--soft)}
+.more{margin-top:12px}
+.empty{padding:36px 0;max-width:60ch}
+footer{margin-top:40px;padding-block:24px 40px;background:var(--field);font-size:15px}
+footer p{max-width:80ch;margin:0 0 8px}
+[hidden]{display:none!important}
+@media(max-width:760px){.top{grid-template-columns:1fr}header svg{display:none}.words{padding-block:24px}.filters{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}.body{padding-left:0}.go{grid-area:2/1;margin:-8px 0 10px 24px}summary{padding-right:0}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="words">
+<h1>DFIR Artifact Museum</h1>
+<p>Sample files for testing forensic tools and learning how artifacts work. <span id="total"></span></p>
+<label for="q" hidden>Search</label>
+<input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Search samples" placeholder="Search by artifact, file name or SHA-256">
+</div>
+<svg viewBox="0 0 250 178" aria-hidden="true"><path d="M125 4 246 54v11H4V54zM16 65h16v101H16zM49 65h16v101H49zM185 65h16v101h-16zM218 65h16v101h-16zM81 65h88v101h-18v-39a26 26 0 0 0-52 0v39H81zM4 166h242v12H4z"/></svg>
+</div></header>
+<main>
+<div id="systems" role="group" aria-label="Operating system"></div>
+<div class="filters">
+<label>Artifact<select id="artifact"></select></label>
+<label>OS version<select id="version"></select></label>
+<label>Source<select id="source"></select></label>
+<label>Order<select id="order"><option value="">By name</option><option value="files">Most files first</option><option value="bytes">Largest first</option></select></label>
+</div>
+<div class="state"><p id="count" role="status">Loading the list of samples…</p><button id="clear" hidden>Clear search and filters</button></div>
+<ul id="list"></ul>
+<div id="empty" class="empty" hidden>No samples match. Try fewer words, or clear the filters.</div>
+</main>
+<footer>
+<p>"Unknown" means that the detail is not recorded. The hashes show whether a file has changed since it was listed here. They do not show that it matches what was first collected.</p>
+<p>Some samples come from simulated attacks, so antivirus software may react to them. Use a test computer.</p>
+<p><a href="https://github.com/AndrewRathbun/DFIRArtifactMuseum">The museum on GitHub</a> · <a href="https://github.com/AndrewRathbun/DFIRArtifactMuseum/blob/main/README.md#downloading-samples">Download a whole folder</a> · <a href="https://github.com/AndrewRathbun/DFIRArtifactMuseum/blob/main/CONTRIBUTING.md">Add a sample</a></p>
+</footer>
+<script type="application/json" id="data"></script>
+<script>
+{
+const REPO='https://github.com/AndrewRathbun/DFIRArtifactMuseum/',RAW='https://raw.githubusercontent.com/AndrewRathbun/DFIRArtifactMuseum/main/';
+const $=id=>document.getElementById(id),FILTERS=['artifact','version','source'],SHOWN=50;
+const natural=new Intl.Collator('en',{numeric:true}).compare;
+const url=path=>path.split('/').map(encodeURIComponent).join('/');
+const plural=(n,word)=>`${n.toLocaleString('en')} ${word}${n===1?'':'s'}`;
+const state={q:'',os:'',artifact:'',version:'',source:'',order:'',open:''};
+let rows=[];
+
+// Text from the museum is always added as text, never as HTML
+function el(tag,props={},...children){const e=Object.assign(document.createElement(tag),props);e.append(...children);return e}
+function link(text,href){return /^https?:\/\//.test(href)?el('a',{href},text):text}
+function size(n){let i=0;for(;n>=1000&&i<3;i++)n/=1000;return `${i&&n<10?n.toFixed(1):Math.round(n)} ${['bytes','KB','MB','GB'][i]}`}
+function versionGroup(v){return (v.match(/^(Windows Server \d+( R2)?|Windows \S+|Chrome OS \d+|\S+ \d[\d.]*)/)||[v])[0]}
+
+function prepare(row){
+  row.version=versionGroup(row.os_version);
+  row.origin=row.source.split(',')[0];
+  row.name=/[\/(]/.test(row.artifact)||row.title==='unknown'?row.artifact:row.title;
+  row.text=[row.folder,row.os,row.artifact,row.title,row.os_version,row.source].join('\n').toLowerCase();
+  row.search=row.contents.map(f=>f[0].toLowerCase());
+}
+// Only a long run of hash characters is compared with the hashes, so that short words and numbers do not match by chance
+const isHash=w=>/^[0-9a-f]{12,64}$/.test(w);
+// A number must match a whole number, so that 11 does not find 1118
+const has=(text,w)=>/^\d+$/.test(w)?new RegExp(`(?<!\\d)${w}(?!\\d)`).test(text):text.includes(w);
+// Every word must match the folder's details or one file. Returns the matching files, or null for no match
+function match(row,words){
+  const rest=words.filter(w=>!has(row.text,w));
+  if(!rest.length)return [];
+  const files=row.contents.filter((f,i)=>rest.every(w=>has(row.search[i],w)||isHash(w)&&f[2].startsWith(w)));
+  return files.length?files:null;
+}
+const passes=(row,skip)=>['os',...FILTERS].every(k=>k===skip||!state[k]||row[k==='artifact'?'name':k==='source'?'origin':k]===state[k]);
+
+function options(id,rows,key,all){
+  const counts=new Map;for(const r of rows)counts.set(r[key],(counts.get(r[key])||0)+1);
+  if(state[id]&&!counts.has(state[id]))counts.set(state[id],0);
+  $(id).replaceChildren(el('option',{value:''},all),...[...counts].sort((a,b)=>natural(a[0],b[0])).map(([v,n])=>el('option',{value:v},`${v} (${n})`)));
+  $(id).value=state[id];
+}
+function body(row,found){
+  const detail=(name,value)=>[el('dt',{},name),el('dd',value==='unknown'?{className:'none'}:{},value)];
+  const list=el('ul',{className:'files'}),more=el('button',{className:'more'});
+  const files=found.length?found:row.contents;
+  const add=items=>list.append(...items.map(([path,bytes,hash])=>el('li',{},link(path,RAW+url(row.folder+'/'+path)),el('span',{},size(bytes)),el('code',{},hash))));
+  const rest=()=>row.contents.length-list.children.length;
+  add(files.slice(0,SHOWN));
+  more.textContent=`Show all ${plural(row.contents.length,'file')}`;more.hidden=!rest();
+  more.onclick=()=>{list.replaceChildren();add(row.contents);more.hidden=true};
+  return el('div',{className:'body'},el('dl',{},
+    ...detail('Folder',row.folder),...detail('OS version',row.os_version),
+    ...detail('Source',row.source_url==='unknown'?row.source:link(row.source,row.source_url)),
+    ...detail('Collected',row.collected),...detail('Collected with',row.collected_with),...detail('Permission',row.permission),
+    ...(row.readme?detail('About this artifact',link('Read the README',REPO+'blob/main/'+url(row.readme))):[])),list,more);
+}
+function item({row,found}){
+  const meta=el('span',{className:'meta'},`${row.os_version==='unknown'?'OS version unknown':row.os_version} · ${row.source==='unknown'?'Source unknown':row.source} · ${plural(row.files,'file')}, ${size(row.bytes)}`);
+  const summary=el('summary',{},el('b',{},row.name),meta);
+  if(found.length)summary.append(el('span',{className:'meta hit'},found.length===1?`Matching file: ${found[0][0]}`:`${plural(found.length,'matching file')}`));
+  const details=el('details',{},summary);
+  const fill=()=>{if(!details.querySelector('.body'))details.append(body(row,found))};
+  if(state.open===row.folder){fill();details.open=true}
+  details.ontoggle=()=>{if(details.open){fill();state.open=row.folder}else if(state.open===row.folder)state.open='';save()};
+  const go=link('Open folder',REPO+'tree/main/'+url(row.folder));go.className='go';go.ariaLabel=`Open folder ${row.folder} on GitHub`;
+  return el('li',{},details,go);
+}
+function save(){
+  const p=new URLSearchParams(Object.entries(state).filter(e=>e[1]));
+  history.replaceState(null,'','#'+p);
+}
+function load(){
+  const p=new URLSearchParams(location.hash.slice(1));
+  for(const k in state)state[k]=p.get(k)||'';
+  if(!['files','bytes'].includes(state.order))state.order='';
+  $('q').value=state.q;$('order').value=state.order;
+}
+function draw(){
+  const words=state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits=rows.map(row=>({row,found:match(row,words)})).filter(h=>h.found);
+  const of=skip=>hits.map(h=>h.row).filter(r=>passes(r,skip));
+  const systems=[...new Set(rows.map(r=>r.os))].sort(natural),forOs=of('os');
+  $('systems').replaceChildren(...['',...systems].map(os=>{
+    const n=os?forOs.filter(r=>r.os===os).length:forOs.length;
+    const b=el('button',{onclick(){Object.assign(state,{os,version:'',artifact:'',open:''});draw();$('systems').querySelector('[aria-pressed=true]').focus()}},os||'All',' ',el('span',{},String(n)));
+    b.setAttribute('aria-pressed',state.os===os);return b}));
+  options('artifact',of('artifact'),'name','All artifacts');
+  options('version',of('version'),'version','All versions');
+  options('source',of('source'),'origin','All sources');
+  const shown=hits.filter(h=>passes(h.row));
+  const by=state.order;
+  shown.sort((a,b)=>(by?b.row[by]-a.row[by]:0)||natural(a.row.os,b.row.os)||natural(a.row.name,b.row.name)||natural(a.row.os_version,b.row.os_version)||natural(a.row.folder,b.row.folder));
+  $('count').textContent=`${plural(shown.length,'folder')}, ${plural(shown.reduce((n,h)=>n+(h.found.length||h.row.files),0),words.length?'matching file':'file')}`;
+  $('clear').hidden=!(state.q||state.os||FILTERS.some(k=>state[k]));
+  $('empty').hidden=!!shown.length;
+  $('list').replaceChildren(...shown.map(item));
+  save();
+}
+function start(data){
+  rows=data;rows.forEach(prepare);load();
+  $('total').textContent=`${plural(rows.reduce((n,r)=>n+r.files,0),'file')} in ${plural(rows.length,'folder')}.`;
+  let wait;
+  $('q').oninput=()=>{clearTimeout(wait);wait=setTimeout(()=>{state.q=$('q').value.trim();state.open='';draw()},120)};
+  for(const k of [...FILTERS,'order'])$(k).onchange=()=>{state[k]=$(k).value;draw()};
+  $('clear').onclick=()=>{for(const k in state)if(k!=='order')state[k]='';$('q').value='';draw();$('q').focus()};
+  addEventListener('hashchange',()=>{load();draw()});
+  draw();
+  $('list').querySelector('[open]')?.scrollIntoView({block:'center'});
+}
+const inside=$('data').textContent.trim();
+(inside?Promise.resolve(JSON.parse(inside)):fetch('samples.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}))
+  .then(start).catch(e=>{console.error(e);$('count').replaceChildren('The list could not be loaded. ',link('Open the catalog on GitHub',REPO+'blob/main/catalog.md'))});
+}
+</script>
+</body>
+</html>

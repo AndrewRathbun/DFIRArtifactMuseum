@@ -38,6 +38,8 @@ Want to see what the future holds for the DFIRArtifactMuseum repo? Check out the
 
 ## Finding Samples
 
+The [search page](https://andrewrathbun.github.io/DFIRArtifactMuseum/) searches the samples by artifact, file name or SHA-256, and links to each file. It is updated after every change to the museum.
+
 [catalog.csv](catalog.csv) lists every sample folder, with its artifact, operating system version and source. Open it on GitHub and type in the search box above the table, or open it in a spreadsheet. "unknown" means that the detail is not recorded.
 
 [catalog.md](catalog.md) lists the same folders with links that you can click.

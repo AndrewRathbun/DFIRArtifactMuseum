@@ -1,0 +1,63 @@
+name: Search page
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: search-page
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the page
+    if: github.repository == 'AndrewRathbun/DFIRArtifactMuseum' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publish: ${{ steps.pages.outputs.publish }}
+    steps:
+      - name: Check that GitHub Pages is turned on
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = "workflow" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::The search page was not published. In Settings, Pages, set Source to GitHub Actions, then run this workflow again."
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.pages.outputs.publish == 'true'
+        with:
+          persist-credentials: false
+      - name: Build
+        if: steps.pages.outputs.publish == 'true'
+        run: python3 Tools/build_page.py "$RUNNER_TEMP/page"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.pages.outputs.publish == 'true'
+        with:
+          path: ${{ runner.temp }}/page
+
+  publish:
+    name: Publish the page
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write # to publish the page
+      id-token: write # to show GitHub Pages where the page came from
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
