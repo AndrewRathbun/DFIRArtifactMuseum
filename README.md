@@ -31,7 +31,8 @@ The DFIR Artifact Museum is a community-driven archive of DFIR-related artifacts
 
 **[Go to the live page](https://andrewrathbun.github.io/DFIRArtifactMuseum/)** to see the whole catalog. There you can:
 
-* Search by artifact, file name or SHA-256
+* Search by artifact, file name or SHA-256, including the names of files inside `.zip`, `.7z` and `.rar` samples
+* Check if a file of yours is in the museum. The file stays on your computer
 * Filter by operating system, artifact, version and source
 * See the size and SHA-256 of each file, and download it
 
@@ -43,7 +44,7 @@ The catalog is also in this repository, as a [spreadsheet file](catalog.csv) and
 
 To download one file, find it on the [live page](https://andrewrathbun.github.io/DFIRArtifactMuseum/), open its folder in the list and select the file name. If a text file opens in the browser instead, save it from there.
 
-To download one folder without the rest of the museum, use [Git](https://git-scm.com/downloads). Put the folder path, which the live page shows, in single quotes:
+To download one folder without the rest of the museum, use [Git](https://git-scm.com/downloads). Put the folder path, which the live page shows, in single quotes. The live page can also copy these commands for you:
 
 ```
 git clone --filter=blob:none --sparse https://github.com/AndrewRathbun/DFIRArtifactMuseum.git

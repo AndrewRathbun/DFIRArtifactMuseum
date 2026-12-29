@@ -66,7 +66,24 @@ dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
 .files span{color:var(--soft);font-size:14px;white-space:nowrap;margin-left:10px}
 code{font:13px/1.5 Consolas,ui-monospace,monospace;overflow-wrap:anywhere}
 .files code{display:block;color:var(--soft)}
+.files .hash{margin:0;font-size:inherit;white-space:normal}
 .more{margin-top:12px}
+.copy{min-height:0;padding:1px 9px;font-size:13px;margin-left:8px;color:var(--ink)}
+dd .copy{margin:6px 0 0}
+.files details{margin-top:4px}
+.files summary{padding:4px 0 4px 20px;font-size:14px;color:var(--soft)}
+.files summary::before{top:9px}
+.names{border-left:2px solid var(--line);margin:4px 0 4px 6px;padding-left:14px}
+.names li{padding:3px 0;border:0;font-size:14px;overflow-wrap:anywhere}
+.check{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;font-size:15px;color:var(--blush)}
+.check button{border-color:#ffffff80;color:#fff}
+.check button:hover{background:#ffffff1f;border-color:#fff}
+.check span{flex:1 1 260px}
+#results{margin-top:20px;border:1px solid var(--line);border-radius:6px;background:var(--field);padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+#results ul{max-height:320px;overflow:auto}
+#results li{padding:4px 0;overflow-wrap:anywhere}
+#results li a{display:block}
+.drop{outline:4px dashed var(--rose);outline-offset:-8px}
 .empty{padding:36px 0;max-width:60ch}
 footer{margin-top:40px;padding-block:24px 40px;background:var(--field);font-size:15px}
 footer p{max-width:80ch;margin:0 0 8px}
@@ -90,10 +107,12 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
 <h1 translate="no">DFIR Artifact Museum</h1>
 <p><span data-t="tagline">Sample files for testing forensic tools and learning how artifacts work.</span> <span id="total"></span></p>
 <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Search samples" placeholder="Search by artifact, file name or SHA-256">
+<div class="check"><button id="check" type="button" data-t="checkFile">Check a file</button><span data-t="checkHint">Is your file in the museum? Choose it, or drop it on this page. It stays on your computer.</span><input id="pick" type="file" multiple hidden></div>
 </div>
 <svg viewBox="0 0 250 178" aria-hidden="true"><path d="M125 4 246 54v11H4V54zM16 65h16v101H16zM49 65h16v101H49zM185 65h16v101h-16zM218 65h16v101h-16zM81 65h88v101h-18v-39a26 26 0 0 0-52 0v39H81zM4 166h242v12H4z"/></svg>
 </div></header>
 <main>
+<div id="results" hidden><ul role="status"></ul><button type="button" data-t="close">Close</button></div>
 <div id="systems" role="group" aria-label="Operating system"></div>
 <div class="filters">
 <label><span data-t="artifact">Artifact</span><select id="artifact"></select></label>
@@ -102,6 +121,7 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
 <label><span data-t="order">Order</span><select id="order"><option value="" data-t="byName">By name</option><option value="files" data-t="mostFiles">Most files first</option><option value="bytes" data-t="largest">Largest first</option></select></label>
 </div>
 <div class="state"><p id="count" role="status">Loading the list of samples…</p><button id="clear" data-t="clear" hidden>Clear search and filters</button></div>
+<p id="insideError" data-t="insideError" hidden>The files inside archives could not be searched.</p>
 <ul id="list"></ul>
 <div id="empty" class="empty" data-t="empty" hidden>No samples match. Try fewer words, or clear the filters.</div>
 </main>
@@ -157,6 +177,21 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "darkMode": "Switch to dark mode",
  "lightMode": "Switch to light mode",
  "translate": "Translate",
+ "checkFile": "Check a file",
+ "checkHint": "Is your file in the museum? Choose it, or drop it on this page. It stays on your computer.",
+ "checking": "Checking…",
+ "found": "In the museum:",
+ "notFound": "No sample has the same SHA-256. Files inside archives are not compared.",
+ "emptyFile": "This file is empty.",
+ "unreadable": "This file could not be read.",
+ "close": "Close",
+ "inside": "{files} inside",
+ "insideError": "The files inside archives could not be searched.",
+ "copy": "Copy",
+ "copied": "Copied",
+ "copyHash": "Copy the SHA-256 of {file}",
+ "download": "Download",
+ "copyCommand": "Copy the download command",
  "files": {
   "one": "{n} file",
   "other": "{n} files"
@@ -215,6 +250,21 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "darkMode": "Cambiar a modo oscuro",
  "lightMode": "Cambiar a modo claro",
  "translate": "Traducir",
+ "checkFile": "Comprobar un archivo",
+ "checkHint": "¿Está su archivo en el museo? Elíjalo o suéltelo en esta página. No sale de su equipo.",
+ "checking": "Comprobando…",
+ "found": "En el museo:",
+ "notFound": "Ninguna muestra tiene el mismo SHA-256. No se comparan los archivos dentro de archivos comprimidos.",
+ "emptyFile": "Este archivo está vacío.",
+ "unreadable": "No se pudo leer este archivo.",
+ "close": "Cerrar",
+ "inside": "{files} dentro",
+ "insideError": "No se pudo buscar dentro de los archivos comprimidos.",
+ "copy": "Copiar",
+ "copied": "Copiado",
+ "copyHash": "Copiar el SHA-256 de {file}",
+ "download": "Descargar",
+ "copyCommand": "Copiar el comando de descarga",
  "files": {
   "one": "{n} archivo",
   "other": "{n} archivos"
@@ -273,6 +323,21 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "darkMode": "Passer en mode sombre",
  "lightMode": "Passer en mode clair",
  "translate": "Traduire",
+ "checkFile": "Vérifier un fichier",
+ "checkHint": "Votre fichier est-il dans le musée ? Choisissez-le ou déposez-le sur cette page. Il reste sur votre ordinateur.",
+ "checking": "Vérification…",
+ "found": "Dans le musée :",
+ "notFound": "Aucun échantillon n'a le même SHA-256. Les fichiers contenus dans des archives ne sont pas comparés.",
+ "emptyFile": "Ce fichier est vide.",
+ "unreadable": "Ce fichier n'a pas pu être lu.",
+ "close": "Fermer",
+ "inside": "{files} à l'intérieur",
+ "insideError": "La recherche dans les archives n'a pas fonctionné.",
+ "copy": "Copier",
+ "copied": "Copié",
+ "copyHash": "Copier le SHA-256 de {file}",
+ "download": "Télécharger",
+ "copyCommand": "Copier la commande de téléchargement",
  "files": {
   "one": "{n} fichier",
   "other": "{n} fichiers"
@@ -331,6 +396,21 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "darkMode": "Zum dunklen Modus wechseln",
  "lightMode": "Zum hellen Modus wechseln",
  "translate": "Übersetzen",
+ "checkFile": "Datei prüfen",
+ "checkHint": "Ist Ihre Datei im Museum? Wählen Sie sie aus oder ziehen Sie sie auf diese Seite. Sie bleibt auf Ihrem Computer.",
+ "checking": "Wird geprüft…",
+ "found": "Im Museum:",
+ "notFound": "Keine Probe hat denselben SHA-256. Dateien in Archiven werden nicht verglichen.",
+ "emptyFile": "Diese Datei ist leer.",
+ "unreadable": "Diese Datei konnte nicht gelesen werden.",
+ "close": "Schließen",
+ "inside": "{files} im Archiv",
+ "insideError": "Die Dateien in Archiven konnten nicht durchsucht werden.",
+ "copy": "Kopieren",
+ "copied": "Kopiert",
+ "copyHash": "SHA-256 von {file} kopieren",
+ "download": "Herunterladen",
+ "copyCommand": "Download-Befehl kopieren",
  "files": {
   "one": "{n} Datei",
   "other": "{n} Dateien"
@@ -389,6 +469,21 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "darkMode": "Mudar para o modo escuro",
  "lightMode": "Mudar para o modo claro",
  "translate": "Traduzir",
+ "checkFile": "Verificar um arquivo",
+ "checkHint": "Seu arquivo está no museu? Escolha-o ou solte-o nesta página. Ele não sai do seu computador.",
+ "checking": "Verificando…",
+ "found": "No museu:",
+ "notFound": "Nenhuma amostra tem o mesmo SHA-256. Arquivos dentro de arquivos compactados não são comparados.",
+ "emptyFile": "Este arquivo está vazio.",
+ "unreadable": "Não foi possível ler este arquivo.",
+ "close": "Fechar",
+ "inside": "{files} dentro",
+ "insideError": "Não foi possível pesquisar dentro dos arquivos compactados.",
+ "copy": "Copiar",
+ "copied": "Copiado",
+ "copyHash": "Copiar o SHA-256 de {file}",
+ "download": "Baixar",
+ "copyCommand": "Copiar o comando de download",
  "files": {
   "one": "{n} arquivo",
   "other": "{n} arquivos"
@@ -447,6 +542,21 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "darkMode": "ダークモードに切り替え",
  "lightMode": "ライトモードに切り替え",
  "translate": "翻訳",
+ "checkFile": "ファイルを確認",
+ "checkHint": "お持ちのファイルはミュージアムにありますか。選択するか、このページにドロップしてください。ファイルがコンピューターの外に送信されることはありません。",
+ "checking": "確認中…",
+ "found": "ミュージアムにあります:",
+ "notFound": "同じ SHA-256 のサンプルはありません。アーカイブ内のファイルは比較されません。",
+ "emptyFile": "このファイルは空です。",
+ "unreadable": "このファイルを読み取れませんでした。",
+ "close": "閉じる",
+ "inside": "中に {files}",
+ "insideError": "アーカイブ内のファイルを検索できませんでした。",
+ "copy": "コピー",
+ "copied": "コピーしました",
+ "copyHash": "{file} の SHA-256 をコピー",
+ "download": "ダウンロード",
+ "copyCommand": "ダウンロード用コマンドをコピー",
  "files": {
   "one": "{n} 個のファイル",
   "other": "{n} 個のファイル"
@@ -463,6 +573,7 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
 }
 </script>
 <script type="application/json" id="data"></script>
+<script type="application/json" id="packed"></script>
 <script>
 {
 const REPO='https://github.com/AndrewRathbun/DFIRArtifactMuseum/',RAW='https://raw.githubusercontent.com/AndrewRathbun/DFIRArtifactMuseum/main/';
@@ -477,6 +588,8 @@ const plural=(n,key)=>{const w=WORDS[lang][key];return (w[new Intl.PluralRules(l
 const shown=value=>value==='unknown'?t('unknown'):value==='Not from a computer'?t('notComputer'):value;
 const state={q:'',os:'',artifact:'',version:'',source:'',order:'',open:''};
 let rows=[];
+// The names of the files inside archives: {path of the archive: [names]}. They are loaded after the page is shown
+let inside={};
 
 // Text from the museum is always added as text, never as HTML
 function el(tag,props={},...children){const e=Object.assign(document.createElement(tag),props);e.append(...children);return e}
@@ -490,18 +603,45 @@ function prepare(row){
   row.name=/[\/(]/.test(row.artifact)||row.title==='unknown'?row.artifact:row.title;
   row.text=[row.folder,row.os,row.artifact,row.title,row.os_version,row.source].join('\n').toLowerCase();
   row.search=row.contents.map(f=>f[0].toLowerCase());
+  row.packed=[];
+}
+function unpack(row){
+  row.packed=row.contents.map(f=>{const names=inside[row.folder+'/'+f[0]];return names&&{names,search:names.map(n=>n.toLowerCase())}});
+}
+// Copies some text, or selects it if the browser does not allow that
+function copier(from,label){
+  const b=el('button',{type:'button',className:'copy',ariaLabel:label,title:label},t('copy'));
+  b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(from.textContent);b.textContent=t('copied');setTimeout(()=>b.textContent=t('copy'),2000)}
+    catch{getSelection().selectAllChildren(from)}
+  };
+  return b;
 }
 // Only a long run of hash characters is compared with the hashes, so that short words and numbers do not match by chance
 const isHash=w=>/^[0-9a-f]{12,64}$/.test(w);
 // A number must match a whole number, so that 11 does not find 1118
-const has=(text,w)=>/^\d+$/.test(w)?new RegExp(`(?<!\\d)${w}(?!\\d)`).test(text):text.includes(w);
-// Every word must match the folder's details or one file. Returns the matching files, or null for no match
+const numbers=new Map;
+function has(text,w){
+  if(!/^\d+$/.test(w))return text.includes(w);
+  if(!numbers.has(w))numbers.set(w,new RegExp(`(?<!\\d)${w}(?!\\d)`));
+  return numbers.get(w).test(text);
+}
+// Every word must match the folder's details or one file. Returns the matching files, or null for no match.
+// Each one is {file, names}. The names are the matches inside an archive, and are missing if the file itself matches
 function match(row,words){
   const rest=words.filter(w=>!has(row.text,w));
   if(!rest.length)return [];
-  const files=row.contents.filter((f,i)=>rest.every(w=>has(row.search[i],w)||isHash(w)&&f[2].startsWith(w)));
-  return files.length?files:null;
+  const found=[];
+  row.contents.forEach((file,i)=>{
+    const left=rest.filter(w=>!(has(row.search[i],w)||isHash(w)&&file[2].startsWith(w)));
+    if(!left.length)return found.push({file});
+    // Numbers alone are not looked for inside archives, because names there are full of dates
+    const packed=left.some(w=>!/^\d+$/.test(w))&&row.packed[i],names=packed?packed.names.filter((n,j)=>left.every(w=>has(packed.search[j],w))):[];
+    if(names.length)found.push({file,names});
+  });
+  return found.length?found:null;
 }
+const amount=found=>found.reduce((n,f)=>n+(f.names?f.names.length:1),0);
 const passes=(row,skip)=>['os',...FILTERS].every(k=>k===skip||!state[k]||row[k==='artifact'?'name':k==='source'?'origin':k]===state[k]);
 
 function options(id,rows,key,all){
@@ -513,22 +653,37 @@ function options(id,rows,key,all){
 function body(row,found){
   const detail=(name,value)=>[el('dt',{},name),el('dd',value==='unknown'?{className:'none'}:{},typeof value==='string'?shown(value):value)];
   const list=el('ul',{className:'files'}),more=el('button',{className:'more'});
-  const files=found.length?found:row.contents;
-  const add=items=>list.append(...items.map(([path,bytes,hash])=>el('li',{},link(path,RAW+url(row.folder+'/'+path)),el('span',{},size(bytes)),el('code',{},hash))));
+  const files=found.length?found:row.contents.map(file=>({file}));
+  const archive=(names,open)=>{
+    const part=el('ul',{className:'names'}),all=el('button',{type:'button',className:'copy'},t('showAll',{files:plural(names.length,'files')}));
+    const show=n=>part.replaceChildren(...names.slice(0,n).map(name=>el('li',{},name)));
+    all.hidden=names.length<=SHOWN;all.onclick=()=>{show(names.length);all.hidden=true};
+    const d=el('details',{open},el('summary',{},t('inside',{files:plural(names.length,open?'matches':'files')})),part,all);
+    if(open)show(SHOWN);else d.ontoggle=()=>{if(!part.children.length)show(SHOWN)};
+    return d;
+  };
+  const add=items=>list.append(...items.map(({file,names})=>{
+    const [path,bytes,hash]=file,code=el('span',{className:'hash'},hash),packed=row.packed[row.contents.indexOf(file)];
+    const li=el('li',{},link(path,RAW+url(row.folder+'/'+path)),el('span',{},size(bytes)),el('code',{},code,copier(code,t('copyHash',{file:path}))));
+    if(names)li.append(archive(names,true));else if(packed?.names.length)li.append(archive(packed.names,false));
+    return li}));
   const rest=()=>row.contents.length-list.children.length;
   add(files.slice(0,SHOWN));
   more.textContent=t('showAll',{files:plural(row.contents.length,'files')});more.hidden=!rest();
-  more.onclick=()=>{list.replaceChildren();add(row.contents);more.hidden=true};
+  more.onclick=()=>{list.replaceChildren();add(row.contents.map(file=>({file})));more.hidden=true};
+  // Works in PowerShell and in Linux and macOS shells
+  const command=el('code',{},`git clone --filter=blob:none --sparse ${REPO.slice(0,-1)}.git; cd DFIRArtifactMuseum; git sparse-checkout set '${row.folder}'`);
   return el('div',{className:'body'},el('dl',{},
     ...detail(t('folder'),row.folder),...detail(t('version'),row.os_version),
     ...detail(t('source'),row.source_url==='unknown'?row.source:link(row.source,row.source_url)),
     ...detail(t('collected'),row.collected),...detail(t('collectedWith'),row.collected_with),...detail(t('permission'),row.permission),
-    ...(row.readme?detail(t('about'),link(t('readme'),REPO+'blob/main/'+url(row.readme))):[])),list,more);
+    ...(row.readme?detail(t('about'),link(t('readme'),REPO+'blob/main/'+url(row.readme))):[]),
+    ...(row.folder.includes("'")?[]:detail(t('download'),el('div',{},command,el('br'),copier(command,t('copyCommand')))))),list,more);
 }
 function item({row,found}){
   const meta=el('span',{className:'meta'},`${row.os_version==='unknown'?t('unknownVersion'):shown(row.os_version)} · ${row.source==='unknown'?t('unknownSource'):row.source} · ${plural(row.files,'files')}, ${size(row.bytes)}`);
   const summary=el('summary',{},el('b',{},row.name),meta);
-  if(found.length)summary.append(el('span',{className:'meta hit'},found.length===1?t('matchingFile',{file:found[0][0]}):plural(found.length,'matches')));
+  if(found.length)summary.append(el('span',{className:'meta hit'},amount(found)===1?t('matchingFile',{file:[found[0].file[0],...(found[0].names||[])].join(' > ')}):plural(amount(found),'matches')));
   const details=el('details',{},summary);
   const fill=()=>{if(!details.querySelector('.body'))details.append(body(row,found))};
   if(state.open===row.folder){fill();details.open=true}
@@ -561,7 +716,7 @@ function draw(){
   const list=hits.filter(h=>passes(h.row));
   const by=state.order;
   list.sort((a,b)=>(by?b.row[by]-a.row[by]:0)||natural(a.row.os,b.row.os)||natural(a.row.name,b.row.name)||natural(a.row.os_version,b.row.os_version)||natural(a.row.folder,b.row.folder));
-  $('count').textContent=`${plural(list.length,'folders')}, ${plural(list.reduce((n,h)=>n+(h.found.length||h.row.files),0),words.length?'matches':'files')}`;
+  $('count').textContent=`${plural(list.length,'folders')}, ${plural(list.reduce((n,h)=>n+(amount(h.found)||h.row.files),0),words.length?'matches':'files')}`;
   $('clear').hidden=!(state.q||state.os||FILTERS.some(k=>state[k]));
   $('empty').hidden=!!list.length;
   $('list').replaceChildren(...list.map(item));
@@ -577,6 +732,34 @@ function speak(){
     b.setAttribute('aria-current',l===lang);return b}));
   nameTheme();
   if(rows.length){total();draw()}
+  results();
+}
+// Checks files against the hashes on this page. The files are read here and are not sent anywhere
+let checked=[];
+function results(){
+  $('results').hidden=!checked.length;
+  $('results').querySelector('ul').replaceChildren(...checked.map(({name,state,hits})=>el('li',{},el('b',{},name),` ${t(state)}`,
+    ...(hits||[]).map(([folder,file,hash])=>el('a',{href:'#'+new URLSearchParams({q:hash,open:folder})},`${folder}/${file}`)))));
+}
+async function check(files){
+  if(!rows.length||!files.length)return;
+  const mine=checked=[...files].map(file=>({name:file.name,state:'checking'}));results();
+  for(const [i,file] of [...files].entries()){
+    const entry=mine[i];
+    try{
+      if(!file.size){await file.slice(0,1).arrayBuffer();entry.state='emptyFile'}
+      // Only a file of the same size can have the same hash, so the others do not need to be read
+      else if(!rows.some(r=>r.contents.some(f=>f[1]===file.size))){await file.slice(0,1).arrayBuffer();entry.state='notFound'}
+      else{
+        const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()));
+        const hash=[...digest].map(b=>b.toString(16).padStart(2,'0')).join('');
+        entry.hits=rows.flatMap(r=>r.contents.filter(f=>f[2]===hash).map(f=>[r.folder,f[0],hash]));
+        entry.state=entry.hits.length?'found':'notFound';
+      }
+    }catch(e){console.error(e);entry.state='unreadable'}
+    if(checked!==mine)return;
+    results();
+  }
 }
 function start(data){
   rows=data;rows.forEach(prepare);load();
@@ -587,7 +770,17 @@ function start(data){
   $('clear').onclick=()=>{for(const k in state)if(k!=='order')state[k]='';$('q').value='';draw();$('q').focus()};
   addEventListener('hashchange',()=>{load();draw()});
   draw();
-  $('list').querySelector('[open]')?.scrollIntoView({block:'center'});
+  const opened=()=>$('list').querySelector('[open]'),scroll=()=>opened()?.scrollIntoView({block:'center'});
+  scroll();
+  $('check').onclick=()=>$('pick').click();
+  $('pick').onchange=()=>{check($('pick').files);$('pick').value=''};
+  $('results').querySelector('button').onclick=()=>{checked=[];results();$('check').focus()};
+  const files=e=>e.dataTransfer?.types.includes('Files'),body=document.body;
+  addEventListener('dragover',e=>{if(files(e)){e.preventDefault();body.classList.add('drop')}});
+  addEventListener('dragleave',e=>{if(!e.relatedTarget)body.classList.remove('drop')});
+  addEventListener('drop',e=>{if(files(e)){e.preventDefault();body.classList.remove('drop');check(e.dataTransfer.files);scrollTo({top:0})}});
+  read('packed','inside.json').then(names=>{inside=names;rows.forEach(unpack);const seen=opened();if(state.q||state.open)draw();if(!seen)scroll()})
+    .catch(e=>{console.error(e);$('insideError').hidden=false});
 }
 // The button follows the device until the visitor makes a choice
 const device=matchMedia('(prefers-color-scheme: dark)'),root=document.documentElement;
@@ -605,8 +798,12 @@ $('languages').ontoggle=e=>{
 };
 $('count').textContent=t('loading');
 speak();
-const inside=$('data').textContent.trim();
-(inside?Promise.resolve(JSON.parse(inside)):fetch('samples.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}))
+// The data is in the page itself, or in a file beside it
+function read(id,file){
+  const text=$(id).textContent.trim();
+  return text?Promise.resolve(text).then(JSON.parse):fetch(file).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+}
+read('data','samples.json')
   .then(start).catch(e=>{console.error(e);$('count').replaceChildren(t('loadError')+' ',link(t('openCatalog'),REPO+'blob/main/catalog.md'))});
 }
 </script>
