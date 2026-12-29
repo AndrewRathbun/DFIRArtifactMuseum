@@ -9,21 +9,27 @@ public, so by the time GitHub runs this check, the samples can already be seen.
 
 FAIL         an access token or private key, a file that has only zeros, or a
              database that is damaged
-WARNING      something a person needs to look at, such as phone numbers, or a
-             database without its -wal file
-NOT CHECKED  the script could not look inside, for example a .7z file
+WARNING      something a person needs to look at, such as phone numbers, a
+             database without its -wal file, or a file that is not what its
+             name says
+NOT CHECKED  the script could not look inside, for example an archive with a
+             password
 
 The script reports the type of data and how many times it was found, never the
 data itself. It cannot tell whether data is real or made up, and it does not
 find everything, so read your samples too. The samples are not changed.
 Exits with 1 if there is a FAIL. Only the Python standard library is used.
+.7z and .rar files are checked if 7-Zip is installed.
 """
 import base64
+import bz2
 import gzip
 import io
 import json
+import lzma
 import os
 import re
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -43,10 +49,31 @@ LIST = "SHA256SUMS.txt"
 SIDECARS = ("-wal", "-shm", "-journal")
 MAX_UNPACKED = 300 * 1024 * 1024  # for each file inside an archive
 MAX_ARCHIVE = 2 * 1024 * 1024 * 1024  # for everything inside an archive
-# Files that Windows normally fills with zeros: reserved and temporary database logs, and $T
-NORMAL_ZEROS = re.compile(r"(?:\.jrs|tmp\.log|/\$T)$", re.I)
+# Files that Windows normally fills with zeros: reserved and temporary database logs, registry transactions, and $T
+NORMAL_ZEROS = re.compile(r"(?:\.jrs|\.regtrans-ms|tmp\.log|[/ ]\$T)$", re.I)
 SQLITE = b"SQLite format 3\0"
-ARCHIVES = {b"7z\xbc\xaf\x27\x1c": ".7z", b"Rar!\x1a\x07": ".rar", b"\xfd7zXZ\0": ".xz", b"BZh": ".bz2"}
+COMPRESSED = {b"\x1f\x8b": (".gz", gzip.open), b"BZh": (".bz2", bz2.open), b"\xfd7zXZ\0": (".xz", lzma.open)}
+ARCHIVES = {b"7z\xbc\xaf\x27\x1c": ".7z", b"Rar!\x1a\x07": ".rar"}
+ZIP_METHODS = {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED, zipfile.ZIP_BZIP2, zipfile.ZIP_LZMA}
+
+# How a file must start, for file names that can only mean one thing: (name, type, place, any of these bytes)
+ESE = "ESE database", 4, (b"\xef\xcd\xab\x89",)
+SIGNATURES = [(re.compile(name, re.I), kind, place, starts) for name, (kind, place, starts) in {
+    r".*\.evtx": ("Windows event log", 0, (b"ElfFile\0",)),
+    r".*\.evt": ("Windows event log", 4, (b"LfLe",)),
+    r".*\.lnk": ("shortcut", 0, (b"L\0\0\0\x01\x14\x02\0",)),
+    r".*\.automaticDestinations-ms": ("jump list", 0, (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1",)),
+    r"(NTUSER|UsrClass)\.DAT|SAM|SECURITY|SOFTWARE|SYSTEM|Amcache\.hve": ("registry hive", 0, (b"regf",)),
+    r"\$MFT": ("master file table", 0, (b"FILE",)),
+    r"SRUDB\.dat|ntds\.dit|WebCacheV01\.dat|Windows\.edb": ESE,
+    r".*\.sqlite": ("SQLite database", 0, (SQLITE,)),
+    r".*\.zip": (".zip file", 0, (b"PK\x03\x04", b"PK\x05\x06")),
+    r".*\.7z": (".7z file", 0, (b"7z\xbc\xaf\x27\x1c",)),
+    r".*\.gz": (".gz file", 0, (b"\x1f\x8b",)),
+}.items()]
+PREFETCH = re.compile(r".*\.pf", re.I)
+# Windows keeps details of a deleted file under the same extension, for example $IABC123.zip
+RECYCLED = re.compile(r"\$I[A-Z0-9]{6}(\..*)?")
 
 TOKENS = {
     "Slack token": rb"xox[abcdeoprs]-[A-Za-z0-9-]{10,}|xapp-\d-[A-Za-z0-9-]{10,}",
@@ -69,6 +96,8 @@ MARKERS = {
     "private key": (b"PRIVATE KEY",),
     "email address": (b"@",),
     "phone number": (b"+",),
+    "Authorization header": (b"uthorization", b"UTHORIZATION"),
+    "Wi-Fi password": (b"PreSharedKey", b"assphrase", b"keyMaterial", b"psk="),
 }
 JWT = re.compile(rb"\beyJ[A-Za-z0-9_-]{8,}\.(eyJ[A-Za-z0-9_-]{8,})\.[A-Za-z0-9_-]{16,}")
 PERSONAL = {
@@ -121,7 +150,7 @@ def check_text(name, data):
         if found := count(kind, pattern):
             yield Finding(FAIL, name, f"has {plural(found, kind)}")
     now = time.time()
-    signed = {m[0] for text in texts for m in JWT.finditer(text) if still_valid(m[1], now)}
+    signed = {m[0] for text in texts if b"eyJ" in text for m in JWT.finditer(text) if still_valid(m[1], now)}
     if signed:
         yield Finding(WARNING, name, f"has {plural(len(signed), 'signed token')} (JWT) with no expiry date or one in the future", "signed token")
     for kind, pattern in PERSONAL.items():
@@ -219,6 +248,12 @@ def check_zip(name, data):
         if sum(i.file_size for i in entries.values()) > MAX_ARCHIVE:
             yield Finding(SKIPPED, name, "is too large to look inside")
             return
+        if find_7zip() and any(i.compress_type not in ZIP_METHODS for i in entries.values()):
+            try:
+                yield from check_with_7zip(name, data, ".zip")
+            except subprocess.TimeoutExpired:
+                yield Finding(SKIPPED, name, "took too long to unpack")
+            return
 
         def read(entry):
             if entry not in entries:
@@ -240,6 +275,97 @@ def check_zip(name, data):
                 yield Finding(FAIL, inside, "is damaged")
 
 
+def find_7zip():
+    # The full path goes first, because Windows would also run a 7z.exe from the current folder
+    for program in (r"C:\Program Files\7-Zip\7z.exe", "7z", "7zz", "7za"):
+        if found := shutil.which(program):
+            return found
+    return None
+
+
+def run_7zip(*args):
+    # The password is made up. It stops 7-Zip from waiting for someone to type one.
+    done = subprocess.run([find_7zip(), args[0], "-y", "-pnone", "-sccUTF-8", *args[1:]], stdin=subprocess.DEVNULL,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=900)
+    return done.returncode, done.stdout.decode("utf-8", "replace").replace("\r\n", "\n")
+
+
+def listed(text):
+    """The files in the output of "7z l -slt", as dictionaries."""
+    items = [dict(re.findall(r"^([A-Z][A-Za-z ]*) = (.*)$", block, re.M)) for block in text.split("\n\n")]
+    return [i for i in items if "Path" in i and i.get("Folder") != "+" and not i.get("Attributes", "").startswith("D")]
+
+
+def unsafe(item):
+    """True for a link, or a path that could be unpacked somewhere else."""
+    path = item["Path"].replace("\\", "/")
+    return bool(path.startswith("/") or ":" in path or ".." in path.split("/") or item.get("Symbolic Link")
+                or item.get("Hard Link") or re.search(r"\bl[r-][w-][xsS-]", item.get("Attributes", "")))
+
+
+def check_with_7zip(name, data, kind):
+    if not find_7zip():
+        yield Finding(SKIPPED, name, f"is a {kind} file, and 7-Zip is not installed")
+        return
+    with tempfile.TemporaryDirectory() as folder:
+        packed, out = Path(folder) / "packed", Path(folder) / "out"
+        packed.write_bytes(data)
+        code, text = run_7zip("l", "-slt", "-ba", "--", str(packed))
+        items = listed(text)
+        sizes = [int(i["Size"]) if i.get("Size", "").isdigit() else MAX_ARCHIVE + 1 for i in items]
+        problem = None
+        if any(i.get("Encrypted") == "+" for i in items) or re.search("encrypted archive|wrong password", text, re.I):
+            problem = SKIPPED, "needs a password"
+        elif code > 1:
+            problem = FAIL, f"is a damaged {kind} file"
+        elif any(map(unsafe, items)):
+            problem = SKIPPED, "has links or unsafe paths, so it was not unpacked"
+        elif sizes and (sum(sizes) > MAX_ARCHIVE or min(sizes) > MAX_UNPACKED):
+            problem = SKIPPED, "is too large to look inside"
+        else:
+            code, text = run_7zip("x", "-aou", f"-o{out}", "--", str(packed))
+            if code > 1:
+                unknown = re.search("unsupported method", text, re.I)
+                problem = (SKIPPED, "is packed in a way that this 7-Zip cannot read") if unknown else (FAIL, f"is a damaged {kind} file")
+        if problem:
+            yield Finding(problem[0], name, problem[1])
+            return
+        files = sorted(p for p in out.rglob("*") if p.is_file() and not p.is_symlink())
+        if len(files) < len(items):
+            yield Finding(SKIPPED, name, f"has {plural(len(items) - len(files), 'file')} that could not be unpacked")
+        for path in files:
+            inside = f"{name} > {path.relative_to(out).as_posix()}"
+            try:
+                if path.stat().st_size > MAX_UNPACKED:
+                    yield Finding(SKIPPED, inside, "is too large to check")
+                else:
+                    yield from check_data(inside, path.read_bytes(), reader(path), nested=True)
+            except OSError:
+                yield Finding(SKIPPED, inside, "could not be read after unpacking")
+
+
+def reader(path):
+    """A function that reads the file beside a database, such as its -wal file."""
+    def beside(end):
+        other = path.with_name(path.name + end)
+        return other.read_bytes() if other.is_file() else None
+    return beside
+
+
+def check_signature(name, data):
+    """Does the file start the way its name says it should?"""
+    last = re.split(r"[/\\]", name)[-1].split(" > ")[-1]
+    if RECYCLED.fullmatch(last):
+        return
+    if PREFETCH.fullmatch(last):
+        if not data.startswith(b"MAM") and data[4:8] != b"SCCA":
+            yield Finding(WARNING, name, "does not start like a prefetch file")
+        return
+    for pattern, kind, place, starts in SIGNATURES:
+        if pattern.fullmatch(last) and not data.startswith(starts, place):
+            yield Finding(WARNING, name, f"does not start like {'an' if kind == ESE[0] else 'a'} {kind}")
+
+
 def check_data(name, data, beside, nested=False):
     if not data:
         if not nested and not name.endswith(SIDECARS):  # empty files are common inside archives
@@ -249,23 +375,32 @@ def check_data(name, data, beside, nested=False):
         if not name.endswith(SIDECARS) and not NORMAL_ZEROS.search(name):
             yield Finding(FAIL, name, "has only zeros")
         return
+    yield from check_signature(name, data)
     kind = next((kind for start, kind in ARCHIVES.items() if data.startswith(start)), None)
-    if kind or (nested and data.startswith(b"PK\x03\x04")):
-        yield Finding(SKIPPED, name, f"is a {kind or '.zip'} file that this script cannot look inside")
+    if nested and (kind or data.startswith(b"PK\x03\x04")):
+        yield Finding(SKIPPED, name, f"is a {kind or '.zip'} file inside another archive")
+        return
+    if kind:
+        try:
+            yield from grouped(name, check_with_7zip(name, data, kind))
+        except subprocess.TimeoutExpired:
+            yield Finding(SKIPPED, name, "took too long to unpack")
         return
     if data.startswith((b"PK\x03\x04", b"PK\x05\x06")):
         yield from grouped(name, check_zip(name, data))
         return
-    if data.startswith(b"\x1f\x8b"):
-        try:
-            with gzip.open(io.BytesIO(data)) as stream:
-                data = unpack(stream)
-        except (OSError, EOFError, zlib.error):
-            yield Finding(FAIL, name, "is a damaged .gz file")
-            return
-        if data is None:
-            yield Finding(SKIPPED, name, "is too large to check")
-            return
+    for start, (kind, opener) in COMPRESSED.items():
+        if data.startswith(start):
+            try:
+                with opener(io.BytesIO(data)) as stream:
+                    data = unpack(stream)
+            except (OSError, EOFError, zlib.error, lzma.LZMAError):
+                yield Finding(FAIL, name, f"is a damaged {kind} file")
+                return
+            if data is None:
+                yield Finding(SKIPPED, name, "is too large to check")
+                return
+            break
     yield from check_text(name, data)
     if data.startswith(SQLITE):
         yield from check_database(name, data, beside)
@@ -273,13 +408,8 @@ def check_data(name, data, beside, nested=False):
 
 def check_file(root, name):
     path = root / name
-
-    def beside(end):
-        other = path.with_name(path.name + end)
-        return other.read_bytes() if other.is_file() else None
-
     try:
-        yield from check_data(name, path.read_bytes(), beside)
+        yield from check_data(name, path.read_bytes(), reader(path))
         for end in SIDECARS:
             if name.endswith(end) and not (root / name[: -len(end)]).is_file():
                 yield Finding(WARNING, name, "is here without its database")

@@ -93,8 +93,10 @@ Pull requests are public. Before you open one, check your samples from the root 
 | Result | What it means |
 |---|---|
 | `FAIL` | An access token or private key, a file that has only zeros, or a damaged database. Do not add the sample. If the damage is part of the sample, explain it in your pull request. |
-| `WARNING` | Something to look at, such as phone numbers, email addresses, passwords, voicemail transcripts, or a database without its `-wal` file. |
-| `NOT CHECKED` | The script could not look inside, for example a `.7z` file. Check it before you compress it. |
+| `WARNING` | Something to look at, such as phone numbers, email addresses, passwords, voicemail transcripts, a database without its `-wal` file, or a file that is not what its name says. |
+| `NOT CHECKED` | The script could not look inside, for example an archive with a password. Check those files yourself. |
+
+To check inside `.7z` and `.rar` files, install [7-Zip](https://www.7-zip.org/) first. GitHub already has it.
 
 The script never shows the data it finds. It cannot tell real data from made-up data, and it does not find everything, so please read your samples too.
 
