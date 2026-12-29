@@ -33,6 +33,9 @@ jobs:
       - name: Check the catalog
         if: ${{ !cancelled() }}
         run: python3 Tools/catalog.py check
+      - name: Check that the search page can be built
+        if: ${{ !cancelled() }}
+        run: python3 Tools/build_page.py "$RUNNER_TEMP/page"
       - name: List existing samples that this pull request changes or removes
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         run: |
