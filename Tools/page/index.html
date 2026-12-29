@@ -7,13 +7,16 @@
 <meta name="description" content="Search the forensic artifact samples in the DFIR Artifact Museum.">
 <style>
 :root{color-scheme:light dark;--slate:#454b4c;--blush:#fff2f4;--bg:light-dark(#fff,#1b1e1f);--ink:light-dark(#23282a,#eceeee);--soft:light-dark(#5a6365,#a9b1b3);--line:light-dark(#d9dcdd,#3b4143);--field:light-dark(#fff2f4,#272b2c);--rose:light-dark(#a11d48,#ff9db5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
 header,main,footer{padding-inline:max(16px,calc((100vw - 1160px)/2))}
 header{background:var(--slate);color:#fff;overflow:hidden}
 .top{display:grid;grid-template-columns:1fr 250px;gap:32px;align-items:end}
 .words{padding-block:36px 32px}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 8px;font-weight:700}
+.name{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:8px}
+#theme{border-color:#8d9697;color:#fff;font-size:15px}#theme:hover{border-color:#fff}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0;font-weight:700}
 header p{margin:0 0 20px;color:var(--blush);max-width:60ch}
 header svg{display:block;width:100%;height:auto;fill:var(--blush)}
 input,select,button{font:inherit;color:inherit;min-height:44px;border-radius:6px}
@@ -63,11 +66,15 @@ footer p{max-width:80ch;margin:0 0 8px}
 [hidden]{display:none!important}
 @media(max-width:760px){.top{grid-template-columns:1fr}header svg{display:none}.words{padding-block:24px}.filters{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}.body{padding-left:0}.go{grid-area:2/1;margin:-8px 0 10px 24px}summary{padding-right:0}}
 </style>
+<script>
+// Set the saved choice before the page is drawn, so that it does not flash
+try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}
+</script>
 </head>
 <body>
 <header><div class="top">
 <div class="words">
-<h1>DFIR Artifact Museum</h1>
+<div class="name"><h1>DFIR Artifact Museum</h1><button id="theme" type="button">Dark mode</button></div>
 <p>Sample files for testing forensic tools and learning how artifacts work. <span id="total"></span></p>
 <label for="q" hidden>Search</label>
 <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Search samples" placeholder="Search by artifact, file name or SHA-256">
@@ -202,6 +209,15 @@ function start(data){
   draw();
   $('list').querySelector('[open]')?.scrollIntoView({block:'center'});
 }
+// The button follows the device until the visitor makes a choice
+const device=matchMedia('(prefers-color-scheme: dark)'),root=document.documentElement;
+const dark=()=>root.dataset.theme?root.dataset.theme==='dark':device.matches;
+const nameTheme=()=>{$('theme').textContent=dark()?'Light mode':'Dark mode'};
+$('theme').onclick=()=>{
+  root.dataset.theme=dark()?'light':'dark';nameTheme();
+  try{localStorage.setItem('museum-theme',root.dataset.theme)}catch{}
+};
+device.onchange=nameTheme;nameTheme();
 const inside=$('data').textContent.trim();
 (inside?Promise.resolve(JSON.parse(inside)):fetch('samples.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}))
   .then(start).catch(e=>{console.error(e);$('count').replaceChildren('The list could not be loaded. ',link('Open the catalog on GitHub',REPO+'blob/main/catalog.md'))});
