@@ -36,6 +36,9 @@ jobs:
       - name: Check that the search page can be built
         if: ${{ !cancelled() }}
         run: python3 Tools/build_page.py "$RUNNER_TEMP/page"
+      - name: Look for tokens, personal data and damage in new or changed samples
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        run: python3 Tools/check_samples.py --changed HEAD^1
       - name: List existing samples that this pull request changes or removes
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         run: |
