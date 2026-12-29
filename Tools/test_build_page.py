@@ -1,0 +1,77 @@
+import contextlib
+import io
+import json
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import build_page  # noqa: E402
+import catalog  # noqa: E402
+import sha256_lists  # noqa: E402
+
+
+class BuildPageTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root, self.out = Path(temp.name) / "museum", Path(temp.name) / "out"
+        self.add(catalog.SOURCES, '{"sources": {}, "folders": {}}')
+        self.add("Windows/Prefetch/README.md", "# Prefetch")
+        self.add("Windows/Prefetch/Win11/TestVM/Inner/a&b.pf", "12345")
+        self.add("Windows/Prefetch/Win10/b.pf", "1")
+        sha256_lists.write_list(self.root / "Windows" / "Prefetch")
+
+    def add(self, name, text=""):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def build(self, *extra):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = build_page.main([str(self.out), *extra], self.root)
+        return code, out.getvalue()
+
+    def test_every_sample_has_its_size_and_hash(self):
+        self.assertEqual(self.build()[0], 0)
+        rows = {r["folder"]: r for r in json.loads((self.out / "samples.json").read_text(encoding="utf-8"))}
+        row = rows["Windows/Prefetch/Win11/TestVM"]
+        self.assertEqual(row["contents"], [
+            ["Inner/a&b.pf", 5, "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5"]])
+        self.assertEqual((row["readme"], row["title"], row["os_version"]),
+                         ("Windows/Prefetch/README.md", "Prefetch", "Windows 11"))
+        self.assertEqual(rows["Windows/Prefetch/Win10"]["contents"][0][:2], ["b.pf", 1])
+
+    def test_one_file_holds_the_same_data(self):
+        self.add(catalog.SOURCES, json.dumps({"sources": {"TestVM": {"source": "</script><b>"}}, "folders": {}}))
+        self.build()
+        self.assertEqual(self.build("--one-file")[0], 0)
+        page = (self.out / "index.html").read_text(encoding="utf-8")
+        data = re.search(r'<script type="application/json" id="data">(.*?)</script>', page, re.S)[1]
+        self.assertEqual(json.loads(data), json.loads((self.out / "samples.json").read_text(encoding="utf-8")))
+
+    def test_missing_hash_or_file_writes_nothing(self):
+        self.add("Windows/Prefetch/Win10/new.pf", "2")
+        code, out = self.build()
+        self.assertEqual(code, 1)
+        self.assertIn("new.pf: no hash", out)
+        (self.root / "Windows/Prefetch/Win10/new.pf").unlink()
+        (self.root / "Windows/Prefetch/Win10/b.pf").unlink()
+        code, out = self.build()
+        self.assertEqual(code, 1)
+        self.assertIn("b.pf: listed, but the file does not exist", out)
+        self.assertFalse(self.out.exists())
+
+    def test_missing_list_fails(self):
+        self.add("Linux/AuthLog/auth.log", "x")
+        self.assertIn("Linux/AuthLog: no SHA256SUMS.txt", self.build()[1])
+
+    def test_wrong_usage(self):
+        self.assertEqual(self.build("--other")[0], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
