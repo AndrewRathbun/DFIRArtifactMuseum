@@ -69,6 +69,18 @@ class BuildPageTest(unittest.TestCase):
         self.add("Linux/AuthLog/auth.log", "x")
         self.assertIn("Linux/AuthLog: no SHA256SUMS.txt", self.build()[1])
 
+    def test_every_language_has_the_same_words(self):
+        page = build_page.PAGE.read_text(encoding="utf-8")
+        words = json.loads(re.search(r'id="words">(.*?)</script>', page, re.S)[1])
+        blanks = {lang: {key: sorted(set(re.findall(r"{\w+}", json.dumps(text)))) for key, text in entries.items()}
+                  for lang, entries in words.items()}
+        for lang in words:
+            with self.subTest(lang):
+                self.assertEqual(blanks[lang], blanks["en"])
+                self.assertTrue(all(words[lang].values()))
+        used = set(re.findall(r'data-t="(\w+)"', page)) | set(re.findall(r"\bt\('(\w+)'", page))
+        self.assertEqual(used - set(words["en"]), set())
+
     def test_wrong_usage(self):
         self.assertEqual(self.build("--other")[0], 2)
 
