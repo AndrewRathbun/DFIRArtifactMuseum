@@ -86,13 +86,11 @@ The hashes show that a sample has not changed since its list was made. They do n
 
 ## The Catalog
 
-[catalog.csv](catalog.csv) is a searchable list of the samples. [catalog.md](catalog.md) lists the same folders with links. Both are built from the folder names, so you do not need to add anything. Following the folder format above is enough.
+The [live page](https://andrewrathbun.github.io/DFIRArtifactMuseum/) shows the catalog of samples. It is built from the folder names and updates itself, so you do not need to add anything. Following the folder format above is enough.
 
 If you want to add more about a source, such as a link, when it was collected or permission to share it, add an entry to [Tools/sources.json](Tools/sources.json) under "sources". Use the name of its folder, such as `RathbunVM`. This is optional.
 
-The [search page](https://andrewrathbun.github.io/DFIRArtifactMuseum/) uses the same details and updates itself.
-
-After samples are added, a maintainer updates both files with:
+The repository also has two copies of the catalog, [catalog.csv](catalog.csv) and [catalog.md](catalog.md). After samples are added, a maintainer updates them with:
 
 `python Tools/catalog.py build`
 

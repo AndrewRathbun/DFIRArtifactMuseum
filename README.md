@@ -22,8 +22,38 @@
 </p>
 </p>
 
+<h3 align="center"><a href="https://andrewrathbun.github.io/DFIRArtifactMuseum/">Search the museum on the live page</a></h3>
+
 ## Description
 The DFIR Artifact Museum is a community-driven archive of DFIR-related artifacts. It was created to provide a centralized location for examples of artifacts from various operating systems. 
+
+## Finding Samples
+
+**[Go to the live page](https://andrewrathbun.github.io/DFIRArtifactMuseum/)** to see the whole catalog. There you can:
+
+* Search by artifact, file name or SHA-256
+* Filter by operating system, artifact, version and source
+* See the size and SHA-256 of each file, and download it
+
+The page is updated after every change to the museum. "Unknown" means that the detail is not recorded.
+
+The catalog is also in this repository, as a [spreadsheet file](catalog.csv) and as a [list with links](catalog.md).
+
+### Downloading Samples
+
+To download one file, find it on the [live page](https://andrewrathbun.github.io/DFIRArtifactMuseum/), open its folder in the list and select the file name. If a text file opens in the browser instead, save it from there.
+
+To download one folder without the rest of the museum, use [Git](https://git-scm.com/downloads). Put the folder path, which the live page shows, in single quotes:
+
+```
+git clone --filter=blob:none --sparse https://github.com/AndrewRathbun/DFIRArtifactMuseum.git
+cd DFIRArtifactMuseum
+git sparse-checkout set 'Windows/Prefetch/Win11/RathbunVM'
+```
+
+This also downloads the READMEs and hash lists of the folders above it. To add another folder later, use `git sparse-checkout add` with its path.
+
+To download everything, which is more than 2 GB, select Code and then Download ZIP on the [main page](https://github.com/AndrewRathbun/DFIRArtifactMuseum).
 
 ## Purpose
 To increase accessibility to sample artifacts without individual researchers having to duplicate efforts to generate data that frankly should be done once and then shared with the community so more time and energy can be spent on analysis rather than artifact generation. 
@@ -35,30 +65,6 @@ Additionally, with more exposure to artifacts, hopefully those who enjoy creatin
 
 ## DFIRArtifactMuseum Roadmap
 Want to see what the future holds for the DFIRArtifactMuseum repo? Check out the [project boards](https://github.com/AndrewRathbun/DFIRArtifactMuseum/projects) where the to-do lists can be found! 
-
-## Finding Samples
-
-The [search page](https://andrewrathbun.github.io/DFIRArtifactMuseum/) searches the samples by artifact, file name or SHA-256, and links to each file. It is updated after every change to the museum.
-
-[catalog.csv](catalog.csv) lists every sample folder, with its artifact, operating system version and source. Open it on GitHub and type in the search box above the table, or open it in a spreadsheet. "unknown" means that the detail is not recorded.
-
-[catalog.md](catalog.md) lists the same folders with links that you can click.
-
-### Downloading Samples
-
-To download one file, open it on GitHub and select the download button above the file.
-
-To download one folder without the rest of the museum, use [Git](https://git-scm.com/downloads). Put the folder path from the catalog in single quotes:
-
-```
-git clone --filter=blob:none --sparse https://github.com/AndrewRathbun/DFIRArtifactMuseum.git
-cd DFIRArtifactMuseum
-git sparse-checkout set 'Windows/Prefetch/Win11/RathbunVM'
-```
-
-This also downloads the READMEs and hash lists of the folders above it. To add another folder later, use `git sparse-checkout add` with its path.
-
-To download everything, which is more than 2 GB, select Code and then Download ZIP on the [main page](https://github.com/AndrewRathbun/DFIRArtifactMuseum).
 
 ## Contributing to DFIRArtifactMuseum
 Please check out [CONTRIBUTING.md](https://github.com/AndrewRathbun/DFIRArtifactMuseum/blob/main/CONTRIBUTING.md) if you want guidance on how you can contribute to the DFIRArtifactMuseum. 
