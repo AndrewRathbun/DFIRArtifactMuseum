@@ -1,9 +1,11 @@
 """Tests for check_samples.py. All data is made up."""
 import base64
+import bz2
 import contextlib
 import gzip
 import io
 import json
+import lzma
 import os
 import shutil
 import sqlite3
@@ -117,6 +119,7 @@ class CheckSamples(unittest.TestCase):
         self.put("Windows/A/x/b.db-shm", bytes(5000))
         self.put("Windows/A/x/b.db", b"not zeros")
         self.put("Windows/A/x/SRUres00001.jrs", bytes(5000))
+        self.put("Windows/A/x/a.TMContainer2.regtrans-ms", bytes(5000))
         self.put("Windows/A/x/empty.log", b"")
         code, out = self.run_it()
         self.assertEqual(code, 1)
@@ -180,12 +183,103 @@ class CheckSamples(unittest.TestCase):
             z.writestr("in/token.txt", SLACK)
         self.put("Windows/A/x/a.zip", data.getvalue())
         self.put("Windows/A/x/bad.zip", data.getvalue()[:60])
-        self.put("Windows/A/x/a.7z", b"7z\xbc\xaf\x27\x1c rest")
         code, out = self.run_it()
         self.assertEqual(code, 1)
         for text in ("a.zip > zeros.pf has only zeros", "a.zip > in/token.txt has 1 Slack token",
-                     "bad.zip is a damaged .zip", "NOT CHECKED  Windows/A/x/a.7z"):
+                     "bad.zip is a damaged .zip"):
             self.assertIn(text, out)
+
+    def test_without_7zip(self):
+        self.put("Windows/A/x/a.7z", b"7z\xbc\xaf\x27\x1c rest")
+        with mock.patch.object(c, "find_7zip", return_value=None):
+            code, out = self.run_it()
+        self.assertEqual(code, 0)
+        self.assertIn("NOT CHECKED  Windows/A/x/a.7z is a .7z file, and 7-Zip is not installed", out)
+
+    @unittest.skipUnless(c.find_7zip(), "7-Zip is not installed")
+    def test_7zip(self):
+        def pack(name, *options, **files):
+            with tempfile.TemporaryDirectory() as folder:
+                for file, data in files.items():
+                    Path(folder, file).write_bytes(data)
+                target = self.root / "Windows/A/x" / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                subprocess.run([c.find_7zip(), "a", *options, str(target), "."], cwd=folder, check=True,
+                               stdout=subprocess.DEVNULL)
+                return target
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder, "a.db")
+            connection = sqlite3.connect(str(path))
+            connection.execute("PRAGMA journal_mode=WAL")
+            connection.execute("CREATE TABLE t(a)")
+            database, wal = path.read_bytes(), Path(f"{path}-wal").read_bytes()
+            connection.close()
+        good = pack("a.7z", **{"zeros.pf": bytes(100), "token \u00e9.txt": SLACK.encode(), "empty": b"",
+                               "a.db": database, "a.db-wal": wal, "b.db": database})
+        pack("deflate64.zip", "-mm=Deflate64", **{"zeros.pf": bytes(9000)})
+        pack("names.7z", "-psecret", "-mhe=on", **{"a.txt": b"a"})
+        pack("content.7z", "-psecret", **{"a.txt": b"a"})
+        self.put("Windows/A/x/bad.7z", good.read_bytes()[:-20])
+        before = good.read_bytes()
+        code, out = self.run_it()
+        self.assertEqual(code, 1)
+        for text in ("a.7z > zeros.pf has only zeros", ".txt has 1 Slack token", "bad.7z is a damaged .7z file",
+                     "deflate64.zip > zeros.pf has only zeros", "a.7z > b.db uses a -wal file",
+                     "NOT CHECKED  Windows/A/x/names.7z needs a password",
+                     "NOT CHECKED  Windows/A/x/content.7z needs a password", ": 4 failed, 1 warnings, 2 not checked"):
+            self.assertIn(text, out)
+        self.assertNotIn("a.7z > a.db", out)
+        self.assertEqual(good.read_bytes(), before)
+        with mock.patch.object(c, "MAX_ARCHIVE", 50):
+            self.assertIn("a.7z is too large to look inside", self.run_it("Windows/A/x/a.7z")[1])
+        with mock.patch.object(c, "run_7zip", side_effect=subprocess.TimeoutExpired("7z", 1)):
+            out = self.run_it("Windows/A/x/a.7z", "Windows/A/x/deflate64.zip")[1]
+            self.assertIn("a.7z took too long to unpack", out)
+            self.assertIn("deflate64.zip took too long to unpack", out)
+        with mock.patch.object(c, "unsafe", return_value=True):
+            self.assertIn("a.7z has links or unsafe paths", self.run_it("Windows/A/x/a.7z")[1])
+
+    def test_links_and_unsafe_paths(self):
+        text = """Path = {}
+Size = 5
+Attributes = {}
+Encrypted = -
+"""
+        for path, attributes, expected in (
+                ("in/a.txt", "A", False), ("in\\a..b.txt", "A_ -rw-r--r--", False), ("$MFT", "HSA", False),
+                ("../a.txt", "A", True), ("in\\..\\..\\a.txt", "A", True), ("/etc/a", "A", True),
+                ("C:\\a.txt", "A", True), ("link", "A_ lrwxrwxrwx", True)):
+            items = c.listed(text.format(path, attributes))
+            self.assertEqual([c.unsafe(i) for i in items], [expected], path)
+        self.assertEqual(c.listed(text.format("folder", "D_ drwxr-xr-x")), [])
+
+    def test_compressed_files(self):
+        for end, module in (("gz", gzip), ("bz2", bz2), ("xz", lzma)):
+            self.put(f"Windows/A/x/a.{end}", module.compress(SLACK.encode()))
+            self.put(f"Windows/A/x/bad.{end}", module.compress(os.urandom(500))[:-30])
+        out = self.run_it()[1]
+        for end in ("gz", "bz2", "xz"):
+            self.assertIn(f"a.{end} has 1 Slack token", out)
+            self.assertIn(f"bad.{end} is a damaged .{end} file", out)
+
+    def test_signatures(self):
+        good = {
+            "a.evtx": b"ElfFile\0", "a.evt": b"\x30\0\0\0LfLe", "a.lnk": b"L\0\0\0\x01\x14\x02\0",
+            "a.pf": b"\x1e\0\0\0SCCA", "b.pf": b"MAM\x04", "NTUSER.DAT": b"regf", "SYSTEM": b"regf",
+            "$MFT": b"FILE0", "SRUDB.dat": b"abcd\xef\xcd\xab\x89",
+        }
+        for name, data in good.items():
+            self.put(f"Windows/A/x/{name}", data + b"rest")
+            self.put(f"Windows/A/bad/{name}", b"something else")
+        self.put("Windows/A/x/system.log", b"something else")
+        self.put("Windows/A/x/$IABC123.zip", b"\x02\0\0\0")
+        code, out = self.run_it()
+        self.assertEqual(code, 0)
+        self.assertNotIn("Windows/A/x/", out)
+        self.assertIn("bad/SRUDB.dat does not start like an ESE database", out)
+        self.assertIn("bad/SYSTEM does not start like a registry hive", out)
+        self.assertIn(f"0 failed, {len(good)} warnings", out)
 
     def test_repeats_in_a_zip_are_grouped(self):
         data = io.BytesIO()
