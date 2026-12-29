@@ -18,7 +18,7 @@ These files record which apps are installed, which permissions they have, and wh
 * `packages.xml` lists installed apps with their install and update times, and which app installed them. The times are hexadecimal milliseconds since 1970 (UTC).
 * In `packages.xml`, the `ft` value is a file time for the app's code. It is not the install time.
 * A granted permission does not prove that the app used it.
-* In Android 12, `appops.xml` and `packages.xml` use a binary format called ABX. They look like damaged text in a normal editor and must be converted first.
+* In Android 12 and 13, `appops.xml` and `packages.xml` use a binary format called ABX. They look like damaged text in a normal editor and must be converted first.
 
 ## Samples
 
@@ -27,6 +27,7 @@ These files record which apps are installed, which permissions they have, and wh
 | 10 | `Android 10 - Hickman` | Text |
 | 11 | `Android 11 - Hickman` | Text |
 | 12 | `Android 12 - Hickman` | Binary (ABX) |
+| 13 | `Android 13 - Hickman` | Binary (ABX) |
 
 Each version folder has its own README with the original file paths.
 
@@ -43,3 +44,4 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 * Josh Hickman, who made the [public Android images](https://thebinaryhick.blog/public_images/) these samples come from
 * Kevin Pagano ([stark4n6](https://github.com/stark4n6)), who added the samples
+* Dielle De Noon ([Gear-I](https://github.com/Gear-I)), Corrobora Technologies LLC, who added the Android 13 samples

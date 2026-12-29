@@ -3,3 +3,5 @@ da5d0d16b9a916f37ec9751c157dc69e126f7435a3c97ad4dad4dff9b952a7f9 *Android 11 - H
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *Android 11 - Hickman/mmssms.db-journal
 abff0cfd07a642e68306de0f748c1495c75d7fe819b458b858f7e45ee301365b *Android 12 - Hickman/mmssms.db
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *Android 12 - Hickman/mmssms.db-journal
+36aa2829981eb7e3c56cd178a086cc14343118c5b7eb5b36f8f0ef86e421c58e *Android 13 - Hickman/mmssms.db
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *Android 13 - Hickman/mmssms.db-journal

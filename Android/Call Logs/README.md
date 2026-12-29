@@ -25,8 +25,11 @@ These databases store the phone's call history, and data used by the Google Phon
 | 10 | `Android 10 - Hickman` | 14 |
 | 11 | `Android 11 - Hickman` | 14 |
 | 12 | `Android 12 - Hickman` | 30 |
+| 13 | `Android 13 - Hickman` | Not included |
 
-The `-journal` files in the Android 11 and 12 folders are empty. Each version folder has its own README with the original file paths.
+The `-journal` files in the Android 11, 12 and 13 folders are empty. Each version folder has its own README with the original file paths.
+
+The Android 13 folder has only `dialer.db`. `calllog.db` was left out for privacy.
 
 SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
@@ -39,3 +42,4 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 * Josh Hickman, who made the [public Android images](https://thebinaryhick.blog/public_images/) these samples come from
 * Kevin Pagano ([stark4n6](https://github.com/stark4n6)), who added the samples
+* Dielle De Noon ([Gear-I](https://github.com/Gear-I)), Corrobora Technologies LLC, who added the Android 13 samples

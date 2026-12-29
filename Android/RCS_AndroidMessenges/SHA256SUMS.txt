@@ -7,3 +7,6 @@ e6a7d83e5666906f6201aec501bb586dd7363ec049884aa0517e9ed5eaf1a9be *Android 10 - H
 6a280574a565c97e05a35a704a08ff6afd855a7fb82a0ac89443829bb27d85e1 *Android 12 - Hickman/bugle_db
 5e6954ee0ac837f6a2c15370304c95a2477e9eb0d8fa679750e80e139e32d308 *Android 12 - Hickman/bugle_db-shm
 f121a4ccc02da54f4f909ac9c9691f88fc25295d3c1851d43fe0a7ac63d6b6dd *Android 12 - Hickman/bugle_db-wal
+163a96d4ab612762a69a099b491c5dabbd31093ba7e75fea5bc1db18cfe2da10 *Android 13 - Hickman/bugle_db
+459d1dadb0f53c55f183186b1c4f9503e29b80d9958035c905dbf1e54aa8ecb9 *Android 13 - Hickman/bugle_db-shm
+161ec843ea92d44f76d7a78f2600b7efd37b2a51c09f764248a62ea6d01f19bc *Android 13 - Hickman/bugle_db-wal

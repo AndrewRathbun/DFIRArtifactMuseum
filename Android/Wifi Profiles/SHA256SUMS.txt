@@ -4,3 +4,5 @@ cbd2b0039aa786967740b182c4229bf9e0ce147640f0bc00b93255a9c8613986 *Android 10 - H
 7af989d89f808fe5de3679d5928e710c8f633d4d2f476ef8014d12eb6660344a *Android 11 - Hickman/WifiConfigStoreSoftAp.xml
 537dca57e88bf0f732133b3ccc279218ed6bb918939262cb2e11a7550d1b0c0d *Android 12 - Hickman/WifiConfigStore.xml
 78b95e662adeafcdd6d0b34de4905fb0e49e8e6b7d930e0b639e6c981204a698 *Android 12 - Hickman/WifiConfigStoreSoftAp.xml
+ab5a4c9cfce5e73b567f37723edfd01eb5fff55319eefcf32aad115e85643e83 *Android 13 - Hickman/WifiConfigStore.xml
+3136878bbe2889ef97d270eb002d9172b26529dbcd847bfd1285b29a639658c4 *Android 13 - Hickman/WifiConfigStoreSoftAp.xml

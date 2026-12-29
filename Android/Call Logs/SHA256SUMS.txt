@@ -8,3 +8,5 @@ f2b82349086f13b1114d571f25b2d74c0cefb753e1dc8f988f6a41bd98f31c5d *Android 12 - H
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *Android 12 - Hickman/calllog.db-journal
 07b134c5060f6865e5187e798feb4d0c2fc1bf8b1b10db85a3c806e43a52d896 *Android 12 - Hickman/dialer.db
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *Android 12 - Hickman/dialer.db-journal
+7d1f8ca4091813c0e3a714adf32fb116e7911e7ae5b22ee04180cf320940a3d8 *Android 13 - Hickman/dialer.db
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *Android 13 - Hickman/dialer.db-journal

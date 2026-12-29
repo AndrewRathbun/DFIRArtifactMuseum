@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name=":requiresCharging" value="false" />
+    <long name=":lastRunMsec" value="1669816040267" />
+    <long name=":dumpMillis" value="1669816041235" />
+    <long name=":resetMillis" value="1669553594167" />
+    <long name=":recordIntervalSecs" value="7200" />
+</map>

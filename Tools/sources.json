@@ -18,6 +18,12 @@
       "os_version": "Android 12",
       "permission": "Free to use for training, education, testing or research"
     },
+    "Android 13 - Hickman": {
+      "source": "Josh Hickman Android 13 image",
+      "source_url": "https://thebinaryhick.blog/2022/12/07/android-13-image-now-available/",
+      "os_version": "Android 13",
+      "permission": "Free to use for training, education, testing or research"
+    },
     "Android 7 - Hickman": {
       "source": "Josh Hickman Android 7 image",
       "source_url": "https://digitalcorpora.org/corpora/cell-phones/android-7",
@@ -197,6 +203,12 @@
     },
     "Android/Android12/JoshHickman": {
       "same_as": "Android 12 - Hickman"
+    },
+    "Android/Android13": {
+      "artifact": "App databases (device-encrypted storage)"
+    },
+    "Android/Android13/JoshHickman": {
+      "same_as": "Android 13 - Hickman"
     },
     "Android/Android7": {
       "artifact": "App databases (device-encrypted storage)"

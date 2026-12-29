@@ -7,3 +7,6 @@ ebf277fa07dee224b863548ef62bbcc9f31720e742f8d22f0c81eb49e6cdd5bf *Android 10 - H
 57cee30bc396d45035894c03917089b4fff5808ecaae0a43b1540c8616d2628a *Android 12 - Hickman/appops.xml
 e1b3bbc217f55b8d40cde571cf301e1edebe3756fccdd81aded3ca2ebd1aa160 *Android 12 - Hickman/packages.list
 ca43cc5d65a80c30fa46869269c9c302bac0ee9bc63bc426427272244fd10ba2 *Android 12 - Hickman/packages.xml
+6e9f77b3f7ff132d7d179a3e93b5965c723b567971586801f623f866e9845ce5 *Android 13 - Hickman/appops.xml
+8beeb879edc5f7993bb0460e822d81997948518447e96d2c5df238e369c87069 *Android 13 - Hickman/packages.list
+c2412937ddfc5db2fce66001b3dcbf3a9db04e5abdd451746c15643c0bf9479e *Android 13 - Hickman/packages.xml
