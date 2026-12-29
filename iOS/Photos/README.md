@@ -31,7 +31,7 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 * [How Did That Photo Get on That iPhone?](https://www.msab.com/guides-whitepapers/forensic-dive-into-ios-photos-sqlite-database), by MSAB
 * [iOS Photos.sqlite queries](https://github.com/ScottKjr3347/iOS_Local_PL_Photos.sqlite_Queries), by Scott Koenig
-* Parser: [iLEAPP](https://github.com/abrignoni/iLEAPP)
+* LEAPP tool: Brignoni, A., & iLEAPP contributors. iLEAPP: iOS Logs, Events, And Plists Parser [Computer software]. https://github.com/abrignoni/iLEAPP
 
 ## Acknowledgments
 

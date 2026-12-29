@@ -33,7 +33,7 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 ## Documentation
 
 * [CallLog.Calls](https://developer.android.com/reference/android/provider/CallLog.Calls), Android Developers
-* Parser: [ALEAPP](https://github.com/abrignoni/ALEAPP)
+* LEAPP tool: Brignoni, A., & ALEAPP contributors. ALEAPP: Android Logs, Events and Protobuf Parser [Computer software]. https://github.com/abrignoni/ALEAPP
 
 ## Acknowledgments
 

@@ -36,7 +36,7 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 * [Wi-Fi module](https://source.android.com/docs/core/ota/modular-system/wifi), Android Open Source Project
 * [Wi-Fi file changes in Android 11](https://android.googlesource.com/platform/frameworks/base.git/+/android-13.0.0_r24/wifi/migration_samples/README.txt), Android Open Source Project
-* Parser: [ALEAPP](https://github.com/abrignoni/ALEAPP)
+* LEAPP tool: Brignoni, A., & ALEAPP contributors. ALEAPP: Android Logs, Events and Protobuf Parser [Computer software]. https://github.com/abrignoni/ALEAPP
 
 ## Acknowledgments
 
