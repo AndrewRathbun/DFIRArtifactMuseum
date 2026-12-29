@@ -86,13 +86,15 @@ The hashes show that a sample has not changed since its list was made. They do n
 
 ## The Catalog
 
-[catalog.csv](catalog.csv) is a searchable list of the samples. It is built from the folder names, so you do not need to add anything. Following the folder format above is enough.
+[catalog.csv](catalog.csv) is a searchable list of the samples. [catalog.md](catalog.md) lists the same folders with links. Both are built from the folder names, so you do not need to add anything. Following the folder format above is enough.
 
 If you want to add more about a source, such as a link, when it was collected or permission to share it, add an entry to [Tools/sources.json](Tools/sources.json) under "sources". Use the name of its folder, such as `RathbunVM`. This is optional.
 
-After samples are added, a maintainer updates the catalog with:
+After samples are added, a maintainer updates both files with:
 
 `python Tools/catalog.py build`
+
+If your pull request moves, renames or removes a folder, please run this yourself. Otherwise the links in catalog.md will be broken and the checks will fail.
 
 ## Opening a Pull Request
 
