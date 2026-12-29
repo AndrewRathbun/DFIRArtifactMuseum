@@ -30,10 +30,13 @@ jobs:
       - name: Check for missing READMEs and broken links to files
         if: ${{ !cancelled() }}
         run: python3 Tools/check_readmes.py
+      - name: Check the catalog
+        if: ${{ !cancelled() }}
+        run: python3 Tools/catalog.py check
       - name: List existing samples that this pull request changes or removes
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         run: |
-          git diff --name-status --diff-filter=MDRT HEAD^1 HEAD -- Android Cloud Linux Windows WindowsPhone iOS macOS \
+          git diff --name-status --diff-filter=MDRT HEAD^1 HEAD -- Android ChromeOS Cloud Linux Windows WindowsPhone iOS macOS \
             ':(exclude,icase,glob)**/README.md' ':(exclude,glob)**/SHA256SUMS.txt' > changed.txt
           if [ -s changed.txt ]; then
             echo "::warning::This pull request changes, moves or removes existing samples. Please check that this is intended."

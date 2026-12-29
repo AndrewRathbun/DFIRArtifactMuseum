@@ -84,6 +84,16 @@ To check every list:
 
 The hashes show that a sample has not changed since its list was made. They do not show that it matches what was originally collected, so please add the original hash to your README if you have it.
 
+## The Catalog
+
+[catalog.csv](catalog.csv) is a searchable list of the samples. It is built from the folder names, so you do not need to add anything. Following the folder format above is enough.
+
+If you want to add more about a source, such as a link, when it was collected or permission to share it, add an entry to [Tools/sources.json](Tools/sources.json) under "sources". Use the name of its folder, such as `RathbunVM`. This is optional.
+
+After samples are added, a maintainer updates the catalog with:
+
+`python Tools/catalog.py build`
+
 ## Opening a Pull Request
 
 1. Keep each pull request to one artifact or topic.
@@ -95,6 +105,7 @@ GitHub then checks that:
 * Every sample matches its hash, and every new sample is listed
 * Every artifact folder has a README
 * Links between files in the museum work
+* `Tools/sources.json` has no mistakes
 
 It also warns us if existing samples are changed, moved or removed. To check the READMEs yourself, run `python Tools/check_readmes.py` from the root of the repository.
 

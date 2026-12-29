@@ -1,0 +1,397 @@
+{
+  "sources": {
+    "Android 10 - Hickman": {
+      "source": "Josh Hickman Android 10 image",
+      "source_url": "https://thebinaryhick.blog/2020/02/15/android-10-image-now-available/",
+      "os_version": "Android 10",
+      "permission": "Free to use for training, education, testing or research"
+    },
+    "Android 11 - Hickman": {
+      "source": "Josh Hickman Android 11 image",
+      "source_url": "https://thebinaryhick.blog/2020/10/07/new-android-image-available-this-one-goes-to-11/",
+      "os_version": "Android 11",
+      "permission": "Free to use for training, education, testing or research"
+    },
+    "Android 12 - Hickman": {
+      "source": "Josh Hickman Android 12 image",
+      "source_url": "https://thebinaryhick.blog/2021/12/17/android-12-image-now-available/",
+      "os_version": "Android 12",
+      "permission": "Free to use for training, education, testing or research"
+    },
+    "Android 7 - Hickman": {
+      "source": "Josh Hickman Android 7 image",
+      "source_url": "https://digitalcorpora.org/corpora/cell-phones/android-7",
+      "os_version": "Android 7",
+      "permission": "Freely available to the digital forensic community"
+    },
+    "Android 8 - Hickman": {
+      "source": "Josh Hickman Android 8 image",
+      "source_url": "https://thebinaryhick.blog/2019/02/03/grab-your-glass-of-milk-android-oreo-image-now-available-8-x/",
+      "os_version": "Android 8",
+      "permission": "Free to use for training, education, testing or research"
+    },
+    "Android 9 - Hickman": {
+      "source": "Josh Hickman Android 9 image",
+      "source_url": "https://thebinaryhick.blog/2019/04/11/android-pie-9-0-image-is-available-come-get-a-piece/",
+      "os_version": "Android 9",
+      "permission": "Free to use for training, education, testing or research"
+    },
+    "APTSimulatorVM": {
+      "source": "Andrew Rathbun, test computer after running APTSimulator",
+      "source_url": "https://github.com/AndrewRathbun/DFIRArtifactMuseum/tree/main/Windows#aptsimulatorvm",
+      "permission": "Shared by the person who made it"
+    },
+    "APTSimulatorVM_Defender": {
+      "source": "Andrew Rathbun, test computer after running APTSimulator",
+      "source_url": "https://github.com/AndrewRathbun/DFIRArtifactMuseum/tree/main/Windows#aptsimulatorvm",
+      "permission": "Shared by the person who made it"
+    },
+    "BelkasoftCTF_InisderThreat": {
+      "source": "Belkasoft CTF, insider threat scenario",
+      "source_url": "https://belkasoft.com/ctf_march/"
+    },
+    "BelkasoftCTF_InsiderThreat": {
+      "source": "Belkasoft CTF, insider threat scenario",
+      "source_url": "https://belkasoft.com/ctf_march/"
+    },
+    "BoomerMemoryImage": {
+      "source": "Digital Forensics Tool Testing image 13, boomer-win2003",
+      "source_url": "https://dftt.sourceforge.net/test13/",
+      "collected": "2006-03-17",
+      "collected_with": "Recovered from memory with purpose-written scripts",
+      "permission": "GPL"
+    },
+    "CleanDetachPair": {
+      "source": "Dielle De Noon, test volume",
+      "source_url": "https://github.com/AndrewRathbun/DFIRArtifactMuseum/tree/main/Windows/NTFSArtifacts/LogFile/Win11/CleanDetachPair",
+      "os_version": "Windows 11 Home (10.0.26300)",
+      "collected": "2026-12-27",
+      "collected_with": "Purpose-written script",
+      "permission": "Shared by the person who made it"
+    },
+    "Eric Zimmerman AppCompatCacheParser": {
+      "source": "Eric Zimmerman, AppCompatCacheParser test files",
+      "source_url": "https://github.com/EricZimmerman/AppCompatCacheParser",
+      "permission": "MIT license"
+    },
+    "Eric Zimmerman JumpList": {
+      "source": "Eric Zimmerman, JumpList test files",
+      "source_url": "https://github.com/EricZimmerman/JumpList",
+      "permission": "MIT license"
+    },
+    "Eric Zimmerman Lnk": {
+      "source": "Eric Zimmerman, Lnk test files",
+      "source_url": "https://github.com/EricZimmerman/Lnk",
+      "permission": "MIT license"
+    },
+    "Eric Zimmerman MFT": {
+      "source": "Eric Zimmerman, MFT test files",
+      "source_url": "https://github.com/EricZimmerman/MFT",
+      "permission": "MIT license"
+    },
+    "Eric Zimmerman RBCmd": {
+      "source": "Eric Zimmerman, RBCmd test files",
+      "source_url": "https://github.com/EricZimmerman/RBCmd",
+      "permission": "MIT license"
+    },
+    "Eric Zimmerman RecentFileCacheParser": {
+      "source": "Eric Zimmerman, RecentFileCacheParser test files",
+      "source_url": "https://github.com/EricZimmerman/RecentFileCacheParser",
+      "permission": "MIT license"
+    },
+    "GCVM-MUS-001": {
+      "source": "Magnet Virtual Summit CTF 2023, GCVM-MUS-001"
+    },
+    "GuestProfile": {
+      "source": "Dielle De Noon, test browser profile",
+      "source_url": "https://github.com/AndrewRathbun/DFIRArtifactMuseum/tree/main/Windows/Chrome/Win11/GuestProfile",
+      "os_version": "Windows 11 Home (10.0.26300)",
+      "collected": "2026-12-26",
+      "collected_with": "File copy",
+      "permission": "Shared by the person who made it"
+    },
+    "HRServer": {
+      "source": "DEF CON CTF 2018, HRServer"
+    },
+    "iOS 13.4.1 - Hickman": {
+      "source": "Josh Hickman iOS 13.4.1 image",
+      "source_url": "https://digitalcorpora.org/corpora/cell-phones/ios-13"
+    },
+    "iOS 14.3 - Hickman": {
+      "source": "Josh Hickman iOS 14.3 image",
+      "source_url": "https://thebinaryhick.blog/2021/02/20/ios-14-macos-big-sur-lots-of-images/",
+      "os_version": "iOS 14.3 (18C66)",
+      "collected": "2021-02-20",
+      "collected_with": "Magnet ACQUIRE 2.36.0.24403",
+      "permission": "Free to use for training, education, testing or research"
+    },
+    "iOS 15.0.2 - Magnet 2022 CTF": {
+      "source": "Magnet Forensics 2022 CTF iOS image",
+      "source_url": "https://downloads.digitalcorpora.org/corpora/scenarios/magnet/",
+      "os_version": "iOS 15.0.2 (19A404)",
+      "collected": "2022-02-14",
+      "collected_with": "GrayKey",
+      "permission": "Permission given by Magnet Forensics, see https://github.com/AndrewRathbun/DFIRArtifactMuseum/issues/8"
+    },
+    "Magnet2021CTF": {
+      "source": "Magnet Forensics 2021 CTF images",
+      "source_url": "https://downloads.digitalcorpora.org/corpora/scenarios/magnet/",
+      "permission": "Permission given by Magnet Forensics, see https://github.com/AndrewRathbun/DFIRArtifactMuseum/issues/8"
+    },
+    "Magnet2022CTF": {
+      "source": "Magnet Forensics 2022 CTF Linux image",
+      "source_url": "https://downloads.digitalcorpora.org/corpora/scenarios/magnet/",
+      "collected": "2022-02-16",
+      "collected_with": "Guymager 0.8.13-1",
+      "permission": "Permission given by Magnet Forensics, see https://github.com/AndrewRathbun/DFIRArtifactMuseum/issues/8"
+    },
+    "MUS-CTF-19-DESKTOP-001": {
+      "source": "Magnet CTF 2019, MUS-CTF-19-DESKTOP-001"
+    },
+    "NPS2009Domexusers": {
+      "source": "Digital Corpora, NPS 2009 Domexusers disk image",
+      "source_url": "https://digitalcorpora.org/corpora/disk-images/",
+      "os_version": "Windows XP SP3",
+      "collected_with": "Read from the image with The Sleuth Kit and libewf",
+      "permission": "CC0 unless otherwise noted, see https://digitalcorpora.org/about-digitalcorpora/terms-of-use/"
+    },
+    "RathbunVM": {
+      "source": "Andrew Rathbun, clean or little-used test computer",
+      "source_url": "https://github.com/AndrewRathbun/DFIRArtifactMuseum/tree/main/Windows#rathbunvm",
+      "permission": "Shared by the person who made it"
+    },
+    "RathbunVM2": {
+      "source": "Andrew Rathbun, clean or little-used test computer",
+      "source_url": "https://github.com/AndrewRathbun/DFIRArtifactMuseum/tree/main/Windows#rathbunvm",
+      "permission": "Shared by the person who made it"
+    },
+    "StolenSzechuan": {
+      "source": "DFIR Madness, The Case of the Stolen Szechuan Sauce",
+      "source_url": "https://dfirmadness.com/the-stolen-szechuan-sauce/"
+    },
+    "SutharPC": {
+      "source": "Nisarg Suthar, SutharPC",
+      "os_version": "Windows 11 (10.0.22621.1928)",
+      "permission": "Shared by the person who made it"
+    },
+    "TheTechHiveScenario": {
+      "source": "Phill Moore, TheTechHive scenario",
+      "permission": "Shared by the contributor"
+    }
+  },
+  "folders": {
+    "Android/Android10": {
+      "artifact": "App databases (device-encrypted storage)"
+    },
+    "Android/Android10/JoshHickman": {
+      "same_as": "Android 10 - Hickman"
+    },
+    "Android/Android11": {
+      "artifact": "App databases (device-encrypted storage)"
+    },
+    "Android/Android11/JoshHickman": {
+      "same_as": "Android 11 - Hickman"
+    },
+    "Android/Android12": {
+      "artifact": "App databases (device-encrypted storage)"
+    },
+    "Android/Android12/JoshHickman": {
+      "same_as": "Android 12 - Hickman"
+    },
+    "Android/Android7": {
+      "artifact": "App databases (device-encrypted storage)"
+    },
+    "Android/Android7/JoshHickman": {
+      "same_as": "Android 7 - Hickman"
+    },
+    "Android/Android8": {
+      "artifact": "App databases (device-encrypted storage)"
+    },
+    "Android/Android8/JoshHickman": {
+      "same_as": "Android 8 - Hickman"
+    },
+    "Android/Android9": {
+      "artifact": "App databases (device-encrypted storage)"
+    },
+    "Android/Android9/JoshHickman": {
+      "same_as": "Android 9 - Hickman"
+    },
+    "Cloud/GoogleTakeout/mbox": {
+      "artifact": "GoogleTakeout, email as mbox",
+      "os_version": "Not from a computer",
+      "source": "Andrew Rathbun, test Google account",
+      "source_url": "https://github.com/AndrewRathbun/DFIRArtifactMuseum/tree/main/Cloud/GoogleTakeout",
+      "collected": "2024-11",
+      "collected_with": "Google Takeout",
+      "permission": "Shared by the person who made it"
+    },
+    "Cloud/GoogleTakeout/PST": {
+      "artifact": "GoogleTakeout, email converted to PST (not exact copies)",
+      "os_version": "Not from a computer",
+      "source": "Andrew Rathbun, test Google account",
+      "source_url": "https://github.com/AndrewRathbun/DFIRArtifactMuseum/tree/main/Cloud/GoogleTakeout",
+      "collected": "2024-11",
+      "collected_with": "Google Takeout, converted with Aid4Mail",
+      "permission": "Shared by the person who made it"
+    },
+    "Cloud/GoogleTakeout/RawExport": {
+      "artifact": "GoogleTakeout, original export",
+      "os_version": "Not from a computer",
+      "source": "Andrew Rathbun, test Google account",
+      "source_url": "https://github.com/AndrewRathbun/DFIRArtifactMuseum/tree/main/Cloud/GoogleTakeout",
+      "collected": "2024-11",
+      "collected_with": "Google Takeout",
+      "permission": "Shared by the person who made it"
+    },
+    "Linux/GeminiIntrusion": {
+      "artifact": "Practice logs written by an AI (not real samples)",
+      "os_version": "Not from a computer",
+      "source": "Gemini, an AI",
+      "source_url": "https://github.com/AndrewRathbun/DFIRArtifactMuseum/tree/main/Linux/GeminiIntrusion",
+      "permission": "Shared by the person who made it"
+    },
+    "Windows/$Recycle.Bin": {
+      "same_as": "Eric Zimmerman RBCmd"
+    },
+    "Windows/$Recycle.Bin/Win10": {
+      "source": "Andrew Rathbun",
+      "permission": "Shared by the person who made it"
+    },
+    "Windows/$Recycle.Bin/Win10/Win10 - DEFCON 2018 Desktop": {
+      "same_as": "Eric Zimmerman RBCmd"
+    },
+    "Windows/$Recycle.Bin/Win11": {
+      "source": "Andrew Rathbun",
+      "permission": "Shared by the person who made it"
+    },
+    "Windows/AnyDesk": {
+      "artifact": "AnyDesk logs (excerpts only)",
+      "source": "Synacktiv, article on remote access tools",
+      "source_url": "https://www.synacktiv.com/en/publications/legitimate-rats-a-comprehensive-forensic-analysis-of-the-usual-suspects"
+    },
+    "Windows/AppCompatCache": {
+      "same_as": "Eric Zimmerman AppCompatCacheParser"
+    },
+    "Windows/IconCache": {
+      "source": "Phill Moore",
+      "permission": "Shared by the contributor"
+    },
+    "Windows/JumpLists/Win7": {
+      "same_as": "Eric Zimmerman JumpList"
+    },
+    "Windows/JumpLists/Win80": {
+      "same_as": "Eric Zimmerman JumpList"
+    },
+    "Windows/JumpLists/Win81": {
+      "same_as": "Eric Zimmerman JumpList"
+    },
+    "Windows/LNK": {
+      "same_as": "Eric Zimmerman Lnk"
+    },
+    "Windows/LNK/Misc": {
+      "os_version": "unknown"
+    },
+    "Windows/LNK/Win10": {
+      "source": "Eric Zimmerman, Lnk test files, except New Text Document.lnk from Andrew Rathbun",
+      "source_url": "https://github.com/EricZimmerman/Lnk",
+      "permission": "MIT license for the Lnk test files"
+    },
+    "Windows/LNK/Win2012R2/EricZimmerman": {
+      "source": "Eric Zimmerman"
+    },
+    "Windows/NTFSArtifacts/$Bitmap": {
+      "artifact": "NTFSArtifacts/$Bitmap",
+      "source": "unknown"
+    },
+    "Windows/NTFSArtifacts/$I30": {
+      "artifact": "NTFSArtifacts/$I30",
+      "source": "Eric Zimmerman"
+    },
+    "Windows/NTFSArtifacts/MFT/Unknown": {
+      "same_as": "Eric Zimmerman MFT",
+      "artifact": "NTFSArtifacts/MFT",
+      "os_version": "unknown"
+    },
+    "Windows/NTFSArtifacts/Usn": {
+      "same_as": "Eric Zimmerman MFT",
+      "artifact": "NTFSArtifacts/Usn"
+    },
+    "Windows/OneDrive": {
+      "source": "Brian Maloney",
+      "source_url": "https://malwaremaloney.blogspot.com/p/all-things-onedrive.html",
+      "permission": "Shared by the person who made it"
+    },
+    "Windows/PowerShellConsoleHost_history/BelkasoftCTF_InsiderThreat": {
+      "os_version": "Windows 10"
+    },
+    "Windows/Prefetch/Win10/BelkasoftCTF_InsiderThreat": {
+      "os_version": "Windows 10 Enterprise LTSC 2019, version 1809 (10.0.17763.1757)"
+    },
+    "Windows/Prefetch/Win10/en_windows_10_consumer_edition_version_1809_updated_sept_2018_x64_dvd_491ea967.iso": {
+      "os_version": "Windows 10 version 1809",
+      "source": "Andrew Rathbun, computer installed from en_windows_10_consumer_edition_version_1809_updated_sept_2018_x64_dvd_491ea967.iso",
+      "permission": "Shared by the person who made it"
+    },
+    "Windows/Prefetch/Win10/en_windows_10_consumer_edition_version_1903_updated_june_2019_x64_dvd_8d122c90.iso": {
+      "os_version": "Windows 10 version 1903",
+      "source": "Andrew Rathbun, computer installed from en_windows_10_consumer_edition_version_1903_updated_june_2019_x64_dvd_8d122c90.iso",
+      "permission": "Shared by the person who made it"
+    },
+    "Windows/Prefetch/Win10/en_windows_10_consumer_editions_version_1809_updated_aug_2020_x64_dvd_9971cc37.iso": {
+      "os_version": "Windows 10 version 1809",
+      "source": "Andrew Rathbun, computer installed from en_windows_10_consumer_editions_version_1809_updated_aug_2020_x64_dvd_9971cc37.iso",
+      "permission": "Shared by the person who made it"
+    },
+    "Windows/Prefetch/Win10/en_windows_10_consumer_editions_version_1903_updated_dec_2020_x64_dvd_f911c5f0.iso": {
+      "os_version": "Windows 10 version 1903",
+      "source": "Andrew Rathbun, computer installed from en_windows_10_consumer_editions_version_1903_updated_dec_2020_x64_dvd_f911c5f0.iso",
+      "permission": "Shared by the person who made it"
+    },
+    "Windows/RDPCache/Windows11/RathbunVM": {
+      "collected_with": "KAPE"
+    },
+    "Windows/RecentFileCache/Win7/EricZimmerman": {
+      "same_as": "Eric Zimmerman RecentFileCacheParser"
+    },
+    "Windows/Registry/Win10": {
+      "artifact": "Registry (log files without their hives)",
+      "source": "Andrew Rathbun",
+      "permission": "Shared by the person who made it"
+    },
+    "Windows/Registry/Win10/APTSimulatorVM": {
+      "artifact": "Registry"
+    },
+    "Windows/Registry/Win10/BelkasoftCTF_InsiderThreat": {
+      "artifact": "Registry"
+    },
+    "Windows/Registry/Win10/RathbunVM": {
+      "artifact": "Registry"
+    },
+    "Windows/Registry/Win7/EricZimmerman": {
+      "source": "Eric Zimmerman, test hives"
+    },
+    "Windows/Splashtop": {
+      "artifact": "Splashtop logs (excerpts only)",
+      "source": "Synacktiv, article on remote access tools",
+      "source_url": "https://www.synacktiv.com/en/publications/legitimate-rats-a-comprehensive-forensic-analysis-of-the-usual-suspects"
+    },
+    "Windows/UpdateStoreDB": {
+      "source": "Andrew Rathbun",
+      "permission": "Shared by the person who made it"
+    },
+    "Windows/WER": {
+      "source": "Andrew Rathbun",
+      "permission": "Shared by the person who made it"
+    },
+    "Windows/WindowsDefender/APTSimulatorVM": {
+      "os_version": "Windows 10"
+    },
+    "Windows/WindowsDefender/BelkasoftCTF_InsiderThreat": {
+      "os_version": "Windows 10"
+    },
+    "Windows/WindowsNotificationDB": {
+      "source": "Andrew Rathbun",
+      "permission": "Shared by the person who made it"
+    }
+  }
+}
