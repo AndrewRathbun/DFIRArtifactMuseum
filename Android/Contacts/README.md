@@ -28,7 +28,7 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 ## Documentation
 
 * [ContactsContract](https://developer.android.com/reference/android/provider/ContactsContract), Android Developers
-* Parser: [ALEAPP](https://github.com/abrignoni/ALEAPP)
+* LEAPP tool: Brignoni, A., & ALEAPP contributors. ALEAPP: Android Logs, Events and Protobuf Parser [Computer software]. https://github.com/abrignoni/ALEAPP
 
 ## Acknowledgments
 

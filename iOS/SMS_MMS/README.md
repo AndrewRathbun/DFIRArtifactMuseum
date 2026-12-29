@@ -27,7 +27,7 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 ## Documentation
 
 * [SQLite write-ahead logging](https://www.sqlite.org/wal.html)
-* Parser: [iLEAPP](https://github.com/abrignoni/iLEAPP)
+* LEAPP tool: Brignoni, A., & iLEAPP contributors. iLEAPP: iOS Logs, Events, And Plists Parser [Computer software]. https://github.com/abrignoni/iLEAPP
 
 ## Acknowledgments
 

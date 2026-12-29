@@ -38,7 +38,7 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 * [How to download your Google data](https://support.google.com/accounts/answer/3024190), Google
 * [The application/mbox Media Type (RFC 4155)](https://datatracker.ietf.org/doc/html/rfc4155)
 * [Outlook Personal Folders (.pst) File Format](https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-pst/141923d5-15ab-4ef1-a524-6dce75aae546), Microsoft
-* Parser: [RLEAPP](https://github.com/abrignoni/RLEAPP). Its Chrome history parser looks for `BrowserHistory.json`, but these exports use the name `History.json`, so check that file yourself.
+* LEAPP tool: Brignoni, A., & RLEAPP contributors. RLEAPP: Returns, Logs, Events and Protobuf Parser [Computer software]. https://github.com/abrignoni/RLEAPP. Its Chrome history parser looks for `BrowserHistory.json`, but these exports use the name `History.json`, so check that file yourself.
 * Viewer: [Windows MBox Viewer](https://sourceforge.net/projects/mbox-viewer/)
 
 ## Acknowledgments

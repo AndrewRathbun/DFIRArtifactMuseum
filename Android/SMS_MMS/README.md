@@ -29,7 +29,7 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 * [Telephony](https://developer.android.com/reference/android/provider/Telephony), Android Developers
 * [Android Messaging Forensics: SMS/MMS and Beyond](https://www.magnetforensics.com/blog/android-messaging-forensics-sms-mms-and-beyond/), by Magnet Forensics
-* Parser: [ALEAPP](https://github.com/abrignoni/ALEAPP)
+* LEAPP tool: Brignoni, A., & ALEAPP contributors. ALEAPP: Android Logs, Events and Protobuf Parser [Computer software]. https://github.com/abrignoni/ALEAPP
 
 ## Acknowledgments
 

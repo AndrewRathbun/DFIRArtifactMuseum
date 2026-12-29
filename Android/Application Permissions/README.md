@@ -37,7 +37,7 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 * [AppOpsManager](https://developer.android.com/reference/android/app/AppOpsManager), Android Developers
 * [Permissions on Android](https://developer.android.com/guide/topics/permissions/overview), Android Developers
 * [Android ABX: binary XML](https://www.cclsolutionsgroup.com/post/android-abx-binary-xml), by CCL Solutions Group
-* Parser: [ALEAPP](https://github.com/abrignoni/ALEAPP)
+* LEAPP tool: Brignoni, A., & ALEAPP contributors. ALEAPP: Android Logs, Events and Protobuf Parser [Computer software]. https://github.com/abrignoni/ALEAPP
 
 ## Acknowledgments
 

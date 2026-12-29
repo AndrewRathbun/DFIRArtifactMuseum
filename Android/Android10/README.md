@@ -63,7 +63,7 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 * [Support Direct Boot mode](https://developer.android.com/privacy-and-security/direct-boot), Android Developers
 * [File-based encryption](https://source.android.com/docs/security/features/encryption/file-based), Android Open Source Project
 * [Android 10 Image Now Available!](https://thebinaryhick.blog/2020/02/15/android-10-image-now-available/), by Josh Hickman
-* Parser: [ALEAPP](https://github.com/abrignoni/ALEAPP)
+* LEAPP tool: Brignoni, A., & ALEAPP contributors. ALEAPP: Android Logs, Events and Protobuf Parser [Computer software]. https://github.com/abrignoni/ALEAPP
 
 ## Acknowledgments
 

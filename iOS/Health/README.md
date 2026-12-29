@@ -35,7 +35,7 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 * [HealthKit](https://developer.apple.com/documentation/healthkit), Apple Developer
 * [The Provenance of Apple Health Data: A Timeline of Update History](https://dfrws.org/presentation/the-provenance-of-apple-health-data-a-timeline-of-update-history/), by Luke Jennings, Matthew Sorell and Hugo G. Espinosa (DFRWS)
-* Parser: [iLEAPP](https://github.com/abrignoni/iLEAPP)
+* LEAPP tool: Brignoni, A., & iLEAPP contributors. iLEAPP: iOS Logs, Events, And Plists Parser [Computer software]. https://github.com/abrignoni/iLEAPP
 
 ## Acknowledgments
 

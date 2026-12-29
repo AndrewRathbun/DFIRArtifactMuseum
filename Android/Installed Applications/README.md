@@ -33,7 +33,7 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 ## Documentation
 
-* Parser: [ALEAPP](https://github.com/abrignoni/ALEAPP). Its notes on [localappstate.db](https://github.com/abrignoni/ALEAPP/blob/main/scripts/artifacts/installedappsVending.py), [library.db](https://github.com/abrignoni/ALEAPP/blob/main/scripts/artifacts/installedappsLibrary.py) and [gass.db](https://github.com/abrignoni/ALEAPP/blob/main/scripts/artifacts/installedappsGass.py) explain what each one can and cannot show.
+* LEAPP tool: Brignoni, A., & ALEAPP contributors. ALEAPP: Android Logs, Events and Protobuf Parser [Computer software]. https://github.com/abrignoni/ALEAPP. Its notes on [localappstate.db](https://github.com/abrignoni/ALEAPP/blob/main/scripts/artifacts/installedappsVending.py), [library.db](https://github.com/abrignoni/ALEAPP/blob/main/scripts/artifacts/installedappsLibrary.py) and [gass.db](https://github.com/abrignoni/ALEAPP/blob/main/scripts/artifacts/installedappsGass.py) explain what each one can and cannot show.
 
 ## Acknowledgments
 

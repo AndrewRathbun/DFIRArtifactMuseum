@@ -37,7 +37,7 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 * [Profile battery usage with Batterystats and Battery Historian](https://developer.android.com/topic/performance/power/setup-battery-historian), Android Developers
 * [Android ABX: binary XML](https://www.cclsolutionsgroup.com/post/android-abx-binary-xml), by CCL Solutions Group
-* Parser: [ALEAPP](https://github.com/abrignoni/ALEAPP), for `batterystats-daily.xml`
+* LEAPP tool: Brignoni, A., & ALEAPP contributors. ALEAPP: Android Logs, Events and Protobuf Parser [Computer software]. https://github.com/abrignoni/ALEAPP. It reads `batterystats-daily.xml`.
 
 ## Acknowledgments
 
