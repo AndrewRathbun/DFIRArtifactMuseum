@@ -11,6 +11,7 @@ Please replace every instance of `[ ]` with `[X]` OR click on the checkboxes aft
 If you are adding or changing samples:
 
 - [ ] I have checked that the samples do not contain real people's personal data, passwords or keys
+- [ ] I have run `python Tools/check_samples.py` on the samples and looked at the results
 - [ ] I made these samples, or I have permission to share them and have named the source
 - [ ] I have included related files, such as `-wal` files for SQLite databases
 - [ ] I have updated `SHA256SUMS.txt`

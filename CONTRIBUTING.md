@@ -84,6 +84,20 @@ To check every list:
 
 The hashes show that a sample has not changed since its list was made. They do not show that it matches what was originally collected, so please add the original hash to your README if you have it.
 
+## Checking for Private Data and Damage
+
+Pull requests are public. Before you open one, check your samples from the root of the repository:
+
+`python Tools/check_samples.py Windows/LNK/Win11`
+
+| Result | What it means |
+|---|---|
+| `FAIL` | An access token or private key, a file that has only zeros, or a damaged database. Do not add the sample. If the damage is part of the sample, explain it in your pull request. |
+| `WARNING` | Something to look at, such as phone numbers, email addresses, passwords, voicemail transcripts, or a database without its `-wal` file. |
+| `NOT CHECKED` | The script could not look inside, for example a `.7z` file. Check it before you compress it. |
+
+The script never shows the data it finds. It cannot tell real data from made-up data, and it does not find everything, so please read your samples too.
+
 ## The Catalog
 
 The [live page](https://andrewrathbun.github.io/DFIRArtifactMuseum/) shows the catalog of samples. It is built from the folder names and updates itself, so you do not need to add anything. Following the folder format above is enough.
@@ -108,8 +122,9 @@ GitHub then checks that:
 * Every artifact folder has a README
 * Links between files in the museum work
 * `Tools/sources.json` has no mistakes
+* New and changed samples have no access tokens, files with only zeros or damaged databases
 
-It also warns us if existing samples are changed, moved or removed. To check the READMEs yourself, run `python Tools/check_readmes.py` from the root of the repository.
+It also warns us about possible personal data and missing `-wal` files, and if existing samples are changed, moved or removed. To check the READMEs yourself, run `python Tools/check_readmes.py` from the root of the repository.
 
 ## Reporting a Problem
 
