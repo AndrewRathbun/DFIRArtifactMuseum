@@ -11,6 +11,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent))
 import catalog  # noqa: E402
+import check_readmes  # noqa: E402
 
 LAB = {"source": "Test lab", "source_url": "https://example.com/lab", "permission": "Made for these tests"}
 
@@ -53,7 +54,8 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(row, {
             "folder": "Windows/Prefetch/Win11/NewVM", "os": "Windows", "artifact": "Prefetch",
             "title": "Windows Prefetch", "os_version": "Windows 11", "source": "NewVM", "source_url": "unknown",
-            "collected": "unknown", "collected_with": "unknown", "permission": "unknown", "files": "1", "bytes": "5"})
+            "collected": "unknown", "collected_with": "unknown", "permission": "unknown", "files": "1", "bytes": "5",
+            "link": catalog.MUSEUM + "Windows/Prefetch/Win11/NewVM"})
 
     def test_folder_layouts(self):
         self.add("Windows/AnyDesk/ad.trace")
@@ -142,6 +144,37 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("out of date", out)
         self.run_main("build")
+        self.assertNotIn("out of date", self.run_main("check")[1])
+
+    def test_links_work_with_unusual_folder_names(self):
+        self.add("Windows/$Recycle.Bin/Win7/It's 100% (new) #1/$I1.txt")
+        self.add("Windows/README.md")
+        self.add("Windows/$Recycle.Bin/README.md")
+        self.add("README.md")
+        row = self.rows()["Windows/$Recycle.Bin/Win7/It's 100% (new) #1"]
+        self.assertEqual(row["link"], catalog.MUSEUM + "Windows/%24Recycle.Bin/Win7/It%27s%20100%25%20%28new%29%20%231")
+        self.assertEqual(check_readmes.check_local(self.root)[1], [])
+        (self.root / "Windows" / "$Recycle.Bin" / "Win7").rename(self.root / "Windows" / "$Recycle.Bin" / "Win8")
+        self.assertEqual(len(check_readmes.check_local(self.root)[1]), 1)
+
+    def test_page_shows_text_as_written(self):
+        self.add("Windows/LNK/Win10/LabVM/a.lnk", "x" * 1500)
+        self.describe({"LabVM": {"source": "A|B_c_ [d]", "source_url": "https://example.com/a_(b)"}})
+        self.rows()
+        page = (self.root / catalog.PAGE).read_text(encoding="utf-8")
+        self.assertIn("## Windows\n", page)
+        self.assertIn(r"| [`LNK/Win10/LabVM`](Windows/LNK/Win10/LabVM) | LNK | Windows 10 "
+                      r"| [A\|B\_c\_ \[d\]](<https://example.com/a_(b)>) | 1 | 1.5 KB |", page)
+
+    def test_sizes(self):
+        self.assertEqual([catalog.size(n) for n in (0, 999, 1500, 25_000, 3_200_000, 4_000_000_000)],
+                         ["0 bytes", "999 bytes", "1.5 KB", "25 KB", "3.2 MB", "4.0 GB"])
+
+    def test_page_with_windows_line_endings_is_not_out_of_date(self):
+        self.add("Windows/LNK/Win10/a.lnk")
+        self.rows()
+        page = self.root / catalog.PAGE
+        page.write_bytes(page.read_bytes().replace(b"\n", b"\r\n"))
         self.assertNotIn("out of date", self.run_main("check")[1])
 
     def test_wrong_usage(self):

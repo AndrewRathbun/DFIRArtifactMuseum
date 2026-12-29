@@ -1,8 +1,11 @@
-"""Build catalog.csv, a searchable list of the samples, from the folder names.
+"""Build a list of the samples from the folder names.
+
+catalog.csv can be searched on GitHub or opened in a spreadsheet. catalog.md has the same
+folders, with links that can be clicked on GitHub.
 
 Usage, from the root of the repository:
   python Tools/catalog.py check    check Tools/sources.json
-  python Tools/catalog.py build    check it, then write catalog.csv
+  python Tools/catalog.py build    check it, then write catalog.csv and catalog.md
 
 Contributors do not need to do anything. The catalog is read from the folder names:
 
@@ -13,8 +16,8 @@ Tools/sources.json adds what a folder name cannot show, such as a link to the so
 "sources" describes a source once, by the name of its folder. "folders" corrects the
 details for one folder and everything below it. Anything that is not known is "unknown".
 
-"check" exits with 1 if Tools/sources.json has a mistake. A catalog.csv that is out of
-date is only shown as a note. Only the Python standard library is used.
+"check" exits with 1 if Tools/sources.json has a mistake. A catalog that is out of date is
+only shown as a note. Only the Python standard library is used.
 """
 import csv
 import io
@@ -24,13 +27,16 @@ import re
 import sys
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 from sha256_lists import LIST, artifact_folders
 
 SOURCES = "Tools/sources.json"
 CATALOG = "catalog.csv"
+PAGE = "catalog.md"
+MUSEUM = "https://github.com/AndrewRathbun/DFIRArtifactMuseum/tree/main/"
 DETAILS = ["artifact", "os_version", "source", "source_url", "collected", "collected_with", "permission"]
-COLUMNS = ["folder", "os", "artifact", "title", *DETAILS[1:], "files", "bytes"]
+COLUMNS = ["folder", "os", "artifact", "title", *DETAILS[1:], "files", "bytes", "link"]
 NOT_SAMPLES = {"readme.md", LIST.lower()}
 DATE = re.compile(r"(\d{4})(?:-(\d\d)(?:-(\d\d))?)?")
 SERVERS = {"2k3": "2003", "2k8": "2008"}
@@ -174,7 +180,8 @@ def scan(root):
             used |= names
             row = rows.setdefault(folder, {
                 "folder": folder, "os": artifact.parent.name, "title": heading,
-                **{d: found.get(d, "unknown") for d in DETAILS}, "files": 0, "bytes": 0})
+                **{d: found.get(d, "unknown") for d in DETAILS}, "files": 0, "bytes": 0,
+                "link": MUSEUM + quote(folder)})
             row["files"] += 1
             row["bytes"] += path.stat().st_size
     mistakes += [f"{name}: no samples use this entry" for name in [*sources, *folders] if name not in used]
@@ -187,6 +194,44 @@ def catalog_bytes(rows):
     writer.writeheader()
     writer.writerows(rows)
     return text.getvalue().encode("utf-8")
+
+
+def size(number):
+    for unit in ("bytes", "KB", "MB"):
+        if number < 1000:
+            break
+        number /= 1000
+    else:
+        unit = "GB"
+    return f"{number:.0f} {unit}" if unit == "bytes" or number >= 10 else f"{number:.1f} {unit}"
+
+
+def cell(text):
+    """Text for a Markdown table, shown exactly as it is written."""
+    return re.sub(r"([\\`*_\[\]<>|])", r"\\\1", text)
+
+
+def page_bytes(rows):
+    systems = list(dict.fromkeys(row["os"] for row in rows))
+    lines = [
+        "# Catalog", "",
+        "Every sample folder in the museum. Select a folder to open it on GitHub. "
+        "[How to download samples](README.md#downloading-samples)", "",
+        "This page is built by `Tools/catalog.py`, so please do not edit it. To search or sort the list, "
+        "use [catalog.csv](catalog.csv), which also has the collection details and permission.", "",
+        *[f"* [{name}](#{name.lower()})" for name in systems]]
+    for name in systems:
+        lines += ["", f"## {name}", "", "| Folder | Artifact | OS version | Source | Files | Size |",
+                  "|---|---|---|---|---|---|"]
+        for row in rows:
+            if row["os"] == name:
+                source = cell(row["source"])
+                if row["source_url"] != "unknown":
+                    source = f"[{source}](<{row['source_url']}>)"
+                folder = f"[`{row['folder'].split('/', 1)[1]}`]({quote(row['folder'])})"
+                lines.append(f"| {folder} | {cell(row['artifact'])} | {cell(row['os_version'])} | {source} "
+                             f"| {row['files']} | {size(row['bytes'])} |")
+    return ("\n".join(lines) + "\n").encode("utf-8")
 
 
 def show(kind, text):
@@ -205,14 +250,15 @@ def main(args, root=Path(".")):
     for mistake in mistakes:
         show("PROBLEM", f"{SOURCES}: {mistake}")
     if mistakes:
-        print(f"{len(mistakes)} problems, {CATALOG} was not checked or written")
+        print(f"{len(mistakes)} problems, the catalog was not checked or written")
         return 1
-    path = root / CATALOG
-    if args == ["build"]:
-        path.write_bytes(catalog_bytes(rows))
-        print(f"{CATALOG} written")
-    elif not path.is_file() or path.read_bytes() != catalog_bytes(rows):
-        show("NOTE", f"{CATALOG} is out of date. A maintainer can run: python Tools/catalog.py build")
+    for name, content in ((CATALOG, catalog_bytes(rows)), (PAGE, page_bytes(rows))):
+        path = root / name
+        if args == ["build"]:
+            path.write_bytes(content)
+            print(f"{name} written")
+        elif not path.is_file() or path.read_bytes().replace(b"\r\n", b"\n") != content:
+            show("NOTE", f"{name} is out of date. A maintainer can run: python Tools/catalog.py build")
     print(f"{len(rows)} folders, {sum(r['files'] for r in rows)} samples, 0 problems")
     return 0
 
