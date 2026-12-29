@@ -36,6 +36,10 @@ Additionally, with more exposure to artifacts, hopefully those who enjoy creatin
 ## DFIRArtifactMuseum Roadmap
 Want to see what the future holds for the DFIRArtifactMuseum repo? Check out the [project boards](https://github.com/AndrewRathbun/DFIRArtifactMuseum/projects) where the to-do lists can be found! 
 
+## Finding Samples
+
+[catalog.csv](catalog.csv) lists every sample folder, with its artifact, operating system version and source. Open it on GitHub and type in the search box above the table, or open it in a spreadsheet. "unknown" means that the detail is not recorded.
+
 ## Contributing to DFIRArtifactMuseum
 Please check out [CONTRIBUTING.md](https://github.com/AndrewRathbun/DFIRArtifactMuseum/blob/main/CONTRIBUTING.md) if you want guidance on how you can contribute to the DFIRArtifactMuseum. 
 
