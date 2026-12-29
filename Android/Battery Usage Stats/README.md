@@ -28,6 +28,7 @@ Android records battery use to show which apps and features use power. The recor
 | 10 | `Android 10 - Hickman` | QQ1A.200105.003 | Text |
 | 11 | `Android 11 - Hickman` | RP1A.200720.009 | Text |
 | 12 | `Android 12 - Hickman` | SP1A.210812.015 | Binary (ABX) |
+| 13 | `Android 13 - Hickman` | TP1A.220624.014 | Binary (ABX) |
 
 The build numbers were read from `BatterystatsDumpsysTask.gz`. Each version folder has its own README with the original file paths.
 
@@ -43,3 +44,4 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 * Josh Hickman, who made the [public Android images](https://thebinaryhick.blog/public_images/) these samples come from
 * Kevin Pagano ([stark4n6](https://github.com/stark4n6)), who added the samples
+* Dielle De Noon ([Gear-I](https://github.com/Gear-I)), Corrobora Technologies LLC, who added the Android 13 samples

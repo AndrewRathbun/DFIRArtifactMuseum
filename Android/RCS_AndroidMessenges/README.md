@@ -20,6 +20,7 @@ This database belongs to the Google Messages app, which used to be called Androi
 | 10 | `Android 10 - Hickman` | 35 | 36 |
 | 11 | `Android 11 - Hickman` | 28 | 28 |
 | 12 | `Android 12 - Hickman` | 53 | 53 |
+| 13 | `Android 13 - Hickman` | 192 | 192 |
 
 Each version folder has its own README with the original file paths.
 
@@ -36,3 +37,4 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 * Josh Hickman, who made the [public Android images](https://thebinaryhick.blog/public_images/) these samples come from
 * Kevin Pagano ([stark4n6](https://github.com/stark4n6)), who added the samples
+* Dielle De Noon ([Gear-I](https://github.com/Gear-I)), Corrobora Technologies LLC, who added the Android 13 samples

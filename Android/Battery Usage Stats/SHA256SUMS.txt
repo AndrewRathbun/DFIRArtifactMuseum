@@ -13,3 +13,8 @@ bc52bb623bc2ae14afb354a05d531387431b5460a5481fad459767d383c89298 *Android 12 - H
 219f4283e24c5ad5a8db2ab8c74b2572e61933d828d4f288cb709155bb0d49f3 *Android 12 - Hickman/batterystats-checkin.bin
 83da2f7ede5f3b430e72e4a86fc2b533daf69d6ca9a909dbeb0a34a1151fc555 *Android 12 - Hickman/batterystats-daily.xml
 1b24bba8a46488c480aa26a61841f920812357b27655a68abd05ff7c86f0c1aa *Android 12 - Hickman/batterystats.bin
+01bf7b829dd20c354dc06f877cd88cda274e95f94c6035de96eed05cde5e1db1 *Android 13 - Hickman/Batterystats.xml
+99874ebaf1b327c2856003e22f527f14d26f838e87f297c76286e7653371199f *Android 13 - Hickman/BatterystatsDumpsysTask.gz
+15745dc0508f49efa586df0c1318ae1ce276769cb4ff8a8ba9731a3fb5e60c3f *Android 13 - Hickman/batterystats-checkin.bin
+60a5ca70ea696d44beebcccc0b9808725033f5cd963de7d4ae455d9c09fcdbe9 *Android 13 - Hickman/batterystats-daily.xml
+1e49686d9b22d909c0a09f8f166958f8b0f9bb56615d763a7022ed1a6bd372c3 *Android 13 - Hickman/batterystats.bin

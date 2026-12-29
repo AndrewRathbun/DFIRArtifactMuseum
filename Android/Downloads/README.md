@@ -23,6 +23,8 @@ This database stores files requested through Android's download manager, which m
 
 The `-journal` files in the Android 11 and 12 folders are empty. Each version folder has its own README with the original file paths.
 
+The Android 13 `downloads.db` was left out for privacy.
+
 SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
 ## Documentation
