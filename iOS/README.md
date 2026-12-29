@@ -6,15 +6,23 @@ The goal of this repo is to archive artifacts from all versions of various OS's 
 * Josh Hickman
     * Many iOS and Android artifacts come from his public images, which can be found [here](https://thebinaryhick.blog/public_images/)
 
-## Known Issues
+## Josh Hickman iOS 14.3 image
 
-**The folders named "iOS 14.1" are probably from iOS 14.3.** This affects Address Book, Application Permissions, Health, iTunes Media Library, Photos and SMS_MMS.
+All of the samples in the `iOS 14.3 - Hickman` folders come from this image. In December 2026, all 24 sample files were compared with the files in the image, and their SHA-256 hashes match.
 
-* **Health and Photos** have data that was recorded on iOS 14.3, so they cannot come from a phone that was still on iOS 14.1.
-* **The other four** do not record the iOS version. Their newest data is from February 2021, when the photos show that the phone was already on iOS 14.3. This assumes that all of the samples are from the same phone.
-* **[Josh Hickman's post about the image](https://thebinaryhick.blog/2021/02/20/ios-14-macos-big-sur-lots-of-images)** is dated February 20, 2021, the same day as the newest data in the samples. It describes images of one iPhone SE, but calls the main image only "iOS 14", so the exact version is not confirmed.
+| Detail | Value |
+|---|---|
+| Model | iPhone SE, 1st generation (`iPhone8,4`) |
+| iOS version | 14.3 (18C66) |
+| Time zone | `America/New_York` |
+| Collected | February 20, 2021 (UTC), with Magnet ACQUIRE |
+| Image file | `iOS 14-3 - Apple iPhone SE.tar` (21,048,975,360 bytes) |
+| SHA-1 in the imaging log | `a019dd7d0308dc37e5a3cbddbba4e0435caa4e83` |
+| Download and documentation | [Josh Hickman's post about the image](https://thebinaryhick.blog/2021/02/20/ios-14-macos-big-sur-lots-of-images) |
 
-The folders have not been renamed, because that would break existing links.
+Only the parts of the image that were needed were downloaded, so the SHA-1 of the whole image was not checked.
+
+**These folders used to have a different name.** Until December 2026, the folders in Address Book, Application Permissions, Health, iTunes Media Library, Photos and SMS_MMS were named `iOS 14.1 - Hickman`. The samples did not change, but older links to those folders no longer work.
 
 ## Magnet Forensics 2022 CTF iOS image
 

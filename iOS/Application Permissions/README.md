@@ -19,10 +19,8 @@ iOS uses this database to remember which apps may use private data and features,
 | iOS version | Folder | Rows without `-wal` | Rows with `-wal` |
 |---|---|---|---|
 | 13.4.1 | `iOS 13.4.1 - Hickman` | 4 | 138 |
-| Probably 14.3 | `iOS 14.1 - Hickman` | 109 | 154 |
+| 14.3 | `iOS 14.3 - Hickman` | 109 | 154 |
 | 15.0.2 | `iOS 15.0.2 - Magnet 2022 CTF` | 8 | 76 |
-
-The folder named iOS 14.1 is probably from iOS 14.3. See the [iOS README](../README.md) for details.
 
 SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 

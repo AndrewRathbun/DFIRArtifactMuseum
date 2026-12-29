@@ -24,10 +24,10 @@ These databases store Apple Health data, such as steps, heart rate, sleep and wo
 | iOS version | Folder | Entries in `samples` | Workouts |
 |---|---|---|---|
 | 13.4.1 | `iOS 13.4.1 - Hickman` | 48,950 | 6 |
-| Probably 14.3 | `iOS 14.1 - Hickman` | 146,482 | 12 |
+| 14.3 | `iOS 14.3 - Hickman` | 146,482 | 12 |
 | 15.0.2 | `iOS 15.0.2 - Magnet 2022 CTF` | 688 | 0 |
 
-The numbers include the `-wal` files. The folder named iOS 14.1 is probably from iOS 14.3. See the [iOS README](../README.md) for details.
+The numbers include the `-wal` files.
 
 SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
