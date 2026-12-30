@@ -14,6 +14,10 @@ but the page is still written.
 
 wanted.json is a copy of Tools/wanted.json, the samples that people are asked for.
 
+The dates when samples were added come from the history in Git. They are left out, and the page has
+no list of new samples, if this is not a clone with the full history. The files themselves are not needed:
+  git clone --filter=blob:none https://github.com/AndrewRathbun/DFIRArtifactMuseum.git
+
 Exits with 1, and writes nothing, if a sample has no hash, a listed file does not exist or
 Tools/wanted.json has a mistake.
 Only the Python standard library is used.
@@ -22,6 +26,8 @@ import json
 import subprocess
 import sys
 import zipfile
+from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
 import catalog
@@ -113,6 +119,60 @@ def collect_inside(root, rows):
     return inside, missed
 
 
+def git(root, *args):
+    """What Git prints, or None if it fails or is not installed."""
+    try:
+        done = subprocess.run(["git", "-C", str(root), *args], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    except OSError:
+        return None
+    return done.stdout.decode("utf-8", "surrogateescape") if done.returncode == 0 else None
+
+
+def dates_added(root):
+    """Return {path: the date, in UTC, when it was added to this branch}, or {} without the full history.
+
+    A file that was moved keeps its date, and so does a file that was changed.
+    """
+    # The second line is the folder inside the repository, which is empty at the top
+    if git(root, "rev-parse", "--is-shallow-repository", "--show-prefix") != "false\n\n":
+        return {}
+    # Only the main line is read, so that the date is when a pull request was merged, not when it was written
+    log = git(root, "log", "--first-parent", "-m", "--reverse", "--no-renames", "--no-abbrev", "--raw", "-z",
+              "--format=commit %ct")
+    dates, day, added, removed = {}, None, [], {}
+
+    def finish():
+        for path, blob in added:
+            moved = removed.get(blob)
+            dates[path] = moved.pop(0) if moved else day
+
+    parts = iter((log or "").split("\0"))
+    for part in parts:
+        part = part.strip("\n")
+        if part.startswith("commit "):
+            finish()
+            day = datetime.fromtimestamp(int(part[7:]), timezone.utc).date().isoformat()
+            added, removed = [], {}
+        elif part.startswith(":"):
+            _, _, old, new, change = part.split()
+            path = next(parts)
+            if change == "A":
+                added.append((path, new))
+            elif change == "D" and path in dates:
+                removed.setdefault(old, []).append(dates.pop(path))
+    finish()
+    return dates
+
+
+def add_dates(root, rows):
+    """Give each row its dates, newest first: [[date, number of files added], ...]. Returns how many files have one."""
+    dates = dates_added(root)
+    for row in rows:
+        found = (dates.get(f"{row['folder']}/{name}") for name, *_ in row["contents"])
+        row["added"] = [list(x) for x in sorted(Counter(d for d in found if d).items(), reverse=True)]
+    return sum(n for row in rows for _, n in row["added"])
+
+
 def read_wanted(root):
     """Return the samples that people are asked for, and a list of mistakes. The file is optional."""
     path = root / WANTED
@@ -149,6 +209,7 @@ def main(args, root=Path(".")):
     if problems or not rows:
         print(f"{len(problems)} problems, the page was not written")
         return 1
+    dated = add_dates(root, rows)
     inside, missed = collect_inside(root, rows)
     for path in missed:
         catalog.show("NOT LISTED", path)
@@ -164,7 +225,8 @@ def main(args, root=Path(".")):
             (out / name).write_bytes(text.encode("utf-8"))
     (out / "index.html").write_bytes(page.encode("utf-8"))
     print(f"{len(rows)} folders, {sum(r['files'] for r in rows)} samples written to {out}, "
-          f"{len(inside)} archives listed, {len(missed)} not listed")
+          f"{len(inside)} archives listed, {len(missed)} not listed, "
+          f"{dated} samples with a date")
     return 0
 
 

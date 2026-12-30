@@ -35,6 +35,7 @@ The DFIR Artifact Museum is a community-driven archive of DFIR-related artifacts
 * Check if a file of yours is in the museum. The file stays on your computer
 * Filter by operating system, artifact, version and source
 * Select Coverage to see which artifacts the museum has for each version, and where the gaps are
+* Select New to see which samples were added last
 * Select Wanted to see which samples the museum is looking for, and offer one
 * See the size and SHA-256 of each file, and download it
 

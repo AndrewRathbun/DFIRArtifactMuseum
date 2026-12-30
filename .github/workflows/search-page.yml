@@ -37,6 +37,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.pages.outputs.publish == 'true'
         with:
+          fetch-depth: 0 # the dates when samples were added come from the history
+          filter: blob:none # without the old versions of the files
           persist-credentials: false
       - name: Build
         if: steps.pages.outputs.publish == 'true'
