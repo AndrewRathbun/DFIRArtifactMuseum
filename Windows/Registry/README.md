@@ -23,7 +23,7 @@ This subfolder contains multiple samples of Windows Registry hives. The Registry
 
 | Windows version | Folder | Hives | Log files |
 |---|---|---|---|
-| Windows 7 | `Win7/EricZimmerman` | Test hives, see below | Empty |
+| Windows 7 and 8.1 | `Win7/EricZimmerman` | Test hives, see below | Empty |
 | Windows 10 | `Win10/APTSimulatorVM` | System hives and one user | Yes |
 | Windows 10 | `Win10/BelkasoftCTF_InsiderThreat` | System hives | **None** |
 | Windows 10 | `Win10/RathbunVM` | System hives and one user | Yes |
@@ -38,6 +38,7 @@ The hives are in `.7z` files.
 * Every archive has some "dirty" hives, which means that they were not fully saved when they were collected. They are useful for testing whether a tool applies the log files.
 * In `Win10/BelkasoftCTF_InsiderThreat`, `DEFAULT`, `SECURITY`, `SOFTWARE` and `SYSTEM` are dirty, but there are no log files to apply.
 * `Win7/EricZimmerman` is a set of test files, and some have names that describe an error, such as `SAMBadHBinHeader`. `NotAHive` is not a Registry hive. Expect some tools to report errors.
+* The hives in `Win7/EricZimmerman` are not all from one computer. `SOFTWARE` is from Windows 7 SP1, but `SYSTEM` is from **Windows 8.1**. Its AppCompatCache value is the same as `Win81.bin` in [Windows/AppCompatCache](../AppCompatCache/README.md), and it has services that Windows 7 does not have. Do not use it to test how a tool reads Windows 7.
 * The log files directly in `Win10` have no hives next to them. They have the same names as the ones missing from the `Win10/RathbunVM` archive, so they may belong to it.
 
 SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
@@ -53,6 +54,6 @@ SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 ## Acknowledgments
 
 * Andrew Rathbun, for the RathbunVM and APTSimulatorVM samples
-* Eric Zimmerman, for the Windows 7 test hives
+* Eric Zimmerman, for the Windows 7 and 8.1 test hives
 * [Belkasoft](https://belkasoft.com/ctf_march/), for the BelkasoftCTF_InsiderThreat samples
 * [DFIR Madness](https://dfirmadness.com/the-stolen-szechuan-sauce/), for the StolenSzechuan samples
