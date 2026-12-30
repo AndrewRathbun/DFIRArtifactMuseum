@@ -34,6 +34,7 @@ The DFIR Artifact Museum is a community-driven archive of DFIR-related artifacts
 * Search by artifact, file name or SHA-256, including the names of files inside `.zip`, `.7z` and `.rar` samples
 * Check if a file of yours is in the museum. The file stays on your computer
 * Filter by operating system, artifact, version and source
+* Select Coverage to see which artifacts the museum has for each version, and where the gaps are
 * See the size and SHA-256 of each file, and download it
 
 The page is updated after every change to the museum. "Unknown" means that the detail is not recorded.

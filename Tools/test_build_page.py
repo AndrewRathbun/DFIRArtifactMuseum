@@ -128,6 +128,13 @@ class BuildPageTest(unittest.TestCase):
         used = set(re.findall(r'data-t="(\w+)"', page)) | set(re.findall(r"\bt\('(\w+)'", page))
         self.assertEqual(used - set(words["en"]), set())
 
+    def test_link_preview_is_complete(self):
+        page = build_page.PAGE.read_text(encoding="utf-8")
+        tags = dict(re.findall(r'<meta property="og:([\w:]+)" content="([^"]+)">', page))
+        self.assertLessEqual({"title", "description", "type", "url", "image", "image:alt"}, set(tags))
+        # Sites that show a preview need full addresses
+        self.assertTrue(tags["url"].startswith("https://") and tags["image"].startswith("https://"))
+
     def test_wrong_usage(self):
         self.assertEqual(self.build("--other")[0], 2)
 

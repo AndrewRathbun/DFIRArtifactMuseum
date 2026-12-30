@@ -5,6 +5,15 @@
 <title>DFIR Artifact Museum</title>
 <meta name="viewport" content="width=device-width">
 <meta name="description" content="Search the forensic artifact samples in the DFIR Artifact Museum.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DFIR Artifact Museum">
+<meta property="og:description" content="Sample files for testing forensic tools and learning how artifacts work. Search them, see what is covered, or check a file of yours.">
+<meta property="og:url" content="https://andrewrathbun.github.io/DFIRArtifactMuseum/">
+<meta property="og:image" content="https://raw.githubusercontent.com/AndrewRathbun/DFIRArtifactMuseum/main/DFIRArtifactMuseumLogo.jpg">
+<meta property="og:image:width" content="1314">
+<meta property="og:image:height" content="999">
+<meta property="og:image:alt" content="The museum's logo: a building with columns">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -155 1280 1280'%3E%3Crect y='-155' width='1280' height='1280' rx='200' fill='%23fff2f4'/%3E%3Cpath fill='%23454b4c' d='M640 18 1240 273v56h-62v566h62v58H40v-58h62V329H40v-55zM183 329v566h84V329zM347 329v566h81V329zM851 329v566h84V329zM1016 329v566h81V329zM508 895h263V630a131 132 0 0 0-263 0z'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light dark;--slate:#454b4c;--blush:#fff2f4;--bg:light-dark(#fff,#1b1e1f);--ink:light-dark(#23282a,#eceeee);--soft:light-dark(#5a6365,#a9b1b3);--line:light-dark(#d9dcdd,#3b4143);--field:light-dark(#fff2f4,#272b2c);--rose:light-dark(#a11d48,#ff9db5)}
@@ -35,13 +44,27 @@ header :focus-visible{outline-color:#ffb3c6}
 #systems{display:flex;flex-wrap:wrap;gap:8px;padding-block:20px 14px}
 button{cursor:pointer;background:transparent;border:1px solid var(--line);padding:6px 14px}
 button:hover{border-color:var(--ink)}
-#systems button[aria-pressed=true]{background:light-dark(#454b4c,#fff2f4);color:light-dark(#fff,#23282a);border-color:transparent}
+#systems button[aria-pressed=true],.views button[aria-pressed=true]{background:light-dark(#454b4c,#fff2f4);color:light-dark(#fff,#23282a);border-color:transparent}
 #systems span{opacity:.75;font-size:14px}
 .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 label{font-size:14px;color:var(--soft)}
 select{display:block;width:100%;margin-top:2px;padding:8px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:16px}
 .state{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;min-height:60px;padding-block:12px}
 .state p{margin:0;font-weight:600}
+.views{display:flex;gap:8px;margin-left:auto}
+.tables p{margin:0;max-width:80ch;color:var(--soft);font-size:15px}
+.tables h2{font-size:20px;margin:24px 0 8px}
+.wide{overflow:auto;width:fit-content;max-width:100%;max-height:85vh;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:separate;border-spacing:0;font-size:15px}
+th,td{border:solid var(--line);border-width:0 1px 1px 0;text-align:center;min-width:52px}
+thead th{position:sticky;top:0;z-index:1;background:var(--field);padding:8px 6px;font-size:14px;vertical-align:bottom}
+tbody th,thead td{position:sticky;left:0;background:var(--bg);text-align:start;font-weight:400;padding:4px 14px 4px 12px;width:270px;min-width:200px;overflow-wrap:anywhere}
+thead td{top:0;z-index:2;background:var(--field);vertical-align:bottom;padding-block:8px;color:var(--soft)}
+tr>:last-child{border-right:0}tbody tr:last-child>*{border-bottom:0}
+td{color:var(--soft)}td:has(a){background:var(--field)}
+td a{display:block;padding:8px 6px;font-weight:600;text-decoration:none}
+td a:hover{text-decoration:underline}
+td a:focus-visible{outline-offset:-3px}
 ul{list-style:none;margin:0;padding:0}
 #list{border-top:1px solid var(--line)}
 #list>li{border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px}
@@ -88,7 +111,7 @@ dd .copy{margin:6px 0 0}
 footer{margin-top:40px;padding-block:24px 40px;background:var(--field);font-size:15px}
 footer p{max-width:80ch;margin:0 0 8px}
 [hidden]{display:none!important}
-@media(max-width:760px){.top{grid-template-columns:1fr}header svg{display:none}.words{padding-block:8px 24px}.filters{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}.body{padding-left:0}.go{grid-area:2/1;margin:-8px 0 10px 24px}summary{padding-right:0}}
+@media(max-width:760px){.top{grid-template-columns:1fr}header svg{display:none}.words{padding-block:8px 24px}.filters{grid-template-columns:1fr 1fr}.views{margin-left:0}tbody th,thead td{width:165px;min-width:165px;padding-right:8px}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}.body{padding-left:0}.go{grid-area:2/1;margin:-8px 0 10px 24px}summary{padding-right:0}}
 </style>
 <script>
 // Set the saved choice before the page is drawn, so that it does not flash
@@ -118,11 +141,12 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
 <label><span data-t="artifact">Artifact</span><select id="artifact"></select></label>
 <label><span data-t="version">OS version</span><select id="version"></select></label>
 <label><span data-t="source">Source</span><select id="source"></select></label>
-<label><span data-t="order">Order</span><select id="order"><option value="" data-t="byName">By name</option><option value="files" data-t="mostFiles">Most files first</option><option value="bytes" data-t="largest">Largest first</option></select></label>
+<label id="orderBy"><span data-t="order">Order</span><select id="order"><option value="" data-t="byName">By name</option><option value="files" data-t="mostFiles">Most files first</option><option value="bytes" data-t="largest">Largest first</option></select></label>
 </div>
-<div class="state"><p id="count" role="status">Loading the list of samples…</p><button id="clear" data-t="clear" hidden>Clear search and filters</button></div>
+<div class="state"><p id="count" role="status" tabindex="-1">Loading the list of samples…</p><button id="clear" data-t="clear" hidden>Clear search and filters</button><div id="views" class="views" role="group" aria-label="View"><button type="button" value="" data-t="viewList">List</button><button type="button" value="coverage" data-t="viewCoverage">Coverage</button></div></div>
 <p id="insideError" data-t="insideError" hidden>The files inside archives could not be searched.</p>
 <ul id="list"></ul>
+<div id="coverage" class="tables" hidden></div>
 <div id="empty" class="empty" data-t="empty" hidden>No samples match. Try fewer words, or clear the filters.</div>
 </main>
 <footer>
@@ -192,6 +216,11 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "copyHash": "Copy the SHA-256 of {file}",
  "download": "Download",
  "copyCommand": "Copy the download command",
+ "view": "View",
+ "viewList": "List",
+ "viewCoverage": "Coverage",
+ "coverageNote": "Each number is how many folders the museum has for that version. Select one to see them. A dash means there is no folder, but the artifact may still be inside another sample, such as a registry hive or a memory image.",
+ "coverageCell": "{artifact}, {version}: {folders}",
  "files": {
   "one": "{n} file",
   "other": "{n} files"
@@ -265,6 +294,11 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "copyHash": "Copiar el SHA-256 de {file}",
  "download": "Descargar",
  "copyCommand": "Copiar el comando de descarga",
+ "view": "Vista",
+ "viewList": "Lista",
+ "viewCoverage": "Cobertura",
+ "coverageNote": "Cada número indica cuántas carpetas tiene el museo para esa versión. Selecciona uno para verlas. Un guion significa que no hay ninguna carpeta, pero el artefacto puede estar dentro de otra muestra, como un archivo del registro o una imagen de memoria.",
+ "coverageCell": "{artifact}, {version}: {folders}",
  "files": {
   "one": "{n} archivo",
   "other": "{n} archivos"
@@ -338,6 +372,11 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "copyHash": "Copier le SHA-256 de {file}",
  "download": "Télécharger",
  "copyCommand": "Copier la commande de téléchargement",
+ "view": "Affichage",
+ "viewList": "Liste",
+ "viewCoverage": "Couverture",
+ "coverageNote": "Chaque nombre indique combien de dossiers le musée possède pour cette version. Sélectionnez-en un pour les voir. Un tiret signifie qu'il n'y a aucun dossier, mais l'artefact peut se trouver dans un autre échantillon, comme une ruche du registre ou une image mémoire.",
+ "coverageCell": "{artifact}, {version} : {folders}",
  "files": {
   "one": "{n} fichier",
   "other": "{n} fichiers"
@@ -411,6 +450,11 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "copyHash": "SHA-256 von {file} kopieren",
  "download": "Herunterladen",
  "copyCommand": "Download-Befehl kopieren",
+ "view": "Ansicht",
+ "viewList": "Liste",
+ "viewCoverage": "Abdeckung",
+ "coverageNote": "Jede Zahl gibt an, wie viele Ordner das Museum für diese Version hat. Wählen Sie eine aus, um sie zu sehen. Ein Strich bedeutet, dass es keinen Ordner gibt. Das Artefakt kann trotzdem in einer anderen Probe enthalten sein, zum Beispiel in einem Registry-Hive oder einem Speicherabbild.",
+ "coverageCell": "{artifact}, {version}: {folders}",
  "files": {
   "one": "{n} Datei",
   "other": "{n} Dateien"
@@ -484,6 +528,11 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "copyHash": "Copiar o SHA-256 de {file}",
  "download": "Baixar",
  "copyCommand": "Copiar o comando de download",
+ "view": "Exibição",
+ "viewList": "Lista",
+ "viewCoverage": "Cobertura",
+ "coverageNote": "Cada número indica quantas pastas o museu tem para essa versão. Selecione um para vê-las. Um traço significa que não há nenhuma pasta, mas o artefato ainda pode estar dentro de outra amostra, como um arquivo do registro ou uma imagem de memória.",
+ "coverageCell": "{artifact}, {version}: {folders}",
  "files": {
   "one": "{n} arquivo",
   "other": "{n} arquivos"
@@ -557,6 +606,11 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "copyHash": "{file} の SHA-256 をコピー",
  "download": "ダウンロード",
  "copyCommand": "ダウンロード用コマンドをコピー",
+ "view": "表示",
+ "viewList": "一覧",
+ "viewCoverage": "収録状況",
+ "coverageNote": "数字は、そのバージョンのフォルダーがミュージアムにいくつあるかを示します。選択すると表示されます。「–」はフォルダーがないことを示しますが、レジストリハイブやメモリイメージなど、別のサンプルの中にアーティファクトが含まれている場合があります。",
+ "coverageCell": "{artifact}、{version}: {folders}",
  "files": {
   "one": "{n} 個のファイル",
   "other": "{n} 個のファイル"
@@ -586,7 +640,7 @@ const t=(key,values={})=>WORDS[lang][key].replace(/\{(\w+)\}/g,(m,k)=>values[k])
 const plural=(n,key)=>{const w=WORDS[lang][key];return (w[new Intl.PluralRules(lang).select(n)]||w.other).replace('{n}',n.toLocaleString(lang))};
 // The details of the samples stay in English, apart from these two
 const shown=value=>value==='unknown'?t('unknown'):value==='Not from a computer'?t('notComputer'):value;
-const state={q:'',os:'',artifact:'',version:'',source:'',order:'',open:''};
+const state={q:'',os:'',artifact:'',version:'',source:'',order:'',open:'',view:''};
 let rows=[];
 // The names of the files inside archives: {path of the archive: [names]}. They are loaded after the page is shown
 let inside={};
@@ -595,7 +649,11 @@ let inside={};
 function el(tag,props={},...children){const e=Object.assign(document.createElement(tag),props);e.append(...children);return e}
 function link(text,href){return /^https?:\/\//.test(href)?el('a',{href},text):text}
 function size(n){let i=0;for(;n>=1000&&i<3;i++)n/=1000;const d=i&&n<10?1:0;return `${n.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d})} ${['B','KB','MB','GB'][i]}`}
-function versionGroup(v){return (v.match(/^(Windows Server \d+( R2)?|Windows \S+|Chrome OS \d+|\S+ \d[\d.]*)/)||[v])[0]}
+// Windows 8 and Windows 8.0 are the same version
+function versionGroup(v){return (v.match(/^(Windows Server \d+( R2)?|Windows \S+|Chrome OS \d+|\S+ \d[\d.]*)/)||[v])[0].replace(/^Windows 8\.0$/,'Windows 8')}
+// Oldest first, with Windows Server after Windows and the unknown versions last
+const age=v=>v.replace('Windows XP','Windows 5').replace('Windows Vista','Windows 6').replace(/^unknown$/,'\uffff');
+const byAge=(a,b)=>natural(age(a),age(b));
 
 function prepare(row){
   row.version=versionGroup(row.os_version);
@@ -647,7 +705,7 @@ const passes=(row,skip)=>['os',...FILTERS].every(k=>k===skip||!state[k]||row[k==
 function options(id,rows,key,all){
   const counts=new Map;for(const r of rows)counts.set(r[key],(counts.get(r[key])||0)+1);
   if(state[id]&&!counts.has(state[id]))counts.set(state[id],0);
-  $(id).replaceChildren(el('option',{value:''},all),...[...counts].sort((a,b)=>natural(a[0],b[0])).map(([v,n])=>el('option',{value:v},`${shown(v)} (${n})`)));
+  $(id).replaceChildren(el('option',{value:''},all),...[...counts].sort((a,b)=>byAge(a[0],b[0])).map(([v,n])=>el('option',{value:v},`${shown(v)} (${n})`)));
   $(id).value=state[id];
 }
 function body(row,found){
@@ -691,6 +749,25 @@ function item({row,found}){
   const go=link(t('openFolder'),REPO+'tree/main/'+url(row.folder));go.className='go';go.ariaLabel=t('openFolderOn',{folder:row.folder});
   return el('li',{},details,go);
 }
+// One table for each operating system: artifacts down the side, versions along the top
+function coverage(list){
+  const systems=[...new Set(list.map(r=>r.os))].sort(natural);
+  return systems.flatMap(os=>{
+    const mine=list.filter(r=>r.os===os),names=[...new Set(mine.map(r=>r.name))].sort(natural);
+    // Every version gets a column, even if nothing in it matches the search, so that the gaps can be seen
+    const versions=state.version?[state.version]:[...new Set(rows.filter(r=>r.os===os).map(r=>r.version))].sort(byAge);
+    const head=v=>el('th',{scope:'col',title:shown(v)},v.startsWith(os+' ')?v.slice(os.length+1):shown(v));
+    const cell=(name,version)=>{
+      const n=mine.filter(r=>r.name===name&&r.version===version).length;
+      if(!n)return el('td',{},'–');
+      const to=new URLSearchParams(Object.entries({...state,os,artifact:name,version,open:'',view:''}).filter(e=>e[1]));
+      return el('td',{},el('a',{href:'#'+to,ariaLabel:t('coverageCell',{artifact:name,version:shown(version),folders:plural(n,'folders')})},n.toLocaleString(lang)));
+    };
+    return [el('h2',{},os),el('div',{className:'wide'},el('table',{ariaLabel:os},
+      el('thead',{},el('tr',{},el('td',{},t('artifact')),...versions.map(head))),
+      el('tbody',{},...names.map(name=>el('tr',{},el('th',{scope:'row'},name),...versions.map(v=>cell(name,v)))))))];
+  });
+}
 function save(){
   const p=new URLSearchParams(Object.entries(state).filter(e=>e[1]));
   history.replaceState(null,'','#'+p);
@@ -699,6 +776,8 @@ function load(){
   const p=new URLSearchParams(location.hash.slice(1));
   for(const k in state)state[k]=p.get(k)||'';
   if(!['files','bytes'].includes(state.order))state.order='';
+  if(state.view!=='coverage')state.view='';
+  state.version=versionGroup(state.version);
   $('q').value=state.q;$('order').value=state.order;
 }
 function draw(){
@@ -719,14 +798,18 @@ function draw(){
   $('count').textContent=`${plural(list.length,'folders')}, ${plural(list.reduce((n,h)=>n+(amount(h.found)||h.row.files),0),words.length?'matches':'files')}`;
   $('clear').hidden=!(state.q||state.os||FILTERS.some(k=>state[k]));
   $('empty').hidden=!!list.length;
-  $('list').replaceChildren(...list.map(item));
+  const table=state.view==='coverage';
+  for(const b of $('views').children)b.setAttribute('aria-pressed',b.value===state.view);
+  $('orderBy').hidden=$('list').hidden=table;$('coverage').hidden=!table||!list.length;
+  $('list').replaceChildren(...table?[]:list.map(item));
+  $('coverage').replaceChildren(...table?[el('p',{},t('coverageNote')),...coverage(list.map(h=>h.row))]:[]);
   save();
 }
 function total(){$('total').textContent=t('total',{files:plural(rows.reduce((n,r)=>n+r.files,0),'files'),folders:plural(rows.length,'folders')})}
 function speak(){
   document.documentElement.lang=lang;
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);
-  $('q').placeholder=t('placeholder');$('q').ariaLabel=t('searchLabel');$('systems').ariaLabel=t('system');
+  $('q').placeholder=t('placeholder');$('q').ariaLabel=t('searchLabel');$('systems').ariaLabel=t('system');$('views').ariaLabel=t('view');
   $('languages').replaceChildren(...Object.keys(WORDS).map(l=>{
     const b=el('button',{type:'button',lang:l,onclick(){lang=l;try{localStorage.setItem('museum-language',l)}catch{}$('languages').hidePopover();speak()}},WORDS[l].name);
     b.setAttribute('aria-current',l===lang);return b}));
@@ -767,8 +850,13 @@ function start(data){
   let wait;
   $('q').oninput=()=>{clearTimeout(wait);wait=setTimeout(()=>{state.q=$('q').value.trim();state.open='';draw()},120)};
   for(const k of [...FILTERS,'order'])$(k).onchange=()=>{state[k]=$(k).value;draw()};
-  $('clear').onclick=()=>{for(const k in state)if(k!=='order')state[k]='';$('q').value='';draw();$('q').focus()};
-  addEventListener('hashchange',()=>{load();draw()});
+  $('clear').onclick=()=>{for(const k in state)if(k!=='order'&&k!=='view')state[k]='';$('q').value='';draw();$('q').focus()};
+  for(const b of $('views').children)b.onclick=()=>{state.view=b.value;draw()};
+  addEventListener('hashchange',()=>{
+    const before=state.view;load();draw();
+    // A number in the table was selected, or the visitor went back to the table
+    if(state.view!==before){$('count').focus({preventScroll:true});$('systems').scrollIntoView()}
+  });
   draw();
   const opened=()=>$('list').querySelector('[open]'),scroll=()=>opened()?.scrollIntoView({block:'center'});
   scroll();
