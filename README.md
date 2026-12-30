@@ -35,6 +35,7 @@ The DFIR Artifact Museum is a community-driven archive of DFIR-related artifacts
 * Check if a file of yours is in the museum. The file stays on your computer
 * Filter by operating system, artifact, version and source
 * Select Coverage to see which artifacts the museum has for each version, and where the gaps are
+* Select Wanted to see which samples the museum is looking for, and offer one
 * See the size and SHA-256 of each file, and download it
 
 The page is updated after every change to the museum. "Unknown" means that the detail is not recorded.
@@ -70,6 +71,8 @@ Want to see what the future holds for the DFIRArtifactMuseum repo? Check out the
 
 ## Contributing to DFIRArtifactMuseum
 Please check out [CONTRIBUTING.md](https://github.com/AndrewRathbun/DFIRArtifactMuseum/blob/main/CONTRIBUTING.md) if you want guidance on how you can contribute to the DFIRArtifactMuseum. 
+
+If you have a sample but do not use Git, [fill in this form](https://github.com/AndrewRathbun/DFIRArtifactMuseum/issues/new?template=sample.yml) instead.
 
 ## Other Projects of Interest
 

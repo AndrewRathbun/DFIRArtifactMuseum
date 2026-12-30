@@ -100,6 +100,48 @@ class BuildPageTest(unittest.TestCase):
         self.assertEqual((code, self.inside()), (0, {}))
         self.assertRegex(out, "NOT LISTED +Windows/Prefetch/Win10/a.7z")
 
+    def test_wanted_samples(self):
+        self.assertEqual(self.build()[0], 0)
+        self.assertEqual(json.loads((self.out / "wanted.json").read_text(encoding="utf-8")), [])
+        wanted = [{"artifact": "</script>", "versions": ["Windows 11"], "details": "x", "issue": 1}]
+        self.add(build_page.WANTED, json.dumps(wanted))
+        self.assertEqual(self.build()[0], 0)
+        self.assertEqual(json.loads((self.out / "wanted.json").read_text(encoding="utf-8")), wanted)
+        self.build("--one-file")
+        page = (self.out / "index.html").read_text(encoding="utf-8")
+        asked = re.search(r'<script type="application/json" id="asked">(.*?)</script>', page, re.S)[1]
+        self.assertEqual(json.loads(asked), wanted)
+
+    def test_mistakes_in_the_wanted_list_write_nothing(self):
+        good = {"artifact": "a", "versions": ["b"], "details": "c", "issue": 1}
+        for change in ({"versions": "b"}, {"versions": []}, {"versions": [1]}, {"artifact": " "}, {"details": None},
+                       {"issue": "1"}, {"issue": True}, {"issue": 0}, {"other": "x"}):
+            with self.subTest(change):
+                self.add(build_page.WANTED, json.dumps([good, {**good, **change}]))
+                code, out = self.build()
+                self.assertEqual(code, 1)
+                self.assertIn("entry 2 needs", out)
+        for text in ("{", "{}", '["a"]'):
+            with self.subTest(text):
+                self.add(build_page.WANTED, text)
+                self.assertEqual(self.build()[0], 1)
+        self.assertFalse(self.out.exists())
+
+    def test_the_real_wanted_list_has_no_mistakes(self):
+        wanted, problems = build_page.read_wanted(Path(__file__).parents[1])
+        self.assertEqual(problems, [])
+        self.assertTrue(all(len(json.dumps(entry)) < 1000 for entry in wanted))
+
+    def test_the_page_fills_in_fields_that_the_form_has(self):
+        form = Path(__file__).parents[1] / ".github" / "ISSUE_TEMPLATE" / "sample.yml"
+        ids = set(re.findall(r"^    id: (\w+)$", form.read_text(encoding="utf-8"), re.M))
+        page = build_page.PAGE.read_text(encoding="utf-8")
+        self.assertIn("template:'sample.yml'", page)
+        call = re.search(r"offer\(t\('offer'\),\{(.*?)\},t\(", page)[1]
+        used = set(re.findall(r"\b(title|artifact|version|notes)\b(?=[:,])", call))
+        self.assertEqual(used, {"title", "artifact", "version", "notes"})
+        self.assertLessEqual(used - {"title"}, ids)
+
     def test_missing_hash_or_file_writes_nothing(self):
         self.add("Windows/Prefetch/Win10/new.pf", "2")
         code, out = self.build()
