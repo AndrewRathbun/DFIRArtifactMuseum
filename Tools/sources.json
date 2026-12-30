@@ -161,6 +161,11 @@
       "collected_with": "Read from the image with The Sleuth Kit and libewf",
       "permission": "CC0 unless otherwise noted, see https://digitalcorpora.org/about-digitalcorpora/terms-of-use/"
     },
+    "NIST CFReDS Windows registry dataset": {
+      "source": "NIST CFReDS, 2017 Windows registry dataset",
+      "source_url": "https://cfreds-archive.nist.gov/winreg/cfreds-2017-winreg/cfreds-2017-winreg.html",
+      "permission": "NIST data, generally not subject to copyright in the United States"
+    },
     "RathbunVM": {
       "source": "Andrew Rathbun, clean or little-used test computer",
       "source_url": "https://github.com/AndrewRathbun/DFIRArtifactMuseum/tree/main/Windows#rathbunvm",
@@ -293,8 +298,19 @@
     "Windows/AppCompatCache/Win10/BelkasoftCTF_InsiderThreat": {
       "os_version": "Windows 10 Enterprise LTSC 2019, version 1809 (10.0.17763.1757)"
     },
+    "Windows/AppCompatCache/Win10/CFReDS2017_1511": {
+      "same_as": "NIST CFReDS Windows registry dataset",
+      "os_version": "Windows 10 Enterprise Evaluation version 1511 (10.0.10586.164)"
+    },
+    "Windows/AppCompatCache/Win10/CFReDS2017_1607": {
+      "same_as": "NIST CFReDS Windows registry dataset",
+      "os_version": "Windows 10 Enterprise Evaluation version 1607 (10.0.14393.0)"
+    },
     "Windows/AppCompatCache/Win10/RathbunVM": {
       "os_version": "Windows 10 Pro version 21H1 (10.0.19043.1466)"
+    },
+    "Windows/AppCompatCache/Win10/StolenSzechuan": {
+      "os_version": "Windows 10 Enterprise Evaluation version 2004 (10.0.19041.264)"
     },
     "Windows/AppCompatCache/Win11/RathbunVM": {
       "os_version": "Windows 11 Pro version 21H2 (10.0.22000.434)"
