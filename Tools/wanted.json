@@ -1,0 +1,38 @@
+[
+  {
+    "artifact": "AppCompatCache (ShimCache)",
+    "versions": ["Windows 10 version 1903 or 1909", "Windows 10 22H2", "Windows 11 22H2"],
+    "details": "The SYSTEM registry hive with its .LOG1 and .LOG2 files, and the SOFTWARE hive to confirm the build.",
+    "issue": 6
+  },
+  {
+    "artifact": "Your Phone (Phone Link) databases",
+    "versions": ["Windows 10"],
+    "details": "The databases of the Your Phone app, connected to a test phone with made-up data.",
+    "issue": 24
+  },
+  {
+    "artifact": "auth.log",
+    "versions": ["Ubuntu 24.04"],
+    "details": "SSH logins, sudo and account changes on a test computer, with a list of what was done and when.",
+    "issue": 57
+  },
+  {
+    "artifact": "Before and after hiding activity",
+    "versions": ["Windows 11"],
+    "details": "Samples from before and after someone clears event logs, deletes prefetch files or changes file timestamps, with the time of each action.",
+    "issue": 56
+  },
+  {
+    "artifact": "APTSimulator on Windows Server",
+    "versions": ["Any Windows Server except 2022"],
+    "details": "Artifacts from a test server after running APTSimulator.",
+    "issue": 22
+  },
+  {
+    "artifact": "Symantec antivirus logs",
+    "versions": ["Windows"],
+    "details": "Logs from a test computer with Symantec after running APTSimulator. The museum already has other antivirus products.",
+    "issue": 5
+  }
+]

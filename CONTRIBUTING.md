@@ -2,6 +2,8 @@
 
 Thank you for helping! You can contribute samples, improve a README, report a mistake or suggest an artifact. For small fixes, go straight to a pull request. For large additions, please open an issue first.
 
+If you do not use Git, you can [offer a sample with a form](https://github.com/AndrewRathbun/DFIRArtifactMuseum/issues/new?template=sample.yml). To see what the museum is looking for, select Wanted on the [live page](https://andrewrathbun.github.io/DFIRArtifactMuseum/).
+
 ## Before You Share a Sample
 
 Anything published here can be copied right away, and it stays in the repository's history even if it is deleted later. Please check these two things first.
@@ -111,6 +113,10 @@ The repository also has two copies of the catalog, [catalog.csv](catalog.csv) an
 `python Tools/catalog.py build`
 
 If your pull request moves, renames or removes a folder, please run this yourself. Otherwise the links in catalog.md will be broken and the checks will fail.
+
+## The Wanted List
+
+The samples under Wanted on the live page come from [Tools/wanted.json](Tools/wanted.json). Each one belongs to an open issue. If your pull request adds a wanted sample, remove its entry or the versions you added. Maintainers can add new entries.
 
 ## Opening a Pull Request
 

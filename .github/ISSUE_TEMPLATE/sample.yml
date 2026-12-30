@@ -1,0 +1,74 @@
+name: Offer a sample
+description: Offer a file or a set of files to the museum. You do not need to know Git.
+title: "Sample: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping! If you already use Git, you can [open a pull request](https://github.com/AndrewRathbun/DFIRArtifactMuseum/blob/main/CONTRIBUTING.md) instead.
+
+        **This form and any files you attach are public right away.** Never share data from a real case, a client, an employer or another person.
+  - type: input
+    id: artifact
+    attributes:
+      label: Artifact
+      description: What is it?
+      placeholder: Prefetch
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Operating system, version and build
+      description: If you do not know the build, give as much as you can.
+      placeholder: Windows 11 Pro 22H2, build 22621.382
+    validations:
+      required: true
+  - type: dropdown
+    id: origin
+    attributes:
+      label: Where does it come from?
+      options:
+        - A test computer, phone or account of mine, with made-up data
+        - A public disk image, CTF or dataset
+        - Someone else, who gave permission to share it
+    validations:
+      required: true
+  - type: textarea
+    id: permission
+    attributes:
+      label: Source and permission
+      description: If you did not make it yourself, who did? Link to it, and to its license or terms.
+  - type: textarea
+    id: files
+    attributes:
+      label: Files
+      description: Link to the files, or attach a .zip here after checking it for private data. If it is too large to attach, tell us its size.
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: Where was it on the device?
+      placeholder: C:\Windows\Prefetch
+  - type: textarea
+    id: collected
+    attributes:
+      label: How and when was it collected?
+      description: The name and version of the tool, and the date and time with the time zone. Write "unknown" instead of guessing.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: What was done to create it, such as "opened Notepad twice", its SHA-256, or anything unusual about it. Say so if it was edited by hand or made by an AI.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send this
+      options:
+        - label: I looked for names, email addresses, phone numbers, messages, locations, passwords and keys, and there is no real person's data in it
+          required: true
+        - label: I made it, or I have permission to share it
+          required: true
+        - label: I included related files, such as `-wal` files for SQLite databases and `.LOG1` and `.LOG2` files for registry hives, or there are none
+          required: true

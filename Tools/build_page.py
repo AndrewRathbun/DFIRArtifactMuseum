@@ -12,7 +12,10 @@ inside.json has the names of the files inside .zip, .7z and .rar samples. .7z an
 are only listed if 7-Zip is installed. An archive that cannot be listed is shown as NOT LISTED,
 but the page is still written.
 
-Exits with 1, and writes nothing, if a sample has no hash or a listed file does not exist.
+wanted.json is a copy of Tools/wanted.json, the samples that people are asked for.
+
+Exits with 1, and writes nothing, if a sample has no hash, a listed file does not exist or
+Tools/wanted.json has a mistake.
 Only the Python standard library is used.
 """
 import json
@@ -26,7 +29,8 @@ import check_samples
 from sha256_lists import LIST, artifact_files, artifact_folders, read_list
 
 PAGE = Path(__file__).parent / "page" / "index.html"
-PLACES = {name: f'<script type="application/json" id="{name}"></script>' for name in ("data", "packed")}
+PLACES = {name: f'<script type="application/json" id="{name}"></script>' for name in ("data", "packed", "asked")}
+WANTED = "Tools/wanted.json"
 
 
 def readme(root, folder):
@@ -109,11 +113,37 @@ def collect_inside(root, rows):
     return inside, missed
 
 
+def read_wanted(root):
+    """Return the samples that people are asked for, and a list of mistakes. The file is optional."""
+    path = root / WANTED
+    if not path.is_file():
+        return [], []
+    try:
+        wanted = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as error:
+        return [], [f"{WANTED}: {error}"]
+    if not isinstance(wanted, list):
+        return [], [f"{WANTED}: must be a list"]
+    problems = []
+    for number, entry in enumerate(wanted, 1):
+        good = isinstance(entry, dict) and set(entry) == {"artifact", "versions", "details", "issue"}
+        if good:
+            versions = entry["versions"]
+            texts = [entry["artifact"], entry["details"], *(versions if isinstance(versions, list) else [None])]
+            good = (len(texts) > 2 and all(isinstance(x, str) and x.strip() for x in texts)
+                    and type(entry["issue"]) is int and entry["issue"] > 0)
+        if not good:
+            problems.append(f"{WANTED}: entry {number} needs artifact, versions (a list), details and issue (a number)")
+    return wanted, problems
+
+
 def main(args, root=Path(".")):
     if len(args) not in (1, 2) or args[0].startswith("-") or args[1:] not in ([], ["--one-file"]):
         print(__doc__)
         return 2
     rows, problems = collect(root)
+    wanted, mistakes = read_wanted(root)
+    problems += mistakes
     for problem in problems:
         catalog.show("PROBLEM", problem)
     if problems or not rows:
@@ -122,16 +152,16 @@ def main(args, root=Path(".")):
     inside, missed = collect_inside(root, rows)
     for path in missed:
         catalog.show("NOT LISTED", path)
-    data, packed = (json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in (rows, inside))
+    texts = [json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in (rows, inside, wanted)]
     page = PAGE.read_text(encoding="utf-8")
     out = Path(args[0])
     out.mkdir(parents=True, exist_ok=True)
     if len(args) == 2:
-        for place, text in zip(PLACES.values(), (data, packed)):
+        for place, text in zip(PLACES.values(), texts):
             page = page.replace(place, place.replace("></", ">" + text.replace("<", "\\u003c") + "</"))
     else:
-        (out / "samples.json").write_bytes(data.encode("utf-8"))
-        (out / "inside.json").write_bytes(packed.encode("utf-8"))
+        for name, text in zip(("samples.json", "inside.json", "wanted.json"), texts):
+            (out / name).write_bytes(text.encode("utf-8"))
     (out / "index.html").write_bytes(page.encode("utf-8"))
     print(f"{len(rows)} folders, {sum(r['files'] for r in rows)} samples written to {out}, "
           f"{len(inside)} archives listed, {len(missed)} not listed")
