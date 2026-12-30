@@ -7,6 +7,9 @@ Usage, from the root of the repository:
 A README is needed in each operating system folder, such as Windows, and in each
 artifact folder, such as Windows/LNK.
 
+Web links to files on the main branch of the museum are compared with the files here, so
+that links to samples that are being added are not reported as broken.
+
 Exits with 1 if there is a problem. A website that refuses automated checks, is
 busy or does not answer is listed as NOT CHECKED, which is not a problem.
 Only the Python standard library is used.
@@ -28,6 +31,9 @@ HTML_LINK = re.compile(r"<(?:a|img)\b[^>]*?\b(?:href|src)\s*=\s*[\"']([^\"']+)[\
 BARE_LINK = re.compile(r"(?<![(\"'=\w])<?(https?://[^\s<>)\]\"'`|]+)")
 # GitHub answers 404 for these pages unless you are signed in
 SIGN_IN = re.compile(r"https://github\.com/[^/]+/[^/]+/(?:stargazers|watchers)/?$", re.I)
+# Files on the main branch of the museum itself
+OWN = re.compile(r"https://(?:github\.com/AndrewRathbun/DFIRArtifactMuseum/(?:tree|blob)|"
+                 r"raw\.githubusercontent\.com/AndrewRathbun/DFIRArtifactMuseum)/main/([^?#]+)", re.I)
 SCHEME = re.compile(r"[a-z][a-z0-9+.-]*:|//", re.I)
 
 
@@ -106,12 +112,19 @@ def status(url):
 
 
 def check_web(root, get=status):
-    pages = {}
-    for name, link in markdown_links(root, repository_paths(root)):
+    pages, paths = {}, repository_paths(root)
+    for name, link in markdown_links(root, paths):
         if link.lower().startswith(("http://", "https://")):
             pages.setdefault(urldefrag(link)[0], []).append(name)
+
+    def check(url):
+        own = OWN.match(url)
+        if own:
+            return 200 if unquote(own[1]).strip("/") in paths else 404
+        return get(url)
+
     with ThreadPoolExecutor(8) as pool:
-        results = dict(zip(pages, pool.map(get, pages)))
+        results = dict(zip(pages, pool.map(check, pages)))
     problems, unchecked = [], []
     for url, result in results.items():
         line = f"{url} ({result}) in {', '.join(sorted(set(pages[url])))}"

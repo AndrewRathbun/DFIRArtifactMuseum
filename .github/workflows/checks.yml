@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 6 * * 1" # every Monday, for links to websites
+    - cron: "17 6 * * 1" # every Monday, for links to websites that stopped working
   workflow_dispatch:
 
 permissions:
@@ -53,7 +53,7 @@ jobs:
 
   web:
     name: Links to websites
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
