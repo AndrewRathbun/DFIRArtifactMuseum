@@ -74,6 +74,16 @@ class Readmes(unittest.TestCase):
         self.assertEqual([len(problems), len(unchecked)], [1, 1])
         self.assertIn("stargazers", unchecked[0])
 
+    def test_links_to_the_museum_use_the_files_here(self):
+        github, raw = "https://github.com/AndrewRathbun/DFIRArtifactMuseum/", "https://raw.githubusercontent.com/"
+        here = [github + "tree/main/Windows/LNK/Win%2010", github + "blob/main/README.md#top",
+                raw + "AndrewRathbun/DFIRArtifactMuseum/main/Windows/README.md"]
+        gone, asked = github + "tree/main/Windows/Gone", []
+        self.put("Windows/README.md", " ".join([*here, gone, github + "issues/1"]))
+        _, problems, unchecked = c.check_web(self.root, lambda u: asked.append(u) or 200)
+        self.assertEqual([p.split()[2] for p in problems], [gone])
+        self.assertEqual((unchecked, asked), ([], [github + "issues/1"]))
+
     def test_a_bad_address_is_reported(self):
         self.assertIsInstance(c.status("http://[bad"), str)
 
