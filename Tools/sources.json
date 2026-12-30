@@ -284,6 +284,24 @@
     "Windows/AppCompatCache": {
       "same_as": "Eric Zimmerman AppCompatCacheParser"
     },
+    "Windows/AppCompatCache/Server2022/APTSimulatorVM": {
+      "os_version": "Windows Server 2022 Standard (10.0.20348.2031)"
+    },
+    "Windows/AppCompatCache/Win10/APTSimulatorVM": {
+      "os_version": "Windows 10 Pro version 21H2 (10.0.19044.1526)"
+    },
+    "Windows/AppCompatCache/Win10/BelkasoftCTF_InsiderThreat": {
+      "os_version": "Windows 10 Enterprise LTSC 2019, version 1809 (10.0.17763.1757)"
+    },
+    "Windows/AppCompatCache/Win10/RathbunVM": {
+      "os_version": "Windows 10 Pro version 21H1 (10.0.19043.1466)"
+    },
+    "Windows/AppCompatCache/Win11/RathbunVM": {
+      "os_version": "Windows 11 Pro version 21H2 (10.0.22000.434)"
+    },
+    "Windows/AppCompatCache/Win2012R2/StolenSzechuan": {
+      "os_version": "Windows Server 2012 R2 Standard Evaluation (6.3.9600)"
+    },
     "Windows/IconCache": {
       "source": "Phill Moore",
       "permission": "Shared by the contributor"
