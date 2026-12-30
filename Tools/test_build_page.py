@@ -2,14 +2,18 @@ import contextlib
 import io
 import json
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent))
 import build_page  # noqa: E402
 import catalog  # noqa: E402
+import check_samples  # noqa: E402
 import sha256_lists  # noqa: E402
 
 
@@ -52,6 +56,49 @@ class BuildPageTest(unittest.TestCase):
         page = (self.out / "index.html").read_text(encoding="utf-8")
         data = re.search(r'<script type="application/json" id="data">(.*?)</script>', page, re.S)[1]
         self.assertEqual(json.loads(data), json.loads((self.out / "samples.json").read_text(encoding="utf-8")))
+
+    def add_archives(self):
+        folder = self.root / "Windows/Prefetch/Win10"
+        with zipfile.ZipFile(folder / "a.zip", "w") as archive:
+            archive.writestr("in/CMD.EXE-1.pf", "x")
+            archive.writestr("</script>.pf", "x")
+            archive.writestr("empty/", "")
+        (folder / "bad.zip").write_bytes(b"PK\x03\x04 not a zip")
+        (folder / "fake.7z").write_bytes(b"something else")
+        return folder
+
+    def inside(self):
+        return json.loads((self.out / "inside.json").read_text(encoding="utf-8"))
+
+    def test_names_inside_archives(self):
+        self.add_archives()
+        sha256_lists.write_list(self.root / "Windows" / "Prefetch")
+        code, out = self.build()
+        self.assertEqual(code, 0)
+        self.assertEqual(self.inside(), {"Windows/Prefetch/Win10/a.zip": ["in/CMD.EXE-1.pf", "</script>.pf"]})
+        self.assertRegex(out, "NOT LISTED +Windows/Prefetch/Win10/bad.zip")
+        self.assertRegex(out, "NOT LISTED +Windows/Prefetch/Win10/fake.7z")
+        self.assertIn("1 archives listed, 2 not listed", out)
+        self.build("--one-file")
+        page = (self.out / "index.html").read_text(encoding="utf-8")
+        packed = re.search(r'<script type="application/json" id="packed">(.*?)</script>', page, re.S)[1]
+        self.assertEqual(json.loads(packed), self.inside())
+
+    @unittest.skipUnless(check_samples.find_7zip(), "7-Zip is not installed")
+    def test_names_inside_7z(self):
+        folder = self.root / "Windows/Prefetch/Win10"
+        with tempfile.TemporaryDirectory() as temp:
+            Path(temp, "in").mkdir()
+            Path(temp, "in", "é.pf").write_text("x", encoding="utf-8")
+            subprocess.run([check_samples.find_7zip(), "a", str(folder / "a.7z"), "in"], cwd=temp, check=True,
+                           stdout=subprocess.DEVNULL)
+        sha256_lists.write_list(self.root / "Windows" / "Prefetch")
+        self.assertEqual(self.build()[0], 0)
+        self.assertEqual(self.inside(), {"Windows/Prefetch/Win10/a.7z": ["in/é.pf"]})
+        with mock.patch.object(check_samples, "find_7zip", return_value=None):
+            code, out = self.build()
+        self.assertEqual((code, self.inside()), (0, {}))
+        self.assertRegex(out, "NOT LISTED +Windows/Prefetch/Win10/a.7z")
 
     def test_missing_hash_or_file_writes_nothing(self):
         self.add("Windows/Prefetch/Win10/new.pf", "2")

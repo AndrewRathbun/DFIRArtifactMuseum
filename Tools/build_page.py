@@ -1,25 +1,32 @@
 """Build the web page that searches the samples.
 
 Usage, from the root of the repository:
-  python Tools/build_page.py FOLDER               write index.html and samples.json to FOLDER
+  python Tools/build_page.py FOLDER               write the page and its lists to FOLDER
   python Tools/build_page.py FOLDER --one-file    write one index.html that opens without a web server
 
 The page is Tools/page/index.html. The details come from the same place as catalog.csv, and
 the hashes come from the SHA256SUMS.txt lists. The page links to the samples on GitHub and
 holds no copies of them.
 
+inside.json has the names of the files inside .zip, .7z and .rar samples. .7z and .rar files
+are only listed if 7-Zip is installed. An archive that cannot be listed is shown as NOT LISTED,
+but the page is still written.
+
 Exits with 1, and writes nothing, if a sample has no hash or a listed file does not exist.
 Only the Python standard library is used.
 """
 import json
+import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 import catalog
+import check_samples
 from sha256_lists import LIST, artifact_files, artifact_folders, read_list
 
 PAGE = Path(__file__).parent / "page" / "index.html"
-PLACE = '<script type="application/json" id="data"></script>'
+PLACES = {name: f'<script type="application/json" id="{name}"></script>' for name in ("data", "packed")}
 
 
 def readme(root, folder):
@@ -68,6 +75,40 @@ def collect(root):
     return rows, problems
 
 
+def names_inside(path):
+    """The names of the files inside an archive, or None if it cannot be listed."""
+    with path.open("rb") as file:
+        start = file.read(8)
+    if start.startswith(b"PK"):
+        try:
+            with zipfile.ZipFile(path) as archive:
+                return [i.filename for i in archive.infolist() if not i.is_dir()]
+        except (zipfile.BadZipFile, ValueError, OSError):
+            return None
+    if not start.startswith(tuple(check_samples.ARCHIVES)) or not check_samples.find_7zip():
+        return None
+    try:
+        code, text = check_samples.run_7zip("l", "-slt", "-ba", "--", str(path))
+    except subprocess.TimeoutExpired:
+        return None
+    return [i["Path"].replace("\\", "/") for i in check_samples.listed(text)] if code <= 1 else None
+
+
+def collect_inside(root, rows):
+    """Return {path of an archive: names of the files inside}, and the archives that could not be listed."""
+    inside, missed = {}, []
+    for row in rows:
+        for name, *_ in row["contents"]:
+            path = f"{row['folder']}/{name}"
+            if path.lower().endswith((".zip", ".7z", ".rar")):
+                names = names_inside(root / path)
+                if names is None:
+                    missed.append(path)
+                else:
+                    inside[path] = names
+    return inside, missed
+
+
 def main(args, root=Path(".")):
     if len(args) not in (1, 2) or args[0].startswith("-") or args[1:] not in ([], ["--one-file"]):
         print(__doc__)
@@ -78,16 +119,22 @@ def main(args, root=Path(".")):
     if problems or not rows:
         print(f"{len(problems)} problems, the page was not written")
         return 1
-    data = json.dumps(rows, ensure_ascii=False, separators=(",", ":"))
+    inside, missed = collect_inside(root, rows)
+    for path in missed:
+        catalog.show("NOT LISTED", path)
+    data, packed = (json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in (rows, inside))
     page = PAGE.read_text(encoding="utf-8")
     out = Path(args[0])
     out.mkdir(parents=True, exist_ok=True)
     if len(args) == 2:
-        page = page.replace(PLACE, PLACE.replace("></", ">" + data.replace("<", "\\u003c") + "</"))
+        for place, text in zip(PLACES.values(), (data, packed)):
+            page = page.replace(place, place.replace("></", ">" + text.replace("<", "\\u003c") + "</"))
     else:
         (out / "samples.json").write_bytes(data.encode("utf-8"))
+        (out / "inside.json").write_bytes(packed.encode("utf-8"))
     (out / "index.html").write_bytes(page.encode("utf-8"))
-    print(f"{len(rows)} folders, {sum(r['files'] for r in rows)} samples written to {out}")
+    print(f"{len(rows)} folders, {sum(r['files'] for r in rows)} samples written to {out}, "
+          f"{len(inside)} archives listed, {len(missed)} not listed")
     return 0
 
 
