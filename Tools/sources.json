@@ -188,6 +188,11 @@
     "TheTechHiveScenario": {
       "source": "Phill Moore, TheTechHive scenario",
       "permission": "Shared by the contributor"
+    },
+    "VanillaWindowsRegistryHives": {
+      "source": "Andrew Rathbun, registry hives from clean installs",
+      "source_url": "https://github.com/AndrewRathbun/VanillaWindowsRegistryHives",
+      "permission": "MIT License"
     }
   },
   "folders": {
@@ -312,8 +317,20 @@
     "Windows/AppCompatCache/Win10/StolenSzechuan": {
       "os_version": "Windows 10 Enterprise Evaluation version 2004 (10.0.19041.264)"
     },
+    "Windows/AppCompatCache/Win10/VanillaWindows_1909": {
+      "same_as": "VanillaWindowsRegistryHives",
+      "os_version": "Windows 10 Pro version 1909 (10.0.18363.418)"
+    },
+    "Windows/AppCompatCache/Win10/VanillaWindows_22H2": {
+      "same_as": "VanillaWindowsRegistryHives",
+      "os_version": "Windows 10 Pro version 22H2 (10.0.19045.2251)"
+    },
     "Windows/AppCompatCache/Win11/RathbunVM": {
       "os_version": "Windows 11 Pro version 21H2 (10.0.22000.434)"
+    },
+    "Windows/AppCompatCache/Win11/VanillaWindows_22H2": {
+      "same_as": "VanillaWindowsRegistryHives",
+      "os_version": "Windows 11 Pro version 22H2 (10.0.22621.382)"
     },
     "Windows/AppCompatCache/Win2012R2/StolenSzechuan": {
       "os_version": "Windows Server 2012 R2 Standard Evaluation (6.3.9600)"

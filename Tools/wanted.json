@@ -1,11 +1,5 @@
 [
   {
-    "artifact": "AppCompatCache (ShimCache)",
-    "versions": ["Windows 10 version 1903 or 1909", "Windows 10 22H2", "Windows 11 22H2"],
-    "details": "The SYSTEM registry hive with its .LOG1 and .LOG2 files, and the SOFTWARE hive to confirm the build.",
-    "issue": 6
-  },
-  {
     "artifact": "Your Phone (Phone Link) databases",
     "versions": ["Windows 10"],
     "details": "The databases of the Your Phone app, connected to a test phone with made-up data.",
