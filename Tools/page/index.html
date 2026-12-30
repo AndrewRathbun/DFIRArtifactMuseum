@@ -51,7 +51,7 @@ label{font-size:14px;color:var(--soft)}
 select{display:block;width:100%;margin-top:2px;padding:8px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:16px}
 .state{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;min-height:60px;padding-block:12px}
 .state p{margin:0;font-weight:600}
-.views{display:flex;gap:8px;margin-left:auto}
+.views{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
 .tables p{margin:0;max-width:80ch;color:var(--soft);font-size:15px}
 .tables h2{font-size:20px;margin:24px 0 8px}
 .wide{overflow:auto;width:fit-content;max-width:100%;max-height:85vh;border:1px solid var(--line);border-radius:6px}
@@ -109,7 +109,8 @@ dd .copy{margin:6px 0 0}
 .drop{outline:4px dashed var(--rose);outline-offset:-8px}
 .asked{margin-top:12px;border-top:1px solid var(--line)}
 .asked li{border-bottom:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center}
-.asked h2{font-size:17px;margin:0}
+.asked h2,.asked h3{font-size:17px;margin:0;overflow-wrap:anywhere}
+.day{padding:12px 0!important}
 .asked .meta{color:var(--ink)}
 .asked .links{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:15px}
 .offer{display:inline-block;padding:9px 16px;border:1px solid currentColor;border-radius:6px;font-weight:600;text-decoration:none}
@@ -151,10 +152,11 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
 <label><span data-t="source">Source</span><select id="source"></select></label>
 <label id="orderBy"><span data-t="order">Order</span><select id="order"><option value="" data-t="byName">By name</option><option value="files" data-t="mostFiles">Most files first</option><option value="bytes" data-t="largest">Largest first</option></select></label>
 </div>
-<div class="state"><p id="count" role="status" tabindex="-1">Loading the list of samples…</p><button id="clear" data-t="clear" hidden>Clear search and filters</button><div id="views" class="views" role="group" aria-label="View"><button type="button" value="" data-t="viewList">List</button><button type="button" value="coverage" data-t="viewCoverage">Coverage</button><button type="button" value="wanted" data-t="viewWanted">Wanted</button></div></div>
+<div class="state"><p id="count" role="status" tabindex="-1">Loading the list of samples…</p><button id="clear" data-t="clear" hidden>Clear search and filters</button><div id="views" class="views" role="group" aria-label="View"><button type="button" value="" data-t="viewList">List</button><button type="button" value="coverage" data-t="viewCoverage">Coverage</button><button id="new" type="button" value="new" data-t="viewNew">New</button><button type="button" value="wanted" data-t="viewWanted">Wanted</button></div></div>
 <p id="insideError" data-t="insideError" hidden>The files inside archives could not be searched.</p>
 <ul id="list"></ul>
 <div id="coverage" class="tables" hidden></div>
+<div id="added" class="tables" hidden></div>
 <div id="wanted" class="tables" hidden></div>
 <div id="empty" class="empty" data-t="empty" hidden>No samples match. Try fewer words, or clear the filters.</div>
 </main>
@@ -229,6 +231,9 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewList": "List",
  "viewCoverage": "Coverage",
  "coverageNote": "Each number is how many folders the museum has for that version. Select one to see them. A dash means there is no folder, but the artifact may still be inside another sample, such as a registry hive or a memory image.",
+ "viewNew": "New",
+ "newNote": "The newest samples come first. The dates show when samples were added to the museum, not when they were collected.",
+ "showOlder": "Show older samples",
  "viewWanted": "Wanted",
  "wantedNote": "These are samples the museum is looking for. If you have one, or can make one on a test computer, please offer it. You do not need to know Git.",
  "offer": "Offer this sample",
@@ -316,6 +321,9 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewList": "Lista",
  "viewCoverage": "Cobertura",
  "coverageNote": "Cada número indica cuántas carpetas tiene el museo para esa versión. Selecciona uno para verlas. Un guion significa que no hay ninguna carpeta, pero el artefacto puede estar dentro de otra muestra, como un archivo del registro o una imagen de memoria.",
+ "viewNew": "Nuevas",
+ "newNote": "Las muestras más recientes aparecen primero. Las fechas indican cuándo se añadieron las muestras al museo, no cuándo se recopilaron.",
+ "showOlder": "Mostrar muestras más antiguas",
  "viewWanted": "Se buscan",
  "wantedNote": "Estas son las muestras que busca el museo. Si tienes alguna, o puedes crearla en un equipo de pruebas, ofrécela. No necesitas saber usar Git.",
  "offer": "Ofrecer esta muestra",
@@ -403,6 +411,9 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewList": "Liste",
  "viewCoverage": "Couverture",
  "coverageNote": "Chaque nombre indique combien de dossiers le musée possède pour cette version. Sélectionnez-en un pour les voir. Un tiret signifie qu'il n'y a aucun dossier, mais l'artefact peut se trouver dans un autre échantillon, comme une ruche du registre ou une image mémoire.",
+ "viewNew": "Nouveaux",
+ "newNote": "Les échantillons les plus récents apparaissent en premier. Les dates indiquent quand les échantillons ont été ajoutés au musée, et non quand ils ont été collectés.",
+ "showOlder": "Afficher les échantillons plus anciens",
  "viewWanted": "Recherchés",
  "wantedNote": "Voici les échantillons que le musée recherche. Si vous en avez un, ou si vous pouvez en créer un sur un ordinateur de test, proposez-le. Il n'est pas nécessaire de connaître Git.",
  "offer": "Proposer cet échantillon",
@@ -490,6 +501,9 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewList": "Liste",
  "viewCoverage": "Abdeckung",
  "coverageNote": "Jede Zahl gibt an, wie viele Ordner das Museum für diese Version hat. Wählen Sie eine aus, um sie zu sehen. Ein Strich bedeutet, dass es keinen Ordner gibt. Das Artefakt kann trotzdem in einer anderen Probe enthalten sein, zum Beispiel in einem Registry-Hive oder einem Speicherabbild.",
+ "viewNew": "Neu",
+ "newNote": "Die neuesten Beispiele stehen oben. Die Daten zeigen, wann Beispiele zum Museum hinzugefügt wurden, nicht wann sie gesichert wurden.",
+ "showOlder": "Ältere Beispiele anzeigen",
  "viewWanted": "Gesucht",
  "wantedNote": "Diese Beispiele sucht das Museum. Wenn Sie eines haben oder auf einem Testcomputer erstellen können, bieten Sie es bitte an. Git-Kenntnisse sind nicht nötig.",
  "offer": "Dieses Beispiel anbieten",
@@ -577,6 +591,9 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewList": "Lista",
  "viewCoverage": "Cobertura",
  "coverageNote": "Cada número indica quantas pastas o museu tem para essa versão. Selecione um para vê-las. Um traço significa que não há nenhuma pasta, mas o artefato ainda pode estar dentro de outra amostra, como um arquivo do registro ou uma imagem de memória.",
+ "viewNew": "Novas",
+ "newNote": "As amostras mais recentes aparecem primeiro. As datas mostram quando as amostras foram adicionadas ao museu, não quando foram coletadas.",
+ "showOlder": "Mostrar amostras mais antigas",
  "viewWanted": "Procuradas",
  "wantedNote": "Estas são as amostras que o museu procura. Se você tem alguma, ou pode criá-la em um computador de teste, ofereça-a. Não é preciso saber usar o Git.",
  "offer": "Oferecer esta amostra",
@@ -664,6 +681,9 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewList": "一覧",
  "viewCoverage": "収録状況",
  "coverageNote": "数字は、そのバージョンのフォルダーがミュージアムにいくつあるかを示します。選択すると表示されます。「–」はフォルダーがないことを示しますが、レジストリハイブやメモリイメージなど、別のサンプルの中にアーティファクトが含まれている場合があります。",
+ "viewNew": "新着",
+ "newNote": "新しいサンプルから順に表示しています。日付はミュージアムに追加された日であり、収集された日ではありません。",
+ "showOlder": "以前のサンプルを表示",
  "viewWanted": "募集中",
  "wantedNote": "ミュージアムが探しているサンプルです。お持ちの方、またはテスト用コンピューターで作成できる方は、ぜひご提供ください。Git の知識は必要ありません。",
  "offer": "このサンプルを提供",
@@ -834,6 +854,21 @@ function coverage(list){
       el('tbody',{},...names.map(name=>el('tr',{},el('th',{scope:'row'},name),...versions.map(v=>cell(name,v)))))))];
   });
 }
+// The samples by the date they were added, newest first. A folder is under each date when files were added to it
+const DATES=10;
+function added(list){
+  const days=new Map;
+  for(const row of list)for(const [day,n] of row.added){if(!days.has(day))days.set(day,[]);days.get(day).push([row,n])}
+  const date=new Intl.DateTimeFormat(lang,{dateStyle:'long',timeZone:'UTC'}),box=el('div'),older=el('button',{type:'button',className:'more'},t('showOlder'));
+  const all=[...days].sort((a,b)=>a[0]<b[0]?1:-1);
+  const add=part=>box.append(...part.flatMap(([day,items])=>[el('h2',{},date.format(new Date(day))),el('ul',{className:'asked'},...items.map(([row,n])=>{
+    const to=new URLSearchParams({os:row.os,artifact:row.name,version:row.version,open:row.folder});
+    return el('li',{className:'day'},el('div',{},el('h3',{},el('a',{href:'#'+to},row.name)),
+      el('span',{className:'meta'},`${row.os_version==='unknown'?t('unknownVersion'):shown(row.os_version)} · ${row.source==='unknown'?t('unknownSource'):row.source}`)),el('span',{},plural(n,'files')))}))]));
+  add(all.slice(0,DATES));
+  older.hidden=all.length<=DATES;older.onclick=()=>{const last=box.lastElementChild;add(all.slice(DATES));older.hidden=true;last.nextElementSibling.nextElementSibling.querySelector('a').focus()};
+  return [el('p',{},t('newNote')),box,older];
+}
 // Opens the form on GitHub. The names are the ids of the fields in .github/ISSUE_TEMPLATE/sample.yml
 const form=(fields={})=>REPO+'issues/new?'+new URLSearchParams({template:'sample.yml',...fields});
 function wanted(list){
@@ -858,7 +893,7 @@ function load(){
   const p=new URLSearchParams(location.hash.slice(1));
   for(const k in state)state[k]=p.get(k)||'';
   if(!['files','bytes'].includes(state.order))state.order='';
-  if(!['coverage','wanted'].includes(state.view))state.view='';
+  if(!['coverage','new','wanted'].includes(state.view)||state.view==='new'&&$('new').hidden)state.view='';
   state.version=versionGroup(state.version);
   $('q').value=state.q;$('order').value=state.order;
 }
@@ -868,7 +903,7 @@ function draw(){
   // The filters are for the samples the museum has
   $('systems').hidden=$('filters').hidden=want;$('wanted').hidden=!want;
   if(want){
-    $('list').hidden=$('coverage').hidden=true;$('list').replaceChildren();$('coverage').replaceChildren();
+    $('list').hidden=$('coverage').hidden=$('added').hidden=true;$('added').replaceChildren();$('list').replaceChildren();$('coverage').replaceChildren();
     drawWanted(words);return save();
   }
   $('wanted').replaceChildren();$('empty').textContent=t('empty');
@@ -888,9 +923,10 @@ function draw(){
   $('count').textContent=`${plural(list.length,'folders')}, ${plural(list.reduce((n,h)=>n+(amount(h.found)||h.row.files),0),words.length?'matches':'files')}`;
   $('clear').hidden=!(state.q||state.os||FILTERS.some(k=>state[k]));
   $('empty').hidden=!!list.length;
-  const table=state.view==='coverage';
-  $('orderBy').hidden=$('list').hidden=table;$('coverage').hidden=!table||!list.length;
-  $('list').replaceChildren(...table?[]:list.map(item));
+  const table=state.view==='coverage',fresh=state.view==='new';
+  $('orderBy').hidden=$('list').hidden=table||fresh;$('coverage').hidden=!table||!list.length;$('added').hidden=!fresh||!list.length;
+  $('list').replaceChildren(...table||fresh?[]:list.map(item));
+  $('added').replaceChildren(...fresh?added(list.map(h=>h.row)):[]);
   $('coverage').replaceChildren(...table?[el('p',{},t('coverageNote')),...coverage(list.map(h=>h.row))]:[]);
   save();
 }
@@ -934,7 +970,9 @@ async function check(files){
   }
 }
 function start(data){
-  rows=data;rows.forEach(prepare);load();
+  rows=data;rows.forEach(prepare);
+  // The dates are missing if the page was built without the full history
+  $('new').hidden=!rows.some(r=>r.added.length);load();
   total();
   let wait;
   $('q').oninput=()=>{clearTimeout(wait);wait=setTimeout(()=>{state.q=$('q').value.trim();state.open='';draw()},120)};
@@ -943,11 +981,11 @@ function start(data){
   for(const b of $('views').children)b.onclick=()=>{state.view=b.value;draw()};
   addEventListener('hashchange',()=>{
     const before=state.view;load();draw();
-    // A number in the table was selected, or the visitor went back to the table
-    if(state.view!==before){$('count').focus({preventScroll:true});$('systems').scrollIntoView()}
+    // A number in the table or a new sample was selected, or the visitor went back to the table
+    if(state.view!==before){$('count').focus({preventScroll:true});$('systems').scrollIntoView();scroll()}
   });
   draw();
-  const opened=()=>$('list').querySelector('[open]'),scroll=()=>opened()?.scrollIntoView({block:'center'});
+  const opened=()=>$('list').querySelector('[open]'),scroll=()=>{const d=opened();d?.scrollIntoView({block:d.offsetHeight>innerHeight*.8?'start':'center'})};
   scroll();
   $('check').onclick=()=>$('pick').click();
   $('pick').onchange=()=>{check($('pick').files);$('pick').value=''};

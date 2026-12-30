@@ -1,7 +1,9 @@
 import contextlib
 import io
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -99,6 +101,57 @@ class BuildPageTest(unittest.TestCase):
             code, out = self.build()
         self.assertEqual((code, self.inside()), (0, {}))
         self.assertRegex(out, "NOT LISTED +Windows/Prefetch/Win10/a.7z")
+
+    def commit(self, day, *files, moved=()):
+        """Commit some files, on a date, with new text in them."""
+        for name in files:
+            self.add(name, f"{name} {day}")
+        for old, new in moved:
+            (self.root / new).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / old).rename(self.root / new)
+        when = f"{day}T23:30:00-02:00"  # already the next day in UTC
+        env = {**os.environ, "GIT_AUTHOR_DATE": "2001-01-01T00:00:00Z", "GIT_COMMITTER_DATE": when}
+        for args in (["add", "."], ["commit", "-q", "--allow-empty", "-m", "x"]):
+            subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@example.com", "-c", "core.autocrlf=false",
+                            "-c", "commit.gpgsign=false", *args], cwd=self.root, env=env, check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def added(self):
+        sha256_lists.write_list(self.root / "Windows" / "Prefetch")
+        code, out = self.build()
+        self.assertEqual(code, 0)
+        rows = json.loads((self.out / "samples.json").read_text(encoding="utf-8"))
+        return {r["folder"].replace("Windows/Prefetch/", ""): r["added"] for r in rows}, out
+
+    @unittest.skipUnless(shutil.which("git"), "Git is not installed")
+    def test_dates_when_samples_were_added(self):
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        prefetch = "Windows/Prefetch/"
+        self.commit("2020-01-01")
+        self.commit("2021-01-01", prefetch + "Win10/é b.pf", prefetch + "Win10/c.pf")
+        # A changed file and a moved file keep their dates
+        self.commit("2022-01-01", prefetch + "Win10/b.pf",
+                    moved=[(prefetch + "Win11/TestVM/Inner/a&b.pf", prefetch + "Win11/OtherVM/a&b.pf")])
+        added, out = self.added()
+        self.assertEqual(added, {"Win10": [["2021-01-02", 2], ["2020-01-02", 1]], "Win11/OtherVM": [["2020-01-02", 1]]})
+        self.assertIn("4 samples with a date", out)
+        # A copy of an older file is new, and a file that is not committed has no date
+        self.add(prefetch + "Win7/copy.pf", (self.root / prefetch / "Win10/c.pf").read_text(encoding="utf-8"))
+        self.commit("2023-01-01")
+        self.add(prefetch + "Win8/later.pf", "x")
+        added, _ = self.added()
+        self.assertEqual((added["Win7"], added["Win8"]), ([["2023-01-02", 1]], []))
+
+    @unittest.skipUnless(shutil.which("git"), "Git is not installed")
+    def test_no_dates_without_the_full_history(self):
+        self.assertEqual(self.added()[0], {"Win10": [], "Win11/TestVM": []})
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        self.commit("2020-01-01")
+        self.commit("2021-01-01")
+        self.assertEqual(self.added()[0]["Win10"], [["2020-01-02", 1]])
+        full, self.root = self.root, self.root.parent / "shallow"
+        subprocess.run(["git", "clone", "-q", "--depth", "1", full.as_uri(), str(self.root)], check=True)
+        self.assertEqual(self.added()[0]["Win10"], [])
 
     def test_wanted_samples(self):
         self.assertEqual(self.build()[0], 0)
