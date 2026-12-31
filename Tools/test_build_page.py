@@ -285,7 +285,7 @@ class BuildPageTest(unittest.TestCase):
         ids = set(re.findall(r"^    id: (\w+)$", form.read_text(encoding="utf-8"), re.M))
         page = build_page.PAGE.read_text(encoding="utf-8")
         self.assertIn("template:'sample.yml'", page)
-        call = re.search(r"offer\(t\('offer'\),\{(.*?)\},t\(", page)[1]
+        call = re.search(r"offer\(t\('offer'\),\{(.*?)\},`", page)[1]
         used = set(re.findall(r"\b(title|artifact|version|notes)\b(?=[:,])", call))
         self.assertEqual(used, {"title", "artifact", "version", "notes"})
         self.assertLessEqual(used - {"title"}, ids)
@@ -317,6 +317,24 @@ class BuildPageTest(unittest.TestCase):
                 self.assertTrue(all(words[lang].values()))
         used = set(re.findall(r'data-t="(\w+)"', page)) | set(re.findall(r"\bt\('(\w+)'", page))
         self.assertEqual(used - set(words["en"]), set())
+
+    def test_language_menu_can_be_read_in_light_mode(self):
+        # The menu is inside the dark bar, where the text of the buttons is white
+        page = build_page.PAGE.read_text(encoding="utf-8")
+        rule = re.search(r"^#languages button\{([^}]*)\}", page, re.M).group(1)
+        self.assertIn("color:inherit", rule.split(";"))
+        self.assertRegex(page, r"#languages :focus-visible\{outline-color:var\(--rose\)\}")
+
+    def test_spoken_names_start_with_the_text_that_is_shown(self):
+        # People who use voice control say the text they can see
+        page = build_page.PAGE.read_text(encoding="utf-8")
+        for key in ("openFolder", "offer"):
+            self.assertIn("`${t('" + key + "')}: ${", page)
+        words = json.loads(re.search(r'id="words">(.*?)</script>', page, re.S).group(1))
+        for language, texts in words.items():
+            for key in ("copyHash", "copyCommand"):
+                with self.subTest(language=language, key=key):
+                    self.assertIn(texts["copy"].lower(), texts[key].lower())
 
     def test_link_preview_is_complete(self):
         page = build_page.PAGE.read_text(encoding="utf-8")

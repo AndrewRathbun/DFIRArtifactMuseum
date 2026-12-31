@@ -29,7 +29,7 @@ header{background:var(--slate);color:#fff;overflow:hidden}
 .bar button:hover{background:#ffffff1f}
 header .bar svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 #languages{position:fixed;inset:auto;margin:0;padding:6px;min-width:170px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 8px 24px #0004}
-#languages button{display:block;width:100%;text-align:start;border-color:transparent}
+#languages button{display:block;width:100%;text-align:start;border-color:transparent;color:inherit}
 #languages button:hover{background:var(--field)}
 #languages [aria-current=true]{font-weight:700;color:var(--rose)}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 8px;font-weight:700}
@@ -41,13 +41,14 @@ input,select,button{font:inherit;color:inherit;min-height:44px;border-radius:6px
 a{color:var(--rose)}
 :focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 header :focus-visible{outline-color:#ffb3c6}
+#languages :focus-visible{outline-color:var(--rose)}
 #systems{display:flex;flex-wrap:wrap;gap:8px;padding-block:20px 14px}
 button{cursor:pointer;background:transparent;border:1px solid var(--line);padding:6px 14px}
 button:hover{border-color:var(--ink)}
 #systems button[aria-pressed=true],.views button[aria-pressed=true]{background:light-dark(#454b4c,#fff2f4);color:light-dark(#fff,#23282a);border-color:transparent}
 #systems span{opacity:.75;font-size:14px}
 .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-label{font-size:14px;color:var(--soft)}
+label{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
 select{display:block;width:100%;margin-top:2px;padding:8px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:16px}
 .state{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;min-height:60px;padding-block:12px}
 .state p{margin:0;font-weight:600}
@@ -123,6 +124,8 @@ dd .copy{margin:6px 0 0}
 footer{margin-top:40px;padding-block:24px 40px;background:var(--field);font-size:15px}
 footer p{max-width:80ch;margin:0 0 8px}
 [hidden]{display:none!important}
+.spoken{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(forced-colors:active){#systems button[aria-pressed=true],.views button[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}}
 @media(max-width:760px){.asked li{grid-template-columns:1fr;gap:8px}.asked .links{flex-flow:row wrap;align-items:center;gap:8px 16px}.top{grid-template-columns:1fr}header svg{display:none}.words{padding-block:8px 24px}.filters{grid-template-columns:1fr 1fr}.views{margin-left:0}tbody th,thead td{width:165px;min-width:165px;padding-right:8px}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}.body{padding-left:0}.go{grid-area:2/1;margin:-8px 0 10px 24px}summary{padding-right:0}}
 </style>
 <script>
@@ -147,7 +150,8 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
 <svg viewBox="0 0 250 178" aria-hidden="true"><path d="M125 4 246 54v11H4V54zM16 65h16v101H16zM49 65h16v101H49zM185 65h16v101h-16zM218 65h16v101h-16zM81 65h88v101h-18v-39a26 26 0 0 0-52 0v39H81zM4 166h242v12H4z"/></svg>
 </div></header>
 <main>
-<div id="results" hidden><ul role="status"></ul><button type="button" data-t="close">Close</button></div>
+<div id="said" class="spoken" role="status"></div>
+<div id="results" hidden><div role="status"><ul></ul></div><button type="button" data-t="close">Close</button></div>
 <div id="systems" role="group" aria-label="Operating system"></div>
 <div id="filters" class="filters">
 <label><span data-t="artifact">Artifact</span><select id="artifact"></select></label>
@@ -213,7 +217,6 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "archived": "no longer updated",
  "readme": "Read the README",
  "openFolder": "Open folder",
- "openFolderOn": "Open folder {folder} on GitHub",
  "unknown": "unknown",
  "unknownVersion": "OS version unknown",
  "unknownSource": "Source unknown",
@@ -248,7 +251,6 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewWanted": "Artifact Bounty",
  "wantedNote": "These are samples the museum is looking for. If you have one, or can make one on a test computer, please offer it. You do not need to know Git. There is no cash reward.",
  "offer": "Offer this sample",
- "offerThis": "Offer a sample of {artifact}",
  "readIssue": "Read issue {n}",
  "offerOther": "Offer a different sample",
  "wantedError": "The bounty list could not be loaded.",
@@ -311,7 +313,6 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "archived": "ya no se actualiza",
  "readme": "Leer el README",
  "openFolder": "Abrir carpeta",
- "openFolderOn": "Abrir la carpeta {folder} en GitHub",
  "unknown": "desconocido",
  "unknownVersion": "Versión del SO desconocida",
  "unknownSource": "Origen desconocido",
@@ -346,7 +347,6 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewWanted": "Artifact Bounty",
  "wantedNote": "Estas son las muestras que busca el museo. Si tienes alguna, o puedes crearla en un equipo de pruebas, ofrécela. No necesitas saber usar Git. No hay recompensa en dinero.",
  "offer": "Ofrecer esta muestra",
- "offerThis": "Ofrecer una muestra de {artifact}",
  "readIssue": "Leer la incidencia {n}",
  "offerOther": "Ofrecer otra muestra",
  "wantedError": "No se pudo cargar la lista de muestras buscadas.",
@@ -409,7 +409,6 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "archived": "n'est plus mis à jour",
  "readme": "Lire le README",
  "openFolder": "Ouvrir le dossier",
- "openFolderOn": "Ouvrir le dossier {folder} sur GitHub",
  "unknown": "inconnu",
  "unknownVersion": "Version du système inconnue",
  "unknownSource": "Source inconnue",
@@ -444,7 +443,6 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewWanted": "Artifact Bounty",
  "wantedNote": "Voici les échantillons que le musée recherche. Si vous en avez un, ou si vous pouvez en créer un sur un ordinateur de test, proposez-le. Il n'est pas nécessaire de connaître Git. Il n'y a pas de récompense en argent.",
  "offer": "Proposer cet échantillon",
- "offerThis": "Proposer un échantillon de {artifact}",
  "readIssue": "Lire le ticket {n}",
  "offerOther": "Proposer un autre échantillon",
  "wantedError": "La liste des échantillons recherchés n'a pas pu être chargée.",
@@ -507,7 +505,6 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "archived": "wird nicht mehr aktualisiert",
  "readme": "README lesen",
  "openFolder": "Ordner öffnen",
- "openFolderOn": "Ordner {folder} auf GitHub öffnen",
  "unknown": "unbekannt",
  "unknownVersion": "Betriebssystemversion unbekannt",
  "unknownSource": "Quelle unbekannt",
@@ -542,7 +539,6 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewWanted": "Artifact Bounty",
  "wantedNote": "Diese Beispiele sucht das Museum. Wenn Sie eines haben oder auf einem Testcomputer erstellen können, bieten Sie es bitte an. Git-Kenntnisse sind nicht nötig. Es gibt keine Geldprämie.",
  "offer": "Dieses Beispiel anbieten",
- "offerThis": "Ein Beispiel für {artifact} anbieten",
  "readIssue": "Issue {n} lesen",
  "offerOther": "Ein anderes Beispiel anbieten",
  "wantedError": "Die Liste der gesuchten Beispiele konnte nicht geladen werden.",
@@ -605,7 +601,6 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "archived": "não é mais atualizada",
  "readme": "Ler o README",
  "openFolder": "Abrir pasta",
- "openFolderOn": "Abrir a pasta {folder} no GitHub",
  "unknown": "desconhecido",
  "unknownVersion": "Versão do SO desconhecida",
  "unknownSource": "Origem desconhecida",
@@ -640,7 +635,6 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewWanted": "Artifact Bounty",
  "wantedNote": "Estas são as amostras que o museu procura. Se você tem alguma, ou pode criá-la em um computador de teste, ofereça-a. Não é preciso saber usar o Git. Não há recompensa em dinheiro.",
  "offer": "Oferecer esta amostra",
- "offerThis": "Oferecer uma amostra de {artifact}",
  "readIssue": "Ler a issue {n}",
  "offerOther": "Oferecer outra amostra",
  "wantedError": "Não foi possível carregar a lista de amostras procuradas.",
@@ -703,7 +697,6 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "archived": "更新終了",
  "readme": "README を読む",
  "openFolder": "フォルダーを開く",
- "openFolderOn": "GitHub でフォルダー {folder} を開く",
  "unknown": "不明",
  "unknownVersion": "OS バージョン不明",
  "unknownSource": "提供元不明",
@@ -738,7 +731,6 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewWanted": "Artifact Bounty",
  "wantedNote": "ミュージアムが探しているサンプルです。お持ちの方、またはテスト用コンピューターで作成できる方は、ぜひご提供ください。Git の知識は必要ありません。金銭的な報酬はありません。",
  "offer": "このサンプルを提供",
- "offerThis": "{artifact} のサンプルを提供",
  "readIssue": "Issue {n} を読む",
  "offerOther": "別のサンプルを提供",
  "wantedError": "募集中のサンプルの一覧を読み込めませんでした。",
@@ -775,6 +767,8 @@ const t=(key,values={})=>WORDS[lang][key].replace(/\{(\w+)\}/g,(m,k)=>values[k])
 const plural=(n,key)=>{const w=WORDS[lang][key];return (w[new Intl.PluralRules(lang).select(n)]||w.other).replace('{n}',n.toLocaleString(lang))};
 // The details of the samples stay in English, apart from these two
 const shown=value=>value==='unknown'?t('unknown'):value==='Not from a computer'?t('notComputer'):value;
+const isEnglish=value=>shown(value)===value;
+const detailText=value=>isEnglish(value)?el('span',{lang:'en'},value):shown(value);
 const state={q:'',os:'',artifact:'',version:'',source:'',order:'',open:'',view:''};
 let rows=[];
 // The names of the files inside archives: {path of the archive: [names]}. They are loaded after the page is shown
@@ -803,11 +797,13 @@ function prepare(row){
 function unpack(row){
   row.packed=row.contents.map(f=>{const names=inside[row.folder+'/'+f[0]];return names&&{names,search:names.map(n=>n.toLowerCase())}});
 }
+// Moves the keyboard to something that is not a control, such as the first new line after "Show all"
+function moveTo(e){if(e){e.tabIndex=-1;e.focus()}}
 // Copies some text, or selects it if the browser does not allow that
 function copier(from,label){
   const b=el('button',{type:'button',className:'copy',ariaLabel:label,title:label},t('copy'));
   b.onclick=async()=>{
-    try{await navigator.clipboard.writeText(from.textContent);b.textContent=t('copied');setTimeout(()=>b.textContent=t('copy'),2000)}
+    try{await navigator.clipboard.writeText(from.textContent);b.textContent=$('said').textContent=t('copied');setTimeout(()=>{b.textContent=t('copy');$('said').textContent=''},2000)}
     catch{getSelection().selectAllChildren(from)}
   };
   return b;
@@ -842,7 +838,7 @@ const passes=(row,skip)=>['os',...FILTERS].every(k=>k===skip||!state[k]||row[k==
 function options(id,rows,key,all){
   const counts=new Map;for(const r of rows)counts.set(r[key],(counts.get(r[key])||0)+1);
   if(state[id]&&!counts.has(state[id]))counts.set(state[id],0);
-  $(id).replaceChildren(el('option',{value:''},all),...[...counts].sort((a,b)=>byAge(a[0],b[0])).map(([v,n])=>el('option',{value:v},`${shown(v)} (${n})`)));
+  $(id).replaceChildren(el('option',{value:''},all),...[...counts].sort((a,b)=>byAge(a[0],b[0])).map(([v,n])=>el('option',{value:v,...(isEnglish(v)&&{lang:'en'})},`${shown(v)} (${n})`)));
   $(id).value=state[id];
 }
 // The tools for this kind of file. The notes about them stay in English
@@ -852,13 +848,13 @@ function tools(row){
     el('span',{className:'meta'},t('toolsNote')+' ',link(t('moreTools'),'https://github.com/Digital-Forensics-Discord-Server/ArtifactParsers')));
 }
 function body(row,found){
-  const detail=(name,value)=>[el('dt',{},name),el('dd',value==='unknown'?{className:'none'}:{},typeof value==='string'?shown(value):value)];
+  const detail=(name,value)=>[el('dt',{},name),el('dd',value==='unknown'?{className:'none'}:{},typeof value==='string'?detailText(value):value)];
   const list=el('ul',{className:'files'}),more=el('button',{className:'more'});
   const files=found.length?found:row.contents.map(file=>({file}));
   const archive=(names,open)=>{
     const part=el('ul',{className:'names'}),all=el('button',{type:'button',className:'copy'},t('showAll',{files:plural(names.length,'files')}));
     const show=n=>part.replaceChildren(...names.slice(0,n).map(name=>el('li',{},name)));
-    all.hidden=names.length<=SHOWN;all.onclick=()=>{show(names.length);all.hidden=true};
+    all.hidden=names.length<=SHOWN;all.onclick=()=>{show(names.length);all.hidden=true;moveTo(part.children[SHOWN])};
     const d=el('details',{open},el('summary',{},t('inside',{files:plural(names.length,open?'matches':'files')})),part,all);
     if(open)show(SHOWN);else d.ontoggle=()=>{if(!part.children.length)show(SHOWN)};
     return d;
@@ -871,27 +867,31 @@ function body(row,found){
   const rest=()=>row.contents.length-list.children.length;
   add(files.slice(0,SHOWN));
   more.textContent=t('showAll',{files:plural(row.contents.length,'files')});more.hidden=!rest();
-  more.onclick=()=>{list.replaceChildren();add(row.contents.map(file=>({file})));more.hidden=true};
+  more.onclick=()=>{
+    const next=found.length?0:SHOWN;
+    list.replaceChildren();add(row.contents.map(file=>({file})));more.hidden=true;list.children[next].querySelector('a').focus();
+  };
   // Works in PowerShell and in Linux and macOS shells
   const command=el('code',{},`git clone --filter=blob:none --sparse ${REPO.slice(0,-1)}.git; cd DFIRArtifactMuseum; git sparse-checkout set '${row.folder}'`);
   return el('div',{className:'body'},el('dl',{},
     ...detail(t('folder'),row.folder),...detail(t('version'),row.os_version),
-    ...detail(t('source'),row.source_url==='unknown'?row.source:link(row.source,row.source_url)),
+    ...detail(t('source'),row.source_url==='unknown'?row.source:link(detailText(row.source),row.source_url)),
     ...detail(t('collected'),row.collected),...detail(t('collectedWith'),row.collected_with),...detail(t('permission'),row.permission),
     ...(row.readme?detail(t('about'),link(t('readme'),REPO+'blob/main/'+url(row.readme))):[]),
     ...(row.tools.length?detail(t('tools'),tools(row)):[]),
     ...(row.folder.includes("'")?[]:detail(t('download'),el('div',{},command,el('br'),copier(command,t('copyCommand')))))),list,more);
 }
+const about=row=>[row.os_version==='unknown'?t('unknownVersion'):detailText(row.os_version),' · ',row.source==='unknown'?t('unknownSource'):detailText(row.source)];
 function item({row,found}){
-  const meta=el('span',{className:'meta'},`${row.os_version==='unknown'?t('unknownVersion'):shown(row.os_version)} · ${row.source==='unknown'?t('unknownSource'):row.source} · ${plural(row.files,'files')}, ${size(row.bytes)}`);
-  const summary=el('summary',{},el('b',{},row.name),meta);
+  const meta=el('span',{className:'meta'},...about(row),` · ${plural(row.files,'files')}, ${size(row.bytes)}`);
+  const summary=el('summary',{},el('b',{lang:'en'},row.name),meta);
   if(found.length)summary.append(el('span',{className:'meta hit'},amount(found)===1?t('matchingFile',{file:[found[0].file[0],...(found[0].names||[])].join(' > ')}):plural(amount(found),'matches')));
   const details=el('details',{},summary);
   const fill=()=>{if(!details.querySelector('.body'))details.append(body(row,found))};
   if(state.open===row.folder){fill();details.open=true}
   details.ontoggle=()=>{if(details.open){fill();state.open=row.folder}else if(state.open===row.folder)state.open='';save()};
-  const go=link(t('openFolder'),REPO+'tree/main/'+url(row.folder));go.className='go';go.ariaLabel=t('openFolderOn',{folder:row.folder});
-  return el('li',{},details,go);
+  const go=link(t('openFolder'),REPO+'tree/main/'+url(row.folder));go.className='go';go.ariaLabel=`${t('openFolder')}: ${row.folder}`;
+  const li=el('li',{},details,go);li.dataset.folder=row.folder;return li;
 }
 // One table for each operating system: artifacts down the side, versions along the top
 function coverage(list){
@@ -900,7 +900,7 @@ function coverage(list){
     const mine=list.filter(r=>r.os===os),names=[...new Set(mine.map(r=>r.name))].sort(natural);
     // Every version gets a column, even if nothing in it matches the search, so that the gaps can be seen
     const versions=state.version?[state.version]:[...new Set(rows.filter(r=>r.os===os).map(r=>r.version))].sort(byAge);
-    const head=v=>el('th',{scope:'col',title:shown(v)},v.startsWith(os+' ')?v.slice(os.length+1):shown(v));
+    const head=v=>el('th',{scope:'col',title:shown(v),...(isEnglish(v)&&{lang:'en'})},v.startsWith(os+' ')?v.slice(os.length+1):shown(v));
     const cell=(name,version)=>{
       const n=mine.filter(r=>r.name===name&&r.version===version).length;
       if(!n)return el('td',{},'–');
@@ -909,7 +909,7 @@ function coverage(list){
     };
     return [el('h2',{},os),el('div',{className:'wide'},el('table',{ariaLabel:os},
       el('thead',{},el('tr',{},el('td',{},t('artifact')),...versions.map(head))),
-      el('tbody',{},...names.map(name=>el('tr',{},el('th',{scope:'row'},name),...versions.map(v=>cell(name,v)))))))];
+      el('tbody',{},...names.map(name=>el('tr',{},el('th',{scope:'row',lang:'en'},name),...versions.map(v=>cell(name,v)))))))];
   });
 }
 // The samples by the date they were added, newest first. A folder is under each date when files were added to it
@@ -921,8 +921,8 @@ function added(list){
   const all=[...days].sort((a,b)=>a[0]<b[0]?1:-1);
   const add=part=>box.append(...part.flatMap(([day,items])=>[el('h2',{},date.format(new Date(day))),el('ul',{className:'asked'},...items.map(([row,n])=>{
     const to=new URLSearchParams({os:row.os,artifact:row.name,version:row.version,open:row.folder});
-    return el('li',{className:'day'},el('div',{},el('h3',{},el('a',{href:'#'+to},row.name)),
-      el('span',{className:'meta'},`${row.os_version==='unknown'?t('unknownVersion'):shown(row.os_version)} · ${row.source==='unknown'?t('unknownSource'):row.source}`)),el('span',{},plural(n,'files')))}))]));
+    return el('li',{className:'day'},el('div',{},el('h3',{},el('a',{href:'#'+to,lang:'en'},row.name)),
+      el('span',{className:'meta'},...about(row))),el('span',{},plural(n,'files')))}))]));
   add(all.slice(0,DATES));
   older.hidden=all.length<=DATES;older.onclick=()=>{const last=box.lastElementChild;add(all.slice(DATES));older.hidden=true;last.nextElementSibling.nextElementSibling.querySelector('a').focus()};
   return [el('p',{},t('newNote')),box,older];
@@ -932,9 +932,13 @@ const form=(fields={})=>REPO+'issues/new?'+new URLSearchParams({template:'sample
 function wanted(list){
   const offer=(text,fields,label)=>el('a',{className:'offer',href:form(fields),...(label&&{ariaLabel:label})},text);
   return [el('p',{},t('wantedNote')),el('ul',{className:'asked'},...list.map(({artifact,versions,details,issue})=>el('li',{},
-    el('div',{},el('h2',{},artifact),el('span',{className:'meta'},versions.join(' · ')),el('span',{className:'meta'},details)),
-    el('div',{className:'links'},offer(t('offer'),{title:`Sample: ${artifact}`,artifact,...(versions.length===1&&{version:versions[0]}),notes:`For issue #${issue}`},t('offerThis',{artifact})),link(t('readIssue',{n:issue}),REPO+'issues/'+issue))))),
+    el('div',{},el('h2',{lang:'en'},artifact),el('span',{className:'meta',lang:'en'},versions.join(' · ')),el('span',{className:'meta',lang:'en'},details)),
+    el('div',{className:'links'},offer(t('offer'),{title:`Sample: ${artifact}`,artifact,...(versions.length===1&&{version:versions[0]}),notes:`For issue #${issue}`},`${t('offer')}: ${artifact}`),link(t('readIssue',{n:issue}),REPO+'issues/'+issue))))),
     el('p',{className:'last'},link(t('offerOther'),form()))];
+}
+// Leaves room for the fixed headings, so that they do not cover the link that the keyboard is on
+function clearHeadings(){
+  for(const box of $('coverage').querySelectorAll('.wide')){const c=box.querySelector('thead td');box.style.scrollPadding=`${c.offsetHeight+4}px 4px 4px ${c.offsetWidth+4}px`}
 }
 function drawWanted(words){
   const list=(asked||[]).filter(w=>{const text=[w.artifact,...w.versions,w.details].join('\n').toLowerCase();return words.every(x=>has(text,x))});
@@ -986,7 +990,20 @@ function draw(){
   $('list').replaceChildren(...table||fresh?[]:list.map(item));
   $('added').replaceChildren(...fresh?added(list.map(h=>h.row)):[]);
   $('coverage').replaceChildren(...table?[el('p',{},t('coverageNote')),...coverage(list.map(h=>h.row))]:[]);
+  clearHeadings();
   save();
+}
+// Draws the page again when more data arrives, and puts the keyboard back where it was
+function redraw(){
+  const e=document.activeElement,box=e.closest('#systems,#list,#coverage,#added'),folder=e.closest('[data-folder]')?.dataset.folder;
+  const name=x=>x.getAttribute('href')||x.ariaLabel||x.firstChild?.textContent,old=box&&name(e);
+  draw();
+  if(!box)return;
+  const part=folder?[...box.children].find(x=>x.dataset.folder===folder):box;
+  const same=e.tagName==='SUMMARY'?null:[...part?.querySelectorAll('a,button')||[]].find(x=>name(x)===old);
+  same?.focus({preventScroll:true});
+  // It may be inside a sample that is closed now
+  if(document.activeElement!==same||!same)part?.querySelector('summary')?.focus({preventScroll:true});
 }
 function total(){$('total').textContent=t('total',{files:plural(rows.reduce((n,r)=>n+r.files,0),'files'),folders:plural(rows.length,'folders')})}
 function speak(){
@@ -1037,6 +1054,7 @@ function start(data){
   for(const k of [...FILTERS,'order'])$(k).onchange=()=>{state[k]=$(k).value;draw()};
   $('clear').onclick=()=>{for(const k in state)if(k!=='order'&&k!=='view')state[k]='';$('q').value='';draw();$('q').focus()};
   for(const b of $('views').children)b.onclick=()=>{state.view=b.value;draw()};
+  addEventListener('resize',clearHeadings);
   addEventListener('hashchange',()=>{
     const before=state.view;load();draw();
     // A number in the table or a new sample was selected, or the visitor went back to the table
@@ -1054,7 +1072,7 @@ function start(data){
   addEventListener('drop',e=>{if(files(e)){e.preventDefault();body.classList.remove('drop');check(e.dataTransfer.files);scrollTo({top:0})}});
   read('asked','wanted.json').then(list=>{asked=list;if(state.view==='wanted')draw()})
     .catch(e=>{console.error(e);askedError=true;if(state.view==='wanted')draw()});
-  read('packed','inside.json').then(names=>{inside=names;rows.forEach(unpack);const seen=opened();if(state.q||state.open)draw();if(!seen)scroll()})
+  read('packed','inside.json').then(names=>{inside=names;rows.forEach(unpack);const seen=opened();if(state.q||state.open)redraw();if(!seen)scroll()})
     .catch(e=>{console.error(e);$('insideError').hidden=false});
 }
 // The button follows the device until the visitor makes a choice
