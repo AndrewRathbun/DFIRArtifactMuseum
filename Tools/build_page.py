@@ -14,15 +14,19 @@ but the page is still written.
 
 wanted.json is a copy of Tools/wanted.json, the samples that people are asked for.
 
+The tools shown for a sample come from Tools/parsers.json. A folder's tools are also used for the
+folders inside it, unless one of those has its own. Folders under "none" have no tools.
+
 The dates when samples were added come from the history in Git. They are left out, and the page has
 no list of new samples, if this is not a clone with the full history. The files themselves are not needed:
   git clone --filter=blob:none https://github.com/AndrewRathbun/DFIRArtifactMuseum.git
 
-Exits with 1, and writes nothing, if a sample has no hash, a listed file does not exist or
-Tools/wanted.json has a mistake.
+Exits with 1, and writes nothing, if a sample has no hash, a listed file does not exist, or
+Tools/wanted.json or Tools/parsers.json has a mistake.
 Only the Python standard library is used.
 """
 import json
+import re
 import subprocess
 import sys
 import zipfile
@@ -37,6 +41,9 @@ from sha256_lists import LIST, artifact_files, artifact_folders, read_list
 PAGE = Path(__file__).parent / "page" / "index.html"
 PLACES = {name: f'<script type="application/json" id="{name}"></script>' for name in ("data", "packed", "asked")}
 WANTED = "Tools/wanted.json"
+PARSERS = "Tools/parsers.json"
+RUNS = ("command line", "desktop app", "web interface")
+STATUSES = ("alpha", "archived")
 
 
 def readme(root, folder):
@@ -197,6 +204,51 @@ def read_wanted(root):
     return wanted, problems
 
 
+def add_tools(root, rows):
+    """Give each row the tools for its files: [{name, url, runs, status, note}, ...]. Returns a list of mistakes.
+
+    The file is optional, and so are status and note.
+    """
+    for row in rows:
+        row["tools"] = []
+    path = root / PARSERS
+    if not path.is_file():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        tools, folders, none = data["tools"], data["folders"], data["none"]
+        entries = {folder: [x if isinstance(x, dict) else {"tool": x} for x in names]
+                   for folder, names in folders.items()}
+        used = {x["tool"] for names in entries.values() for x in names}
+        problems = []
+        for name, tool in tools.items():
+            if not (set(tool) - {"status"} == {"url", "runs"} and re.fullmatch(r"https://\S+", tool["url"])
+                    and tool["runs"] and set(tool["runs"]) <= set(RUNS) and tool.get("status", "alpha") in STATUSES):
+                problems.append(f"{name} needs a url (https), runs ({' or '.join(RUNS)}) "
+                                f"and, if it has one, a status ({' or '.join(STATUSES)})")
+        problems += [f"{name} is not used by any folder" for name in tools if name not in used]
+        for folder, names in entries.items():
+            if not names or any(set(x) - {"note"} != {"tool"} or not isinstance(x.get("note", ""), str) for x in names):
+                problems.append(f"{folder} needs a list of tools, each a name or a tool and a note")
+            problems += [f"{folder}: {x['tool']} is not under tools" for x in names if x["tool"] not in tools]
+        here = [row["folder"] for row in rows]
+        problems += [f"{folder} has no samples" for folder in entries
+                     if not any(f"{x}/".startswith(f"{folder}/") for x in here)]
+        problems += [f"{folder} has no samples" for folder in none if folder not in here]
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        return [f"{PARSERS}: {type(error).__name__}: {error}"]
+    if problems:
+        return [f"{PARSERS}: {p}" for p in problems]
+    for row in rows:
+        folder = "" if row["folder"] in none else row["folder"]
+        while folder and folder not in entries:
+            folder = folder.rpartition("/")[0]
+        for entry in entries.get(folder, []):
+            note = {"note": entry["note"]} if "note" in entry else {}
+            row["tools"].append({"name": entry["tool"], **tools[entry["tool"]], **note})
+    return []
+
+
 def main(args, root=Path(".")):
     if len(args) not in (1, 2) or args[0].startswith("-") or args[1:] not in ([], ["--one-file"]):
         print(__doc__)
@@ -204,6 +256,8 @@ def main(args, root=Path(".")):
     rows, problems = collect(root)
     wanted, mistakes = read_wanted(root)
     problems += mistakes
+    if rows and not problems:
+        problems += add_tools(root, rows)
     for problem in problems:
         catalog.show("PROBLEM", problem)
     if problems or not rows:
@@ -226,7 +280,7 @@ def main(args, root=Path(".")):
     (out / "index.html").write_bytes(page.encode("utf-8"))
     print(f"{len(rows)} folders, {sum(r['files'] for r in rows)} samples written to {out}, "
           f"{len(inside)} archives listed, {len(missed)} not listed, "
-          f"{dated} samples with a date")
+          f"{dated} samples with a date, {sum(bool(r['tools']) for r in rows)} folders with tools")
     return 0
 
 

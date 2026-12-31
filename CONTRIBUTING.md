@@ -118,6 +118,19 @@ If your pull request moves, renames or removes a folder, please run this yoursel
 
 The samples under Wanted on the live page come from [Tools/wanted.json](Tools/wanted.json). Each one belongs to an open issue. If your pull request adds a wanted sample, remove its entry or the versions you added. Maintainers can add new entries.
 
+## The Tools List
+
+The tools shown with a sample on the live page come from [Tools/parsers.json](Tools/parsers.json). You do not need to change it to add a sample. New samples get the tools that are listed for the folder they are in.
+
+To add a tool, add it under `tools`, then under each folder it is for. The same rules apply to every tool:
+
+* It is free, and its source code is public
+* Its own documentation or code shows that it is made for that kind of file
+* `runs` is `command line`, `desktop app` or `web interface`, and can have more than one
+* `status` is `alpha` if its authors call it that, or `archived` if its repository is archived
+
+If a tool only reads some of the files, use a note: `{"tool": "Name", "note": "Reads ..."}`. A folder with its own list does not also use the list of the folder above it. Many of the tools were found through [ArtifactParsers](https://github.com/Digital-Forensics-Discord-Server/ArtifactParsers).
+
 ## Opening a Pull Request
 
 1. Keep each pull request to one artifact or topic.

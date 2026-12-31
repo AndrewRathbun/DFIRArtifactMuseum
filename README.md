@@ -38,6 +38,7 @@ The DFIR Artifact Museum is a community-driven archive of DFIR-related artifacts
 * Select New to see which samples were added last
 * Select Wanted to see which samples the museum is looking for, and offer one
 * See the size and SHA-256 of each file, and download it
+* Find free tools for a sample, or search for a tool by name to see samples to test it on
 
 The page is updated after every change to the museum. "Unknown" means that the detail is not recorded.
 
