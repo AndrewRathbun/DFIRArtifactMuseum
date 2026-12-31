@@ -36,7 +36,7 @@ The DFIR Artifact Museum is a community-driven archive of DFIR-related artifacts
 * Filter by operating system, artifact, version and source
 * Select Coverage to see which artifacts the museum has for each version, and where the gaps are
 * Select New to see which samples were added last
-* Select Wanted to see which samples the museum is looking for, and offer one
+* Select Artifact Bounty to see which samples the museum is looking for, and offer one (there is no cash reward)
 * See the size and SHA-256 of each file, and download it
 * Find free tools for a sample, or search for a tool by name to see samples to test it on
 
