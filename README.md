@@ -44,6 +44,8 @@ The page is updated after every change to the museum. "Unknown" means that the d
 
 The catalog is also in this repository, as a [spreadsheet file](catalog.csv) and as a [list with links](catalog.md).
 
+To use the catalog in your own tool or script, read [the guide to samples.json](Tools/samples-json.md).
+
 ### Downloading Samples
 
 To download one file, find it on the [live page](https://andrewrathbun.github.io/DFIRArtifactMuseum/), open its folder in the list and select the file name. If a text file opens in the browser instead, save it from there.

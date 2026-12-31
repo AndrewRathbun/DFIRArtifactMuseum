@@ -41,15 +41,50 @@ class BuildPageTest(unittest.TestCase):
             code = build_page.main([str(self.out), *extra], self.root)
         return code, out.getvalue()
 
+    def samples(self):
+        return json.loads((self.out / "samples.json").read_text(encoding="utf-8"))["samples"]
+
     def test_every_sample_has_its_size_and_hash(self):
         self.assertEqual(self.build()[0], 0)
-        rows = {r["folder"]: r for r in json.loads((self.out / "samples.json").read_text(encoding="utf-8"))}
+        rows = {r["folder"]: r for r in self.samples()}
         row = rows["Windows/Prefetch/Win11/TestVM"]
         self.assertEqual(row["contents"], [
             ["Inner/a&b.pf", 5, "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5"]])
         self.assertEqual((row["readme"], row["title"], row["os_version"]),
                          ("Windows/Prefetch/README.md", "Prefetch", "Windows 11"))
         self.assertEqual(rows["Windows/Prefetch/Win10"]["contents"][0][:2], ["b.pf", 1])
+
+    # Other tools rely on these. If one is removed, renamed, or changes its type or meaning, change VERSION too
+    FIELDS = {1: {
+        "file": {"version": int, "samples": list},
+        "entry": {"folder": str, "os": str, "title": str, "artifact": str, "os_version": str, "source": str,
+                  "source_url": str, "collected": str, "collected_with": str, "permission": str, "files": int,
+                  "bytes": int, "link": str, "readme": str, "contents": list, "tools": list, "added": list},
+        "tool": {"name": str, "url": str, "runs": list, "status": str, "note": str}}}
+
+    def test_samples_json_keeps_the_fields_of_its_version(self):
+        with mock.patch.object(build_page, "dates_added", return_value={"Windows/Prefetch/Win10/b.pf": "2024-01-01"}):
+            self.tools({"Windows/Prefetch": ["PECmd", {"tool": "Other", "note": "x"}]})
+        data = json.loads((self.out / "samples.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["version"], build_page.VERSION)
+        fields = self.FIELDS[build_page.VERSION]
+        entry = next(x for x in data["samples"] if x["folder"] == "Windows/Prefetch/Win10")
+        tool = next(x for x in entry["tools"] if x["name"] == "Other")
+        for name, found in (("file", data), ("entry", entry), ("tool", tool)):
+            for field, kind in fields[name].items():
+                with self.subTest(name, field=field):
+                    self.assertIs(type(found.get(field)), kind)
+        self.assertEqual([[type(x) for x in file] for file in entry["contents"]], [[str, int, str]])
+        self.assertEqual(entry["added"], [["2024-01-01", 1]])
+
+        # The guide has the same fields, and any new ones
+        guide = (Path(build_page.__file__).parent / "samples-json.md").read_text(encoding="utf-8")
+        self.assertIn(f"The version of this format, now {build_page.VERSION} |", guide)
+        tables = [re.findall(r"^\| `(\w+)` \| (\w+) \|", part, re.M) for part in guide.split("| Field |")[1:]]
+        self.assertEqual(len(tables), len(fields))
+        kinds = {int: "number", str: "text", list: "list"}
+        for name, found, table in zip(fields, (data, entry, tool), tables):
+            self.assertEqual(dict(table), {field: kinds[type(value)] for field, value in found.items()}, name)
 
     def test_one_file_holds_the_same_data(self):
         self.add(catalog.SOURCES, json.dumps({"sources": {"TestVM": {"source": "</script><b>"}}, "folders": {}}))
@@ -120,7 +155,7 @@ class BuildPageTest(unittest.TestCase):
         sha256_lists.write_list(self.root / "Windows" / "Prefetch")
         code, out = self.build()
         self.assertEqual(code, 0)
-        rows = json.loads((self.out / "samples.json").read_text(encoding="utf-8"))
+        rows = self.samples()
         return {r["folder"].replace("Windows/Prefetch/", ""): r["added"] for r in rows}, out
 
     @unittest.skipUnless(shutil.which("git"), "Git is not installed")
@@ -192,7 +227,7 @@ class BuildPageTest(unittest.TestCase):
         """Build with a list of tools. Returns the exit code, what was printed, and the tools of each folder."""
         self.add(build_page.PARSERS, json.dumps({"tools": tools or self.TOOLS, "folders": folders, "none": none}))
         code, out = self.build()
-        rows = json.loads((self.out / "samples.json").read_text(encoding="utf-8")) if code == 0 else []
+        rows = self.samples() if code == 0 else []
         return code, out, {r["folder"]: [x["name"] for x in r["tools"]] for r in rows}
 
     def test_tools_come_from_the_nearest_folder(self):
@@ -201,7 +236,7 @@ class BuildPageTest(unittest.TestCase):
         self.assertEqual(found, {"Windows/Prefetch/Win10": ["PECmd"],
                                  "Windows/Prefetch/Win11/TestVM": ["Other", "PECmd"]})
         self.assertIn("2 folders with tools", out)
-        rows = json.loads((self.out / "samples.json").read_text(encoding="utf-8"))
+        rows = self.samples()
         self.assertEqual(next(r for r in rows if "Win11" in r["folder"])["tools"], [
             {"name": "Other", **self.TOOLS["Other"]},
             {"name": "PECmd", **self.TOOLS["PECmd"], "note": "</script>"}])
@@ -216,7 +251,7 @@ class BuildPageTest(unittest.TestCase):
 
     def test_tools_are_optional(self):
         self.assertEqual(self.build()[0], 0)
-        self.assertEqual({len(r["tools"]) for r in json.loads((self.out / "samples.json").read_text())}, {0})
+        self.assertEqual({len(r["tools"]) for r in self.samples()}, {0})
 
     def test_mistakes_in_the_tools_write_nothing(self):
         both = {"Windows/Prefetch": ["PECmd", "Other"]}
