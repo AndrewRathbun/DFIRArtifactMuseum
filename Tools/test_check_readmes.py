@@ -84,6 +84,11 @@ class Readmes(unittest.TestCase):
         self.assertEqual([p.split()[2] for p in problems], [gone])
         self.assertEqual((unchecked, asked), ([], [github + "issues/1"]))
 
+    def test_links_to_tools_are_checked(self):
+        self.put(c.PARSERS, '{"tools": {"A": {"url": "https://x.test/gone"}, "B": {"url": "https://x.test/ok"}}}')
+        _, problems, _ = c.check_web(self.root, lambda u: 404 if u.endswith("gone") else 200)
+        self.assertEqual(problems, ["BROKEN LINK  https://x.test/gone (404) in Tools/parsers.json"])
+
     def test_a_bad_address_is_reported(self):
         self.assertIsInstance(c.status("http://[bad"), str)
 

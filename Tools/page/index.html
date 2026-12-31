@@ -82,6 +82,9 @@ summary b{font-size:17px;font-weight:600}
 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 20px;margin:0 0 16px;font-size:15px}
 dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
 .none{color:var(--soft);font-style:italic}
+.tools li{padding:0 0 4px}
+.tools span{color:var(--soft);margin-left:10px}
+.tools .note{display:block;margin:0}
 .files{background:var(--field);border-radius:6px;padding:4px 16px}
 .files li{padding:10px 0;border-bottom:1px solid var(--line)}
 .files li:last-child{border:0}
@@ -200,6 +203,14 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "collectedWith": "Collected with",
  "permission": "Permission",
  "about": "About this artifact",
+ "tools": "Tools",
+ "toolsNote": "These tools are made for this kind of file. A tool may not have been tested on this sample.",
+ "moreTools": "More tools",
+ "runsCli": "command line",
+ "runsGui": "desktop app",
+ "runsWeb": "web interface",
+ "alpha": "alpha version",
+ "archived": "no longer updated",
  "readme": "Read the README",
  "openFolder": "Open folder",
  "openFolderOn": "Open folder {folder} on GitHub",
@@ -290,6 +301,14 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "collectedWith": "Recopilado con",
  "permission": "Permiso",
  "about": "Sobre este artefacto",
+ "tools": "Herramientas",
+ "toolsNote": "Estas herramientas están hechas para este tipo de archivo. Es posible que alguna no se haya probado con esta muestra.",
+ "moreTools": "Más herramientas",
+ "runsCli": "línea de comandos",
+ "runsGui": "aplicación de escritorio",
+ "runsWeb": "interfaz web",
+ "alpha": "versión alfa",
+ "archived": "ya no se actualiza",
  "readme": "Leer el README",
  "openFolder": "Abrir carpeta",
  "openFolderOn": "Abrir la carpeta {folder} en GitHub",
@@ -380,6 +399,14 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "collectedWith": "Collecté avec",
  "permission": "Autorisation",
  "about": "À propos de cet artefact",
+ "tools": "Outils",
+ "toolsNote": "Ces outils sont conçus pour ce type de fichier. Un outil n'a peut-être pas été testé sur cet échantillon.",
+ "moreTools": "Plus d'outils",
+ "runsCli": "ligne de commande",
+ "runsGui": "application de bureau",
+ "runsWeb": "interface web",
+ "alpha": "version alpha",
+ "archived": "n'est plus mis à jour",
  "readme": "Lire le README",
  "openFolder": "Ouvrir le dossier",
  "openFolderOn": "Ouvrir le dossier {folder} sur GitHub",
@@ -470,6 +497,14 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "collectedWith": "Gesichert mit",
  "permission": "Erlaubnis",
  "about": "Über dieses Artefakt",
+ "tools": "Werkzeuge",
+ "toolsNote": "Diese Werkzeuge sind für diese Art von Datei gedacht. Ein Werkzeug wurde möglicherweise nicht mit diesem Beispiel getestet.",
+ "moreTools": "Weitere Werkzeuge",
+ "runsCli": "Kommandozeile",
+ "runsGui": "Desktop-Programm",
+ "runsWeb": "Weboberfläche",
+ "alpha": "Alpha-Version",
+ "archived": "wird nicht mehr aktualisiert",
  "readme": "README lesen",
  "openFolder": "Ordner öffnen",
  "openFolderOn": "Ordner {folder} auf GitHub öffnen",
@@ -560,6 +595,14 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "collectedWith": "Coletado com",
  "permission": "Permissão",
  "about": "Sobre este artefato",
+ "tools": "Ferramentas",
+ "toolsNote": "Estas ferramentas são feitas para este tipo de arquivo. Uma ferramenta pode não ter sido testada com esta amostra.",
+ "moreTools": "Mais ferramentas",
+ "runsCli": "linha de comando",
+ "runsGui": "aplicativo de desktop",
+ "runsWeb": "interface web",
+ "alpha": "versão alfa",
+ "archived": "não é mais atualizada",
  "readme": "Ler o README",
  "openFolder": "Abrir pasta",
  "openFolderOn": "Abrir a pasta {folder} no GitHub",
@@ -650,6 +693,14 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "collectedWith": "収集ツール",
  "permission": "許可",
  "about": "このアーティファクトについて",
+ "tools": "ツール",
+ "toolsNote": "この種類のファイル用のツールです。このサンプルでの動作は確認されていない場合があります。",
+ "moreTools": "その他のツール",
+ "runsCli": "コマンドライン",
+ "runsGui": "デスクトップアプリ",
+ "runsWeb": "ウェブ画面",
+ "alpha": "アルファ版",
+ "archived": "更新終了",
  "readme": "README を読む",
  "openFolder": "フォルダーを開く",
  "openFolderOn": "GitHub でフォルダー {folder} を開く",
@@ -770,10 +821,10 @@ function has(text,w){
   if(!numbers.has(w))numbers.set(w,new RegExp(`(?<!\\d)${w}(?!\\d)`));
   return numbers.get(w).test(text);
 }
-// Every word must match the folder's details or one file. Returns the matching files, or null for no match.
+// Every word must match the folder's details, the whole name of a tool for it, or one file. Returns the matching files, or null for no match.
 // Each one is {file, names}. The names are the matches inside an archive, and are missing if the file itself matches
 function match(row,words){
-  const rest=words.filter(w=>!has(row.text,w));
+  const rest=words.filter(w=>!has(row.text,w)&&!row.tools.some(x=>x.name.toLowerCase()===w));
   if(!rest.length)return [];
   const found=[];
   row.contents.forEach((file,i)=>{
@@ -793,6 +844,12 @@ function options(id,rows,key,all){
   if(state[id]&&!counts.has(state[id]))counts.set(state[id],0);
   $(id).replaceChildren(el('option',{value:''},all),...[...counts].sort((a,b)=>byAge(a[0],b[0])).map(([v,n])=>el('option',{value:v},`${shown(v)} (${n})`)));
   $(id).value=state[id];
+}
+// The tools for this kind of file. The notes about them stay in English
+function tools(row){
+  const about=x=>[...x.runs.map(r=>t({'command line':'runsCli','desktop app':'runsGui','web interface':'runsWeb'}[r])),...(x.status?[t(x.status==='alpha'?'alpha':'archived')]:[])].join(', ');
+  return el('div',{},el('ul',{className:'tools'},...row.tools.map(x=>el('li',{},link(x.name,x.url),el('span',{},about(x)),...(x.note?[el('span',{className:'note',lang:'en'},x.note)]:[])))),
+    el('span',{className:'meta'},t('toolsNote')+' ',link(t('moreTools'),'https://github.com/Digital-Forensics-Discord-Server/ArtifactParsers')));
 }
 function body(row,found){
   const detail=(name,value)=>[el('dt',{},name),el('dd',value==='unknown'?{className:'none'}:{},typeof value==='string'?shown(value):value)];
@@ -822,6 +879,7 @@ function body(row,found){
     ...detail(t('source'),row.source_url==='unknown'?row.source:link(row.source,row.source_url)),
     ...detail(t('collected'),row.collected),...detail(t('collectedWith'),row.collected_with),...detail(t('permission'),row.permission),
     ...(row.readme?detail(t('about'),link(t('readme'),REPO+'blob/main/'+url(row.readme))):[]),
+    ...(row.tools.length?detail(t('tools'),tools(row)):[]),
     ...(row.folder.includes("'")?[]:detail(t('download'),el('div',{},command,el('br'),copier(command,t('copyCommand')))))),list,more);
 }
 function item({row,found}){

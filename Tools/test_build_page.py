@@ -185,6 +185,66 @@ class BuildPageTest(unittest.TestCase):
         self.assertEqual(problems, [])
         self.assertTrue(all(len(json.dumps(entry)) < 1000 for entry in wanted))
 
+    TOOLS = {"PECmd": {"url": "https://x.test/PECmd", "runs": ["command line"]},
+             "Other": {"url": "https://x.test/Other", "runs": ["desktop app", "web interface"], "status": "alpha"}}
+
+    def tools(self, folders, none=(), tools=None):
+        """Build with a list of tools. Returns the exit code, what was printed, and the tools of each folder."""
+        self.add(build_page.PARSERS, json.dumps({"tools": tools or self.TOOLS, "folders": folders, "none": none}))
+        code, out = self.build()
+        rows = json.loads((self.out / "samples.json").read_text(encoding="utf-8")) if code == 0 else []
+        return code, out, {r["folder"]: [x["name"] for x in r["tools"]] for r in rows}
+
+    def test_tools_come_from_the_nearest_folder(self):
+        code, out, found = self.tools({"Windows/Prefetch": ["PECmd"], "Windows/Prefetch/Win11": [
+            "Other", {"tool": "PECmd", "note": "</script>"}]})
+        self.assertEqual(found, {"Windows/Prefetch/Win10": ["PECmd"],
+                                 "Windows/Prefetch/Win11/TestVM": ["Other", "PECmd"]})
+        self.assertIn("2 folders with tools", out)
+        rows = json.loads((self.out / "samples.json").read_text(encoding="utf-8"))
+        self.assertEqual(next(r for r in rows if "Win11" in r["folder"])["tools"], [
+            {"name": "Other", **self.TOOLS["Other"]},
+            {"name": "PECmd", **self.TOOLS["PECmd"], "note": "</script>"}])
+
+    def test_a_folder_without_tools(self):
+        self.add("Windows/Prefetch/Win10/TestVM/c.pf", "3")
+        sha256_lists.write_list(self.root / "Windows" / "Prefetch")
+        only = {"Other": self.TOOLS["Other"]}
+        found = self.tools({"Windows/Prefetch": ["Other"]}, ["Windows/Prefetch/Win10"], only)[2]
+        self.assertEqual(found, {"Windows/Prefetch/Win10": [], "Windows/Prefetch/Win10/TestVM": ["Other"],
+                                 "Windows/Prefetch/Win11/TestVM": ["Other"]})
+
+    def test_tools_are_optional(self):
+        self.assertEqual(self.build()[0], 0)
+        self.assertEqual({len(r["tools"]) for r in json.loads((self.out / "samples.json").read_text())}, {0})
+
+    def test_mistakes_in_the_tools_write_nothing(self):
+        both = {"Windows/Prefetch": ["PECmd", "Other"]}
+        changed = [{"url": "http://x.test"}, {"url": 1}, {"runs": []}, {"runs": ["phone"]}, {"status": "good"}, {"other": 1}]
+        cases = [(both, (), {**self.TOOLS, "PECmd": {**self.TOOLS["PECmd"], **c}}, "PECmd") for c in changed]
+        cases += [({"Windows/Prefetch": ["PECmd"]}, (), None, "Other is not used"),
+                  ({"Windows/Prefetch": ["PECmd", "Other", "Gone"]}, (), None, "Gone is not under tools"),
+                  ({**both, "Windows/Prefetch/Win1": ["PECmd"]}, (), None, "Windows/Prefetch/Win1 has no samples"),
+                  ({**both, "Windows/Prefetch/Win10": []}, (), None, "Windows/Prefetch/Win10 needs a list"),
+                  ({"Windows/Prefetch": ["Other", {"tool": "PECmd", "note": 1}]}, (), None, "needs a list"),
+                  (both, ["Windows/Prefetch"], None, "Windows/Prefetch has no samples")]
+        for folders, none, tools, expected in cases:
+            with self.subTest(expected, tools=tools):
+                code, out, _ = self.tools(folders, none, tools)
+                self.assertEqual(code, 1)
+                self.assertRegex(out, f"{build_page.PARSERS}: .*{re.escape(expected)}|{build_page.PARSERS}: TypeError")
+        for text in ("{", "[]", "{}", '{"tools": [], "folders": {}, "none": []}'):
+            with self.subTest(text):
+                self.add(build_page.PARSERS, text)
+                self.assertEqual(self.build()[0], 1)
+        self.assertFalse(self.out.exists())
+
+    def test_the_page_has_words_for_every_kind_of_tool(self):
+        page = build_page.PAGE.read_text(encoding="utf-8")
+        for kind in build_page.RUNS:
+            key = re.search(f"'{kind}':'(\\w+)'", page)[1]
+            self.assertIn(f'"{key}":', page)
+
     def test_the_page_fills_in_fields_that_the_form_has(self):
         form = Path(__file__).parents[1] / ".github" / "ISSUE_TEMPLATE" / "sample.yml"
         ids = set(re.findall(r"^    id: (\w+)$", form.read_text(encoding="utf-8"), re.M))

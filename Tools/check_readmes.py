@@ -2,7 +2,7 @@
 
 Usage, from the root of the repository:
   python Tools/check_readmes.py          every folder has a README, and links to files in the museum work
-  python Tools/check_readmes.py --web    links to websites work (needs an internet connection)
+  python Tools/check_readmes.py --web    links to websites work, also those in Tools/parsers.json (needs an internet connection)
 
 A README is needed in each operating system folder, such as Windows, and in each
 artifact folder, such as Windows/LNK.
@@ -14,6 +14,7 @@ Exits with 1 if there is a problem. A website that refuses automated checks, is
 busy or does not answer is listed as NOT CHECKED, which is not a problem.
 Only the Python standard library is used.
 """
+import json
 import re
 import sys
 import urllib.error
@@ -23,6 +24,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urldefrag
 
 NOT_ARTIFACTS = {"Tools"}
+PARSERS = "Tools/parsers.json"
 FENCE = re.compile(r"^ {0,3}(```|~~~).*?^ {0,3}\1[^\n]*$", re.S | re.M)
 INLINE_CODE = re.compile(r"(?<!`)(`+)(?!`)[^\n]+?(?<!`)\1(?!`)")
 # [text](target "title"), where the target may hold one level of brackets
@@ -56,6 +58,13 @@ def markdown_links(root, paths):
             text = (root / name).read_bytes().decode("utf-8", "replace")
             for link in links(text):
                 yield name, link
+
+
+def tool_links(root):
+    """The links to the tools that the live page shows. build_page.py checks the file itself."""
+    if (root / PARSERS).is_file():
+        for tool in json.loads((root / PARSERS).read_text(encoding="utf-8"))["tools"].values():
+            yield PARSERS, tool["url"]
 
 
 def missing_readmes(paths):
@@ -113,7 +122,7 @@ def status(url):
 
 def check_web(root, get=status):
     pages, paths = {}, repository_paths(root)
-    for name, link in markdown_links(root, paths):
+    for name, link in [*markdown_links(root, paths), *tool_links(root)]:
         if link.lower().startswith(("http://", "https://")):
             pages.setdefault(urldefrag(link)[0], []).append(name)
 
