@@ -155,7 +155,7 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
 <label><span data-t="source">Source</span><select id="source"></select></label>
 <label id="orderBy"><span data-t="order">Order</span><select id="order"><option value="" data-t="byName">By name</option><option value="files" data-t="mostFiles">Most files first</option><option value="bytes" data-t="largest">Largest first</option></select></label>
 </div>
-<div class="state"><p id="count" role="status" tabindex="-1">Loading the list of samples…</p><button id="clear" data-t="clear" hidden>Clear search and filters</button><div id="views" class="views" role="group" aria-label="View"><button type="button" value="" data-t="viewList">List</button><button type="button" value="coverage" data-t="viewCoverage">Coverage</button><button id="new" type="button" value="new" data-t="viewNew">New</button><button type="button" value="wanted" data-t="viewWanted">Wanted</button></div></div>
+<div class="state"><p id="count" role="status" tabindex="-1">Loading the list of samples…</p><button id="clear" data-t="clear" hidden>Clear search and filters</button><div id="views" class="views" role="group" aria-label="View"><button type="button" value="" data-t="viewList">List</button><button type="button" value="coverage" data-t="viewCoverage">Coverage</button><button id="new" type="button" value="new" data-t="viewNew">New</button><button type="button" value="wanted" data-t="viewWanted">Artifact Bounty</button></div></div>
 <p id="insideError" data-t="insideError" hidden>The files inside archives could not be searched.</p>
 <ul id="list"></ul>
 <div id="coverage" class="tables" hidden></div>
@@ -245,15 +245,15 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewNew": "New",
  "newNote": "The newest samples come first. The dates show when samples were added to the museum, not when they were collected.",
  "showOlder": "Show older samples",
- "viewWanted": "Wanted",
- "wantedNote": "These are samples the museum is looking for. If you have one, or can make one on a test computer, please offer it. You do not need to know Git.",
+ "viewWanted": "Artifact Bounty",
+ "wantedNote": "These are samples the museum is looking for. If you have one, or can make one on a test computer, please offer it. You do not need to know Git. There is no cash reward.",
  "offer": "Offer this sample",
  "offerThis": "Offer a sample of {artifact}",
  "readIssue": "Read issue {n}",
  "offerOther": "Offer a different sample",
- "wantedError": "The list of wanted samples could not be loaded.",
+ "wantedError": "The bounty list could not be loaded.",
  "wanted": {"one": "{n} sample wanted", "other": "{n} samples wanted"},
- "wantedEmpty": "Nothing on the wanted list matches.",
+ "wantedEmpty": "Nothing on the bounty list matches.",
  "coverageCell": "{artifact}, {version}: {folders}",
  "files": {
   "one": "{n} file",
@@ -343,8 +343,8 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewNew": "Nuevas",
  "newNote": "Las muestras más recientes aparecen primero. Las fechas indican cuándo se añadieron las muestras al museo, no cuándo se recopilaron.",
  "showOlder": "Mostrar muestras más antiguas",
- "viewWanted": "Se buscan",
- "wantedNote": "Estas son las muestras que busca el museo. Si tienes alguna, o puedes crearla en un equipo de pruebas, ofrécela. No necesitas saber usar Git.",
+ "viewWanted": "Artifact Bounty",
+ "wantedNote": "Estas son las muestras que busca el museo. Si tienes alguna, o puedes crearla en un equipo de pruebas, ofrécela. No necesitas saber usar Git. No hay recompensa en dinero.",
  "offer": "Ofrecer esta muestra",
  "offerThis": "Ofrecer una muestra de {artifact}",
  "readIssue": "Leer la incidencia {n}",
@@ -441,8 +441,8 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewNew": "Nouveaux",
  "newNote": "Les échantillons les plus récents apparaissent en premier. Les dates indiquent quand les échantillons ont été ajoutés au musée, et non quand ils ont été collectés.",
  "showOlder": "Afficher les échantillons plus anciens",
- "viewWanted": "Recherchés",
- "wantedNote": "Voici les échantillons que le musée recherche. Si vous en avez un, ou si vous pouvez en créer un sur un ordinateur de test, proposez-le. Il n'est pas nécessaire de connaître Git.",
+ "viewWanted": "Artifact Bounty",
+ "wantedNote": "Voici les échantillons que le musée recherche. Si vous en avez un, ou si vous pouvez en créer un sur un ordinateur de test, proposez-le. Il n'est pas nécessaire de connaître Git. Il n'y a pas de récompense en argent.",
  "offer": "Proposer cet échantillon",
  "offerThis": "Proposer un échantillon de {artifact}",
  "readIssue": "Lire le ticket {n}",
@@ -539,8 +539,8 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewNew": "Neu",
  "newNote": "Die neuesten Beispiele stehen oben. Die Daten zeigen, wann Beispiele zum Museum hinzugefügt wurden, nicht wann sie gesichert wurden.",
  "showOlder": "Ältere Beispiele anzeigen",
- "viewWanted": "Gesucht",
- "wantedNote": "Diese Beispiele sucht das Museum. Wenn Sie eines haben oder auf einem Testcomputer erstellen können, bieten Sie es bitte an. Git-Kenntnisse sind nicht nötig.",
+ "viewWanted": "Artifact Bounty",
+ "wantedNote": "Diese Beispiele sucht das Museum. Wenn Sie eines haben oder auf einem Testcomputer erstellen können, bieten Sie es bitte an. Git-Kenntnisse sind nicht nötig. Es gibt keine Geldprämie.",
  "offer": "Dieses Beispiel anbieten",
  "offerThis": "Ein Beispiel für {artifact} anbieten",
  "readIssue": "Issue {n} lesen",
@@ -637,8 +637,8 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewNew": "Novas",
  "newNote": "As amostras mais recentes aparecem primeiro. As datas mostram quando as amostras foram adicionadas ao museu, não quando foram coletadas.",
  "showOlder": "Mostrar amostras mais antigas",
- "viewWanted": "Procuradas",
- "wantedNote": "Estas são as amostras que o museu procura. Se você tem alguma, ou pode criá-la em um computador de teste, ofereça-a. Não é preciso saber usar o Git.",
+ "viewWanted": "Artifact Bounty",
+ "wantedNote": "Estas são as amostras que o museu procura. Se você tem alguma, ou pode criá-la em um computador de teste, ofereça-a. Não é preciso saber usar o Git. Não há recompensa em dinheiro.",
  "offer": "Oferecer esta amostra",
  "offerThis": "Oferecer uma amostra de {artifact}",
  "readIssue": "Ler a issue {n}",
@@ -735,8 +735,8 @@ try{const t=localStorage.getItem('museum-theme');if(t==='dark'||t==='light')docu
  "viewNew": "新着",
  "newNote": "新しいサンプルから順に表示しています。日付はミュージアムに追加された日であり、収集された日ではありません。",
  "showOlder": "以前のサンプルを表示",
- "viewWanted": "募集中",
- "wantedNote": "ミュージアムが探しているサンプルです。お持ちの方、またはテスト用コンピューターで作成できる方は、ぜひご提供ください。Git の知識は必要ありません。",
+ "viewWanted": "Artifact Bounty",
+ "wantedNote": "ミュージアムが探しているサンプルです。お持ちの方、またはテスト用コンピューターで作成できる方は、ぜひご提供ください。Git の知識は必要ありません。金銭的な報酬はありません。",
  "offer": "このサンプルを提供",
  "offerThis": "{artifact} のサンプルを提供",
  "readIssue": "Issue {n} を読む",
