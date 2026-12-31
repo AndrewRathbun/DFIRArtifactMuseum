@@ -60,7 +60,7 @@ The `-journal` files beside the databases were empty, so they are not included. 
 * `vendor_configs.db` is empty.
 * `superpacks.db` only tracks text-to-speech downloads.
 
-The samples have not been compared with the image's documentation, which is encrypted.
+The samples have not been compared with the [image's documentation](https://thebinaryhick.blog/wp-content/uploads/2022/12/android13-imagecreation.pdf). It says the image was made on December 5, 2022 with Magnet ACQUIRE 2.58.0.32373.
 
 SHA-256 hashes for the samples are in `SHA256SUMS.txt`.
 
