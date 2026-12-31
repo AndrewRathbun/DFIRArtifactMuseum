@@ -114,6 +114,8 @@ The repository also has two copies of the catalog, [catalog.csv](catalog.csv) an
 
 If your pull request moves, renames or removes a folder, please run this yourself. Otherwise the links in catalog.md will be broken and the checks will fail.
 
+Other tools can use the live page's list of samples. If you change its fields, follow [the guide to samples.json](Tools/samples-json.md) and update it.
+
 ## The Artifact Bounty List
 
 The samples under Artifact Bounty on the live page come from [Tools/wanted.json](Tools/wanted.json). Each one belongs to an open issue. If your pull request adds a sample from this list, remove its entry or the versions you added. Maintainers can add new entries. There is no cash reward.

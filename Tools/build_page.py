@@ -8,6 +8,9 @@ The page is Tools/page/index.html. The details come from the same place as catal
 the hashes come from the SHA256SUMS.txt lists. The page links to the samples on GitHub and
 holds no copies of them.
 
+samples.json is explained in Tools/samples-json.md. Other tools use it, so change VERSION and the
+guide if a field is removed, renamed, or changes its type or meaning.
+
 inside.json has the names of the files inside .zip, .7z and .rar samples. .7z and .rar files
 are only listed if 7-Zip is installed. An archive that cannot be listed is shown as NOT LISTED,
 but the page is still written.
@@ -40,6 +43,7 @@ from sha256_lists import LIST, artifact_files, artifact_folders, read_list
 
 PAGE = Path(__file__).parent / "page" / "index.html"
 PLACES = {name: f'<script type="application/json" id="{name}"></script>' for name in ("data", "packed", "asked")}
+VERSION = 1  # of samples.json
 WANTED = "Tools/wanted.json"
 PARSERS = "Tools/parsers.json"
 RUNS = ("command line", "desktop app", "web interface")
@@ -267,7 +271,8 @@ def main(args, root=Path(".")):
     inside, missed = collect_inside(root, rows)
     for path in missed:
         catalog.show("NOT LISTED", path)
-    texts = [json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in (rows, inside, wanted)]
+    lists = ({"version": VERSION, "samples": rows}, inside, wanted)
+    texts = [json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in lists]
     page = PAGE.read_text(encoding="utf-8")
     out = Path(args[0])
     out.mkdir(parents=True, exist_ok=True)

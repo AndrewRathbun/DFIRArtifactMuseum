@@ -1028,7 +1028,7 @@ async function check(files){
   }
 }
 function start(data){
-  rows=data;rows.forEach(prepare);
+  rows=data.samples;rows.forEach(prepare);
   // The dates are missing if the page was built without the full history
   $('new').hidden=!rows.some(r=>r.added.length);load();
   total();
