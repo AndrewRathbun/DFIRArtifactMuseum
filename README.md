@@ -50,6 +50,8 @@ To use the catalog in your own tool or script, read [the guide to samples.json](
 
 To download one file, find it on the [live page](https://andrewrathbun.github.io/DFIRArtifactMuseum/), open its folder in the list and select the file name. If a text file opens in the browser instead, save it from there.
 
+On Windows, [the museum app](Tools/museum-app.md) lets you choose samples in a window. It downloads only those, and checks every file against its hash.
+
 To download one folder without the rest of the museum, use [Git](https://git-scm.com/downloads). Put the folder path, which the live page shows, in single quotes. The live page can also copy these commands for you:
 
 ```
