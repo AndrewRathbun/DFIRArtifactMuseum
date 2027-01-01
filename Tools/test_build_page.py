@@ -352,6 +352,7 @@ class BuildPageTest(unittest.TestCase):
         self.assertIn("exactSize(row.bytes)", page)
         self.assertRegex(page, r"function exactSize\(n\)\{\s+const parts=[^\n]*unit:'byte'[^\n]*\s+\['KB','MB','GB'\][^\n]*n/1024")
         self.assertIn("size>=(unit==='GB'?.1:1)", page)
+        self.assertRegex(page, r"@media\(max-width:760px\)\{\.meta \.size span:not\(:last-child\)")  # shorter on a phone
 
 
 if __name__ == "__main__":
