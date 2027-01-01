@@ -779,7 +779,12 @@ let asked=null,askedError=false;
 // Text from the museum is always added as text, never as HTML
 function el(tag,props={},...children){const e=Object.assign(document.createElement(tag),props);e.append(...children);return e}
 function link(text,href){return /^https?:\/\//.test(href)?el('a',{href},text):text}
-function size(n){let i=0;for(;n>=1000&&i<3;i++)n/=1000;const d=i&&n<10?1:0;return `${n.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d})} ${['B','KB','MB','GB'][i]}`}
+function size(n){let i=0;for(;n>=1024&&i<3;i++)n/=1024;const d=i&&n<10?1:0;return `${n.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d})} ${['B','KB','MB','GB'][i]}`}
+// Every unit that is big enough: 1,048,576 bytes | 1,024.00 KB | 1.00 MB
+function exactSize(n){
+  const parts=[n.toLocaleString(lang,{style:'unit',unit:'byte',unitDisplay:'long'})];
+  ['KB','MB','GB'].forEach((unit,i)=>{const size=n/1024**(i+1);if(size>=1)parts.push(`${size.toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})} ${unit}`)});
+  return parts.join(' | ')}
 // Windows 8 and Windows 8.0 are the same version
 function versionGroup(v){return (v.match(/^(Windows Server \d+( R2)?|Windows \S+|Chrome OS \d+|\S+ \d[\d.]*)/)||[v])[0].replace(/^Windows 8\.0$/,'Windows 8')}
 // Oldest first, with Windows Server after Windows and the unknown versions last
@@ -861,7 +866,7 @@ function body(row,found){
   };
   const add=items=>list.append(...items.map(({file,names})=>{
     const [path,bytes,hash]=file,code=el('span',{className:'hash'},hash),packed=row.packed[row.contents.indexOf(file)];
-    const li=el('li',{},link(path,RAW+url(row.folder+'/'+path)),el('span',{},size(bytes)),el('code',{},code,copier(code,t('copyHash',{file:path}))));
+    const li=el('li',{},link(path,RAW+url(row.folder+'/'+path)),el('span',{},exactSize(bytes)),el('code',{},code,copier(code,t('copyHash',{file:path}))));
     if(names)li.append(archive(names,true));else if(packed?.names.length)li.append(archive(packed.names,false));
     return li}));
   const rest=()=>row.contents.length-list.children.length;
