@@ -346,6 +346,14 @@ class BuildPageTest(unittest.TestCase):
     def test_wrong_usage(self):
         self.assertEqual(self.build("--other")[0], 2)
 
+    def test_files_and_folders_show_their_exact_size(self):
+        page = build_page.PAGE.read_text(encoding="utf-8")
+        self.assertIn("exactSize(bytes)", page)
+        self.assertIn("exactSize(row.bytes)", page)
+        self.assertRegex(page, r"function exactSize\(n\)\{\s+const parts=[^\n]*unit:'byte'[^\n]*\s+\['KB','MB','GB'\][^\n]*n/1024")
+        self.assertIn("size>=(unit==='GB'?.1:1)", page)
+        self.assertRegex(page, r"@media\(max-width:760px\)\{\.meta \.size span:not\(:last-child\)")  # shorter on a phone
+
 
 if __name__ == "__main__":
     unittest.main()

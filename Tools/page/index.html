@@ -90,7 +90,7 @@ dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
 .files li{padding:10px 0;border-bottom:1px solid var(--line)}
 .files li:last-child{border:0}
 .files a{overflow-wrap:anywhere}
-.files span{color:var(--soft);font-size:14px;white-space:nowrap;margin-left:10px}
+.files span{color:var(--soft);font-size:14px;white-space:nowrap;margin-left:10px}.files .size span{margin:0}.size span{white-space:nowrap}
 code{font:13px/1.5 Consolas,ui-monospace,monospace;overflow-wrap:anywhere}
 .files code{display:block;color:var(--soft)}
 .files .hash{margin:0;font-size:inherit;white-space:normal}
@@ -126,7 +126,8 @@ footer p{max-width:80ch;margin:0 0 8px}
 [hidden]{display:none!important}
 .spoken{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(forced-colors:active){#systems button[aria-pressed=true],.views button[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}}
-@media(max-width:760px){.asked li{grid-template-columns:1fr;gap:8px}.asked .links{flex-flow:row wrap;align-items:center;gap:8px 16px}.top{grid-template-columns:1fr}header svg{display:none}.words{padding-block:8px 24px}.filters{grid-template-columns:1fr 1fr}.views{margin-left:0}tbody th,thead td{width:165px;min-width:165px;padding-right:8px}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}.body{padding-left:0}.go{grid-area:2/1;margin:-8px 0 10px 24px}summary{padding-right:0}}
+/* Small screens: only the largest unit for a folder, and the bytes and the largest unit for a file */
+@media(max-width:760px){.meta .size span:not(:last-child),.files .size span:not(:first-child,:last-child){display:none}.asked li{grid-template-columns:1fr;gap:8px}.asked .links{flex-flow:row wrap;align-items:center;gap:8px 16px}.top{grid-template-columns:1fr}header svg{display:none}.words{padding-block:8px 24px}.filters{grid-template-columns:1fr 1fr}.views{margin-left:0}tbody th,thead td{width:165px;min-width:165px;padding-right:8px}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}.body{padding-left:0}.go{grid-area:2/1;margin:-8px 0 10px 24px}summary{padding-right:0}}
 </style>
 <script>
 // Set the saved choice before the page is drawn, so that it does not flash
@@ -779,7 +780,11 @@ let asked=null,askedError=false;
 // Text from the museum is always added as text, never as HTML
 function el(tag,props={},...children){const e=Object.assign(document.createElement(tag),props);e.append(...children);return e}
 function link(text,href){return /^https?:\/\//.test(href)?el('a',{href},text):text}
-function size(n){let i=0;for(;n>=1000&&i<3;i++)n/=1000;const d=i&&n<10?1:0;return `${n.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d})} ${['B','KB','MB','GB'][i]}`}
+// Every unit that is big enough, with GB from 0.1 GB: 1,048,576 bytes | 1,024.00 KB | 1.00 MB
+function exactSize(n){
+  const parts=[n.toLocaleString(lang,{style:'unit',unit:'byte',unitDisplay:'long'})];
+  ['KB','MB','GB'].forEach((unit,i)=>{const size=n/1024**(i+1);if(size>=(unit==='GB'?.1:1))parts.push(`${size.toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})} ${unit}`)});
+  return el('span',{className:'size'},...parts.map((part,i)=>el('span',{},part+(i<parts.length-1?' | ':''))))}
 // Windows 8 and Windows 8.0 are the same version
 function versionGroup(v){return (v.match(/^(Windows Server \d+( R2)?|Windows \S+|Chrome OS \d+|\S+ \d[\d.]*)/)||[v])[0].replace(/^Windows 8\.0$/,'Windows 8')}
 // Oldest first, with Windows Server after Windows and the unknown versions last
@@ -861,7 +866,7 @@ function body(row,found){
   };
   const add=items=>list.append(...items.map(({file,names})=>{
     const [path,bytes,hash]=file,code=el('span',{className:'hash'},hash),packed=row.packed[row.contents.indexOf(file)];
-    const li=el('li',{},link(path,RAW+url(row.folder+'/'+path)),el('span',{},size(bytes)),el('code',{},code,copier(code,t('copyHash',{file:path}))));
+    const li=el('li',{},link(path,RAW+url(row.folder+'/'+path)),exactSize(bytes),el('code',{},code,copier(code,t('copyHash',{file:path}))));
     if(names)li.append(archive(names,true));else if(packed?.names.length)li.append(archive(packed.names,false));
     return li}));
   const rest=()=>row.contents.length-list.children.length;
@@ -883,7 +888,7 @@ function body(row,found){
 }
 const about=row=>[row.os_version==='unknown'?t('unknownVersion'):detailText(row.os_version),' · ',row.source==='unknown'?t('unknownSource'):detailText(row.source)];
 function item({row,found}){
-  const meta=el('span',{className:'meta'},...about(row),` · ${plural(row.files,'files')}, ${size(row.bytes)}`);
+  const meta=el('span',{className:'meta'},...about(row),` · ${plural(row.files,'files')} · `,exactSize(row.bytes));
   const summary=el('summary',{},el('b',{lang:'en'},row.name),meta);
   if(found.length)summary.append(el('span',{className:'meta hit'},amount(found)===1?t('matchingFile',{file:[found[0].file[0],...(found[0].names||[])].join(' > ')}):plural(amount(found),'matches')));
   const details=el('details',{},summary);
