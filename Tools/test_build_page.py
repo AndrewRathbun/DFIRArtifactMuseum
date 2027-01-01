@@ -346,11 +346,12 @@ class BuildPageTest(unittest.TestCase):
     def test_wrong_usage(self):
         self.assertEqual(self.build("--other")[0], 2)
 
-    def test_each_file_shows_its_exact_size(self):
+    def test_files_and_folders_show_their_exact_size(self):
         page = build_page.PAGE.read_text(encoding="utf-8")
         self.assertIn("exactSize(bytes)", page)
-        self.assertRegex(page, r"function exactSize\(n\)\{\s+const parts=[^\n]*unit:'byte'[^\n]*\s+\['KB','MB','GB'\]")
-        self.assertNotRegex(page, r"n\s*(>=|/=)\s*1000\b")  # one KB is 1,024 bytes everywhere on the page
+        self.assertIn("exactSize(row.bytes)", page)
+        self.assertRegex(page, r"function exactSize\(n\)\{\s+const parts=[^\n]*unit:'byte'[^\n]*\s+\['KB','MB','GB'\][^\n]*n/1024")
+        self.assertIn("size>=(unit==='GB'?.1:1)", page)
 
 
 if __name__ == "__main__":

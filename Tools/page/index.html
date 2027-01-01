@@ -779,11 +779,10 @@ let asked=null,askedError=false;
 // Text from the museum is always added as text, never as HTML
 function el(tag,props={},...children){const e=Object.assign(document.createElement(tag),props);e.append(...children);return e}
 function link(text,href){return /^https?:\/\//.test(href)?el('a',{href},text):text}
-function size(n){let i=0;for(;n>=1024&&i<3;i++)n/=1024;const d=i&&n<10?1:0;return `${n.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d})} ${['B','KB','MB','GB'][i]}`}
-// Every unit that is big enough: 1,048,576 bytes | 1,024.00 KB | 1.00 MB
+// Every unit that is big enough, with GB from 0.1 GB: 1,048,576 bytes | 1,024.00 KB | 1.00 MB
 function exactSize(n){
   const parts=[n.toLocaleString(lang,{style:'unit',unit:'byte',unitDisplay:'long'})];
-  ['KB','MB','GB'].forEach((unit,i)=>{const size=n/1024**(i+1);if(size>=1)parts.push(`${size.toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})} ${unit}`)});
+  ['KB','MB','GB'].forEach((unit,i)=>{const size=n/1024**(i+1);if(size>=(unit==='GB'?.1:1))parts.push(`${size.toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})} ${unit}`)});
   return parts.join(' | ')}
 // Windows 8 and Windows 8.0 are the same version
 function versionGroup(v){return (v.match(/^(Windows Server \d+( R2)?|Windows \S+|Chrome OS \d+|\S+ \d[\d.]*)/)||[v])[0].replace(/^Windows 8\.0$/,'Windows 8')}
@@ -888,7 +887,7 @@ function body(row,found){
 }
 const about=row=>[row.os_version==='unknown'?t('unknownVersion'):detailText(row.os_version),' · ',row.source==='unknown'?t('unknownSource'):detailText(row.source)];
 function item({row,found}){
-  const meta=el('span',{className:'meta'},...about(row),` · ${plural(row.files,'files')}, ${size(row.bytes)}`);
+  const meta=el('span',{className:'meta'},...about(row),` · ${plural(row.files,'files')} · ${exactSize(row.bytes)}`);
   const summary=el('summary',{},el('b',{lang:'en'},row.name),meta);
   if(found.length)summary.append(el('span',{className:'meta hit'},amount(found)===1?t('matchingFile',{file:[found[0].file[0],...(found[0].names||[])].join(' > ')}):plural(amount(found),'matches')));
   const details=el('details',{},summary);
